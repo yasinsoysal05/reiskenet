@@ -1,0 +1,5 @@
+/**
+ * Charts Apex
+ */
+
+'use strict';

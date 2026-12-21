@@ -1,0 +1,44 @@
+google/*.json
+!google/.gitkeep
+
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+
+# .env
+.env.backup
+.env.production
+.phpunit.result.cache
+
+docker-compose.override.yml
+
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+yarn.lock
+package-lock.json
+package-lock.log
+/.fleet
+/.idea
+/.vscode
+
+# Derlenmiş panel dosyaları (public/assets, public/js, public/css) depoda tutulur:
+# özel panel betikleri (block-editor.js, be-posts.js, admin.js …) yalnızca burada yaşar.
+
+# Package Lock files
+/package-lock.json
+
+.env
+resources/site/node_modules/
+
+.claude/settings.local.json
+
+# Panelden yüklenen dosyalar (seeder tasarım görsellerini buraya kopyalar)
+/storage/app/public/uploads
+
+# Sunucuya özel PHP ayarı
+.user.ini

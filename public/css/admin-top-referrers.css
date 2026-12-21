@@ -1,0 +1,105 @@
+/* Top referrers analytics */
+.bousla-referrers-page .bousla-analytics-stat {
+    border: 1px solid rgba(67, 89, 113, 0.12);
+    border-radius: 0.5rem;
+    padding: 1.1rem 1.25rem;
+    height: 100%;
+    background: var(--bs-card-bg, #fff);
+}
+
+.bousla-referrers-page .bousla-analytics-stat-value {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+}
+
+.bousla-referrers-page .bousla-analytics-stat-label {
+    font-size: 0.8125rem;
+    color: var(--bs-secondary-color);
+    margin: 0;
+}
+
+.bousla-referrers-page .bousla-source-row {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(67, 89, 113, 0.1);
+}
+
+.bousla-referrers-page .bousla-source-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.bousla-referrers-page .bousla-source-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: rgba(67, 89, 113, 0.08);
+}
+
+.bousla-referrers-page .bousla-source-avatar img {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+}
+
+.bousla-referrers-page .bousla-source-avatar i {
+    font-size: 1.25rem;
+}
+
+.bousla-referrers-page .bousla-source-name {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+.bousla-referrers-page .bousla-source-meta {
+    font-size: 0.8125rem;
+    color: var(--bs-secondary-color);
+}
+
+.bousla-referrers-page .bousla-progress-thin {
+    height: 0.45rem;
+    border-radius: 999px;
+    background: rgba(67, 89, 113, 0.12);
+    overflow: hidden;
+}
+
+.bousla-referrers-page .bousla-progress-thin > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #7367f0, #9e95f5);
+}
+
+.bousla-referrers-page .bousla-empty-analytics {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--bs-secondary-color);
+}
+
+.bousla-referrers-page .bousla-empty-analytics i {
+    font-size: 2.25rem;
+    opacity: 0.45;
+    margin-bottom: 0.75rem;
+}
+
+.bousla-referrers-page #donutChart,
+.bousla-referrers-page #pagesBarChart,
+.bousla-referrers-page #visitorsBarChart {
+    min-height: 320px;
+}
+
+@media (min-width: 992px) {
+    .bousla-referrers-page #donutChart,
+    .bousla-referrers-page #pagesBarChart,
+    .bousla-referrers-page #visitorsBarChart {
+        min-height: 380px;
+    }
+}

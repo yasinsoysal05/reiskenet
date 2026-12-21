@@ -1,0 +1,214 @@
+{
+    "menu": [
+        {
+            "name": "Panel",
+            "icon": "menu-icon tf-icons ti ti-smart-home",
+            "url": "/admin",
+            "slug": "admin"
+        },
+        {
+            "menuHeader": "İçerik"
+        },
+        {
+            "name": "Sayfalar",
+            "icon": "menu-icon tf-icons ti ti-files",
+            "url": "/admin/pages",
+            "slug": "pages"
+        },
+        {
+            "name": "Ürünler",
+            "icon": "menu-icon tf-icons ti ti-package",
+            "slug": [
+                "products",
+                "product-categories"
+            ],
+            "submenu": [
+                {
+                    "url": "/admin/products",
+                    "name": "Ürün Listesi",
+                    "slug": "products.index"
+                },
+                {
+                    "url": "/admin/products/create",
+                    "name": "Yeni Ürün",
+                    "slug": "products.create"
+                },
+                {
+                    "url": "/admin/product-categories",
+                    "name": "Kategoriler",
+                    "slug": "product-categories.index"
+                }
+            ]
+        },
+        {
+            "name": "Blog",
+            "icon": "menu-icon tf-icons ti ti-article",
+            "slug": [
+                "posts"
+            ],
+            "submenu": [
+                {
+                    "url": "/admin/posts",
+                    "name": "Yazı Listesi",
+                    "slug": "posts.index"
+                },
+                {
+                    "url": "/admin/posts/create",
+                    "name": "Yeni Yazı",
+                    "slug": "posts.create"
+                }
+            ]
+        },
+        {
+            "name": "Medya Kütüphanesi",
+            "icon": "menu-icon tf-icons ti ti-photo",
+            "url": "/admin/medias",
+            "slug": "medias"
+        },
+        {
+            "menuHeader": "Site Düzeni"
+        },
+        {
+            "name": "Menüler (üst, alt, yasal)",
+            "icon": "menu-icon tf-icons ti ti-menu-2",
+            "url": "/admin/menus",
+            "slug": "menus"
+        },
+        {
+            "menuHeader": "Başvurular"
+        },
+        {
+            "name": "Formlar",
+            "icon": "menu-icon tf-icons ti ti-inbox",
+            "badge_key": "contacts_unread",
+            "slug": [
+                "contacts",
+                "subscribers"
+            ],
+            "submenu": [
+                {
+                    "url": "/admin/contacts",
+                    "name": "Gelen Talepler",
+                    "slug": "contacts.index",
+                    "badge_key": "contacts_unread"
+                },
+                {
+                    "url": "/admin/subscribers",
+                    "name": "Bülten Aboneleri",
+                    "slug": "subscribers.index"
+                }
+            ]
+        },
+        {
+            "menuHeader": "Yönetim"
+        },
+        {
+            "name": "Kullanıcılar",
+            "icon": "menu-icon tf-icons ti ti-users",
+            "url": "/admin/users",
+            "slug": "users"
+        },
+        {
+            "name": "Ayarlar",
+            "icon": "menu-icon tf-icons ti ti-settings",
+            "slug": [
+                "settings",
+                "redirects",
+                "trashs",
+                "languages",
+                "translations"
+            ],
+            "submenu": [
+                {
+                    "url": "/admin/settings",
+                    "name": "Ayarlar Ana Sayfa",
+                    "slug": "settings"
+                },
+                {
+                    "url": "/admin/settings/general",
+                    "name": "Genel",
+                    "slug": "settings.general.edit"
+                },
+                {
+                    "url": "/admin/languages",
+                    "name": "Diller",
+                    "slug": "languages.index"
+                },
+                {
+                    "url": "/admin/translations",
+                    "name": "Dil Metinleri",
+                    "slug": "translations.index"
+                },
+                {
+                    "url": "/admin/settings/seo",
+                    "name": "SEO",
+                    "slug": "settings.seo.edit"
+                },
+                {
+                    "url": "/admin/settings/social-medias",
+                    "name": "Sosyal Medyalar",
+                    "slug": "settings.socialmedias.edit"
+                },
+                {
+                    "url": "/admin/settings/permalinks",
+                    "name": "Kalıcı Bağlantılar",
+                    "slug": "settings.permalinks.edit"
+                },
+                {
+                    "url": "/admin/settings/resources",
+                    "name": "Entegrasyonlar",
+                    "slug": "settings.resources.edit"
+                },
+                {
+                    "url": "/admin/settings/redirects",
+                    "name": "Yönlendirmeler",
+                    "slug": "redirects"
+                },
+                {
+                    "url": "/admin/trashs",
+                    "name": "Çöp Kutusu",
+                    "slug": "trashs.index"
+                }
+            ]
+        },
+        {
+            "name": "Ziyaretçi Analitiği",
+            "icon": "menu-icon tf-icons ti ti-chart-line",
+            "requires": "analytics",
+            "slug": [
+                "MostVisitedPages",
+                "VisitorsAndPageViews",
+                "TotalVisitorsAndPageViews",
+                "TopReferrers",
+                "GetAllPage"
+            ],
+            "submenu": [
+                {
+                    "url": "admin/most-visited-pages",
+                    "name": "En Çok Ziyaret Edilen Sayfalar",
+                    "slug": "MostVisitedPages"
+                },
+                {
+                    "url": "admin/visitors-and-page-views",
+                    "name": "Ziyaretçi ve Sayfa Görüntülemeleri",
+                    "slug": "VisitorsAndPageViews"
+                },
+                {
+                    "url": "admin/total-visitors-and-page-views",
+                    "name": "Toplam Ziyaretçi ve Sayfa Görüntülemeleri",
+                    "slug": "TotalVisitorsAndPageViews"
+                },
+                {
+                    "url": "admin/top-referrers",
+                    "name": "En İyi Yönlendiriciler",
+                    "slug": "TopReferrers"
+                },
+                {
+                    "url": "admin/get-all-page",
+                    "name": "Sayfa Durumları",
+                    "slug": "GetAllPage"
+                }
+            ]
+        }
+    ]
+}
