@@ -1,0 +1,1 @@
+@foreach ($categories as $cat)@if ($cat->activeProducts->isNotEmpty())<optgroup label="{{ $cat->menuTitle() }}">@foreach ($cat->activeProducts as $product)<option>{{ $product->name() }}</option>@endforeach</optgroup>@endif @endforeach

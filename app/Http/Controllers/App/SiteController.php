@@ -1,0 +1,225 @@
+<?php
+
+namespace App\Http\Controllers\App;
+
+use App\Http\Controllers\Controller;
+use App\Models\Meta;
+use App\Models\Page;
+use App\Models\Post;
+use App\Models\Product;
+use App\Models\ProductCategory;
+use App\Support\Locales;
+use App\Support\Site;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+
+/**
+ * Ön yüz: tüm içerik adresleri. Dil adresin ilk segmentinden gelir (öneksiz → temel dil, "en" → İngilizce, "ger" → Almanca;
+ * önekler panelde Diller ekranından değiştirilir). Adresin gösterdiği içerik Locales::resolve() ile bulunur:
+ *
+ *   /                               ana sayfa (home tipindeki sayfa); /en, /ger → o dilin ana sayfası
+ *   /{sayfa}                        blok tabanlı sayfa (kurumsal sayfa, Ürünler, Blog listesi…)
+ *   /urunler/{kategori}             ürün kategorisi (en/de: /en/{kategori})
+ *   /urunler/{kategori}/{ürün}      ürün (en/de: /en/product/{ürün})
+ *   /blog/{yazı}                    blog yazısı
+ *
+ * Önekler `paths` tablosundadır (Ayarlar > Kalıcı bağlantılar).
+ */
+class SiteController extends Controller
+{
+    public function show(Request $request)
+    {
+        $path = '/'.trim(rawurldecode($request->path()), '/');
+        $segments = array_values(array_filter(explode('/', $path), fn ($s) => $s !== ''));
+        $lang = Locales::fromPrefix($segments[0] ?? null) ?? Locales::base();
+
+        // Temel dilin kodu önek olarak yazılmışsa (/tr/...) öneksiz adrese taşınır.
+        if (($segments[0] ?? null) === Locales::base() && Locales::fromPrefix(Locales::base()) === null) {
+            return redirect('/'.implode('/', array_slice($segments, 1)).$this->query($request), 301);
+        }
+
+        Locales::activate($lang);
+
+        if ($path === Locales::home($lang) || $path === '/') {
+            $home = Page::query()->where('type', 'home')->where('language_code', $lang)->first();
+            if (! $home) {
+                return $this->notFound($lang);
+            }
+            $this->ensureVisible($home);
+
+            return $this->page($home, true);
+        }
+
+        $item = Locales::resolve($lang, $path);
+        if (! $item || (($item->status ?? 'active') !== 'active' && ! auth()->check())) {
+            return $this->notFound($lang);
+        }
+
+        return match (true) {
+            $item instanceof Page => $item->type === 'home' ? redirect(Locales::home($lang), 301) : ($item->type === 'not_found' ? $this->notFound($lang) : $this->page($item)),
+            $item instanceof ProductCategory => $this->category($item),
+            $item instanceof Product => $this->product($item),
+            $item instanceof Post => $this->post($item),
+            default => $this->notFound($lang),
+        };
+    }
+
+    public function page(Page $page, bool $isHome = false)
+    {
+        return response()->view('site.pages.page', [
+            'blocks' => $page->blocks,
+            'ctx' => ['page' => $page, 'lang' => $page->language_code],
+            'home' => $isHome,
+            'meta' => $this->meta($page, $page->title, $isHome),
+            'alternates' => Locales::alternates($page),
+        ]);
+    }
+
+    public function category(ProductCategory $category)
+    {
+        return response()->view('site.pages.page', [
+            'blocks' => $category->blocks,
+            'ctx' => ['category' => $category, 'lang' => $category->language_code],
+            'meta' => $this->meta($category, $category->title),
+            'alternates' => Locales::alternates($category),
+        ]);
+    }
+
+    public function product(Product $product)
+    {
+        $product->loadMissing('category');
+        $meta = $this->meta($product, $product->title);
+        $meta['og_type'] = 'product';
+        if ($first = $product->gallery[0]['image'] ?? null) {
+            $meta['preload'] = Site::media($first);
+        }
+
+        return response()->view('site.pages.product', [
+            'product' => $product,
+            'blocks' => $product->blocks,
+            'ctx' => ['product' => $product, 'lang' => $product->language_code],
+            'meta' => $meta,
+            'alternates' => Locales::alternates($product),
+            'bodyClass' => 'has-mbar',
+        ]);
+    }
+
+    public function post(Post $post)
+    {
+        $all = Post::query()->live($post->language_code)->with('postslug')->get()->values();
+        $index = $all->search(fn (Post $p) => $p->id === $post->id);
+        $index = $index === false ? -1 : $index;
+
+        // Önceki / sonraki: sıradaki komşular (listede gizlenenler dahil). İlgili yazılar: aynı etiketli yazılar, bu yazıdan sonrakilerden başlayarak (en çok 3).
+        $prev = $index > 0 ? $all[$index - 1] : null;
+        $next = $index >= 0 && $index + 1 < $all->count() ? $all[$index + 1] : null;
+        $same = $all->filter(fn (Post $p) => $p->id !== $post->id && $p->tag === $post->tag)->values();
+        $k = $same->search(fn (Post $p) => $all->search(fn (Post $q) => $q->id === $p->id) > $index);
+        $k = $k === false ? 0 : $k;
+        $related = $same->slice($k)->concat($same->slice(0, $k))->take(3)->values();
+
+        $list = Page::query()->where('type', 'post_list')->where('language_code', $post->language_code)->where('status', 'active')->first();
+        $contact = Page::query()->where('language_code', $post->language_code)->where('status', 'active')
+            ->whereHas('pageslug', fn ($q) => $q->whereIn('url', ['iletisim', 'contact', 'kontakt']))->first();
+
+        $meta = $this->meta($post, $post->title);
+        $meta['og_type'] = 'article';
+        $meta['og_image'] = $meta['og_image'] ?: $post->heroUrl();
+
+        return response()->view('site.pages.post', [
+            'post' => $post,
+            'prev' => $prev,
+            'next' => $next,
+            'related' => $related,
+            'listUrl' => $list ? Locales::url($list) : null,
+            'contactUrl' => $contact ? Locales::url($contact) : '',
+            'meta' => $meta,
+            'alternates' => Locales::alternates($post),
+        ]);
+    }
+
+    /** "Sayfa bulunamadı": dilin not_found tipindeki sayfası 404 koduyla çizilir. */
+    public function notFound(?string $lang = null)
+    {
+        $lang ??= Locales::current();
+        Locales::activate($lang);
+        $page = Page::query()->where('type', 'not_found')->whereIn('language_code', [$lang, Locales::base()])
+            ->orderByRaw('language_code = ? desc', [$lang])->first();
+        if (! $page) {
+            abort(404);
+        }
+        $meta = $this->meta($page, $page->title);
+        $meta['canonical'] = '';
+
+        return response()->view('site.pages.page', [
+            'blocks' => $page->blocks,
+            'ctx' => ['page' => $page, 'lang' => $lang],
+            'meta' => $meta + ['noindex' => true],
+            'alternates' => [],
+        ], 404);
+    }
+
+    /** errors/404 görünümü için: tasarımlı 404 sayfasının HTML'i (sayfa yoksa ya da çizilemezse null). */
+    public static function notFoundHtml(): ?string
+    {
+        try {
+            $response = app(self::class)->notFound(Locales::fromPrefix((string) request()->segment(1)) ?? Locales::current());
+
+            return $response->getContent();
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    protected function ensureVisible(Model $item): void
+    {
+        if (($item->status ?? 'active') !== 'active' && ! auth()->check()) {
+            abort(404);
+        }
+    }
+
+    protected function query(Request $request): string
+    {
+        return $request->getQueryString() ? '?'.$request->getQueryString() : '';
+    }
+
+    /**
+     * Başlık, açıklama, paylaşım görseli ve yapılandırılmış veri. Sayfa ve yazılarda SEO adımındaki değerler (metas tablosu),
+     * ürün ve kategorilerde kendi alanları; boşsa "Başlık | Site adı" ve özet.
+     */
+    protected function meta(Model $item, ?string $title, bool $isHome = false): array
+    {
+        $siteName = Site::name();
+        $seoTitle = '';
+        $description = '';
+        if (isset($item->meta_id) && $item->meta_id && ($row = Meta::find($item->meta_id))) {
+            $seoTitle = trim((string) $row->title);
+            $description = trim((string) $row->description);
+        } elseif ($item instanceof Product || $item instanceof ProductCategory) {
+            $seoTitle = trim((string) $item->meta_title);
+            $description = trim((string) $item->meta_description);
+        }
+        if ($seoTitle === '') {
+            $seoTitle = $isHome || ! $title ? $siteName : $title.' | '.$siteName;
+        }
+        if ($description === '') {
+            $description = trim(strip_tags((string) ($item->summary ?? '')));
+        }
+        if ($description === '') {
+            $description = (string) Site::localized('site_desc', '');
+        }
+
+        $image = match (true) {
+            $item instanceof Product, $item instanceof ProductCategory => $item->cover_image ? Site::media($item->cover_image) : '',
+            default => Site::media($item->banner_image_id ?? null) ?: Site::media($item->cover_image_id ?? null),
+        };
+
+        return [
+            'title' => $seoTitle,
+            'description' => \Illuminate\Support\Str::limit($description, 300, ''),
+            'og_image' => $image,
+            'canonical' => $isHome ? Locales::home($item->language_code) : Locales::url($item),
+            'schema' => trim((string) ($item->schema ?? '')),
+        ];
+    }
+}
