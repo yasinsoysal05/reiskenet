@@ -1,0 +1,64 @@
+# CLAUDE.md
+
+Bu dosya, bu depoda çalışan Claude Code (claude.ai/code) için yol göstericidir.
+
+## Bu proje ne
+
+**REİS Kenet Teknolojileri** (reiskenet.com.tr: çatı kenet makineleri, rulo açıcılar, kenet çatı el aletleri) için
+içerik yönetim sistemi ve site. Laravel 10 + MySQL/MariaDB; yönetim paneli (Vuexy) ekibin kendi framework'ünden gelir,
+ön yüz `reiskenet-v3` tasarım paketinden (statik HTML, TR/EN/DE) birebir taşındı.
+
+**Tasarım şartnamedir.** Ön yüz şablonları tasarımdaki HTML'i (sınıf adları, sıralama, metinler) aynen üretir; CSS / JS
+dosyaları değiştirilmeden `public/site/` altındadır (`css/site.css`, `css/inner.css`, `js/*.js`, görseller `img/`,
+broşürler `dokuman/`). Bir bölümü değiştirirken tasarım dosyasıyla karşılaştırın.
+
+## Yerel geliştirme
+
+- PHP 8.2+, MySQL 8 / MariaDB. `.env`: `DB_DATABASE`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (boşsa seeder rastgele şifre üretip konsola yazar).
+- Sıfırdan kurulum: `php artisan migrate:fresh --seed`. Şema: `database/schema/mysql-schema.sql` (framework'ün birleştirilmiş şeması) + `database/migrations/2026_12_21_*` (Reiskenet değişiklikleri: dil önek/durum, `translations`, ürün tabloları, form alanları, blog alanları). Yeni şema değişikliği = yeni migration.
+- `DatabaseSeeder`: diller (tr temel, en, de), adres önekleri (`paths`), ayarlar, modüller, sosyal medya, yönetici, ardından **`ReisSeeder`**: site ayarları, ürün kategorileri, ürünler, blog yazıları, sayfalar, menüler, 301 yönlendirmeler, arayüz çevirileri. Görseller `public/site/img`'den `storage/app/public/uploads/reis` altına kopyalanıp medya kütüphanesine kaydedilir.
+- Seed verisi `database/seeders/data/reiskenet/*.json` tasarım paketinden üretilir: `python3 -I tools/import_design.py <reiskenet-v3 klasörü>`. `ui-strings.json` elle yazılmış EN/DE arayüz metinleridir (sözlükte olmayanlar).
+- Tasarımda çift tıklayınca (file://) stil yüklenmez: sayfalar `/assets/...` mutlak yolu kullanır; tasarımı bir sunucuyla açın.
+
+## Mimari
+
+**Ön yüz** `App\Http\Controllers\App\SiteController` (`/` ve `/{path}` yakalayıcı, `page.cache` ara katmanı). Adres çözümü `Locales::resolve($dil, $yol)`:
+sayfa → ürün kategorisi → ürün → blog yazısı; yoksa `not_found` tipindeki sayfa 404 ile çizilir (`errors/404` da onu kullanır).
+Görünümler: `site/layout`, `site/pages/{page,product,post}`, `site/partials/*`, bloklar `site/blocks/{tip}`.
+
+**Adresler** (önekler **Ayarlar › Kalıcı Bağlantılar**, dil başına `paths` tablosu):
+- TR (önek yok): `/urunler` (tip `product_list`), kategori `/urunler/{kategori}`, ürün `/urunler/{kategori}/{ürün}` (ürün öneki `urunler/{category}` yer tutuculu), blog `/blog/{yazı}`.
+- EN `/en/...`, DE `/ger/...` (dil öneki `languages.prefix`): kategori `/en/{kategori}` (boş önek), ürün `/en/product/{ürün}`.
+- Eski adresler `redirects` tablosundan 301 (`CheckRedirectUrl`).
+
+**Diller (panelden):** `languages` (`language_code`, `prefix`, `locale`, `flag`, `is_active`, `order`, `base`) — **Ayarlar › Diller** (`AdminLanguageController`): yeni dil eklenince adres önekleri kopyalanır; temel dil değiştirilebilir. `App\Support\Locales` tek kaynak (önek, `alternates()` = dil seçici + hreflang, `fromPrefix()`, `resolve()`).
+Arayüz metinleri Türkçe yazılır `__('...')`; çevirileri **Ayarlar › Dil Metinleri** (`translations` tablosu, `AdminTranslationController`, anahtar listesi `App\Support\TranslationKeys` görünümleri tarar). `App\Support\DatabaseTranslationLoader` veritabanı çevirilerini `lang/*.json`'ın üzerine koyar (`translation.loader` **`extend` ile** bağlanır: TranslationServiceProvider ertelenmiş olduğundan `singleton` ezilir). İçerik (sayfa / yazı / ürün / kategori) dil başına ayrı kayıttır, `language_connection_id` ile bağlıdır; düzenleme ekranındaki dil çubuğu "… sürümünü oluştur" ile TASLAK kopya açar (`App\Support\LanguageVersions`).
+
+**Ürünler modülü:** `product_categories` + `products` (`App\Models\{ProductCategory,Product}`), panel `AdminProductCategoryController`, `AdminProductController` (liste, oluştur, düzenle, çoğalt, sil; yetki `AdminProductPolicy`). Ürün alanları: kısa ad, menü notu (`245 kg · 9 m/dk` → kartlarda çip), kart metni, özet, kapak, galeri (repeater, `photo` = fotoğraf kırpması), YouTube videosu + kapak, teknik özellikler, rozetler, broşür, not, benzer ürünler (`related`), SEO, blok içerik. Ürün sayfası şablonu `site/pages/product` (pdp hero + bloklar).
+
+**Blok editörü:** içerik JSON `blocks` (`[{id,type,data}]`). Şema `app/Support/Blocks/ReisBlocks.php` (`html`, `rich-text`, `product-cards`, `contact-form`, `blog-list`, `blog-latest`, `gallery`, `videos`) + `BlockDefinitions` (ortak alanlar, gruplar). Tasarımdaki bölümlerin çoğu `html` bloğudur (tasarımın HTML'i aynen); dinamik bölümler (ürün kartları, form, blog listeleri, galeri) kendi bloklarıdır. Bloklar sayfa şablonunun içinde çizilir ki `@push('after_main')` / `@pushOnce('scripts')` layout'taki `@stack`'e ulaşsın.
+
+**Formlar:** `contact-form` bloğu (`contact` = bilgi formu, `full` = şehir + firma alanlı iletişim formu, `service` = servis talebi + 2 dosya eki) → `POST /form/{contact|service}` (`FormController`: bal tuzağı, hız sınırı 5/10 dk, doğrulama, ekler `local` diskte `form-uploads/` — herkese açık değil, panelden indirilir). Kayıtlar **Formlar** (`contacts`: `company`, `language_code`, `meta`: ürünler, şehir, seri no, ekler, KVKK onayı); yönetici bildirimi `NewContact`.
+
+**Sayfa tipleri** (`AdminPageController::TYPES`): `home`, `standard`, `product_list`, `post_list`, `not_found`. Özel tipler dil başına birer tanedir.
+
+**Diğer:** `App\Support\Site` (ayarlar, iletişim, WhatsApp, logolar, dil başına ayarlar `Site::LOCALIZED`), `SiteNavigation` (menüler, ürün menüsü), `PageCache` (ziyaretçi sayfa önbelleği, yalnızca production), `ImageVariants` (`/storage/v/{genişlik}/…` WebP sürümleri), `MediaProcessor` (yüklemede küçültme / küçük resim), site haritası `/sitemap.xml` + `/sitemap-{dil}.xml`. Silinen içerik **Çöp Kutusu**'na gider.
+
+## Komutlar
+
+- `php artisan site:isit` — site haritasındaki sayfaları isteyip önbelleği ısıtır.
+- `php artisan media:optimize` — medya küçük resimlerini üretir.
+- `php artisan images:variants` — görsel sürümlerini önceden üretir.
+
+## Dağıtım
+
+`composer install --no-dev`, `.env`, `php artisan migrate --force` (ilk kurulumda `--seed`), `php artisan storage:link`,
+`php artisan optimize && php artisan view:cache`. Şablon değişikliğinden sonra `php artisan cache:clear` (sayfa önbelleği).
+Sunucu bilgileri ve `.env` depoya girmez.
+
+## Kurallar
+
+- Ön yüz metinleri Türkçe yazılır, `__()` içinde; çevirisi panelden (Dil Metinleri) ya da `ui-strings.json` ile seed'den.
+- Tasarımın CSS / JS dosyaları değiştirilmez; yeni görünüm gerekiyorsa tasarımdaki sınıflar kullanılır.
+- Panel dışı yazımlarda slug kaydı içerikten önce oluşturulur (gözlemciler `assignToSlug` çağırır).
+- Gizli bilgi (veritabanı şifresi, API anahtarı) depoya yazılmaz.
