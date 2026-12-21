@@ -1,0 +1,110 @@
+{
+ ":count ürün": {
+  "en": ":count products",
+  "de": ":count Produkte"
+ },
+ ":link'ni okudum; verilerimin talebimi yanıtlamak amacıyla işlenmesini kabul ediyorum.": {
+  "en": "I have read the :link and agree to my data being processed to respond to my request.",
+  "de": "Ich habe die :link gelesen und bin damit einverstanden, dass meine Daten zur Beantwortung meiner Anfrage verarbeitet werden."
+ },
+ "KVKK Aydınlatma Metni": {
+  "en": "Privacy Notice",
+  "de": "Datenschutzhinweise"
+ },
+ ":urun görselleri": {
+  "en": ":urun images",
+  "de": ":urun Bilder"
+ },
+ "Ana sayfa": {
+  "en": "Home",
+  "de": "Startseite"
+ },
+ "Devam etmek için onay vermelisiniz.": {
+  "en": "You must give your consent to continue.",
+  "de": "Zum Fortfahren ist Ihre Zustimmung erforderlich."
+ },
+ "Dil seçimi": {
+  "en": "Language selection",
+  "de": "Sprachauswahl"
+ },
+ "Dosya seç": {
+  "en": "Choose file",
+  "de": "Datei wählen"
+ },
+ "Dosya seçilmedi": {
+  "en": "No file chosen",
+  "de": "Keine Datei ausgewählt"
+ },
+ "Geçerli bir e-posta adresi yazın.": {
+  "en": "Please enter a valid email address.",
+  "de": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+ },
+ "Gönderilemedi, lütfen tekrar deneyin.": {
+  "en": "Could not be sent, please try again.",
+  "de": "Senden fehlgeschlagen, bitte versuchen Sie es erneut."
+ },
+ "Görsel ": {
+  "en": "Image ",
+  "de": "Bild "
+ },
+ "KEŞFET": {
+  "en": "EXPLORE",
+  "de": "ENTDECKEN"
+ },
+ "Lütfen adınızı yazın.": {
+  "en": "Please enter your name.",
+  "de": "Bitte geben Sie Ihren Namen ein."
+ },
+ "Lütfen mesajınızı yazın.": {
+  "en": "Please write your message.",
+  "de": "Bitte schreiben Sie Ihre Nachricht."
+ },
+ "Lütfen telefon numaranızı yazın.": {
+  "en": "Please enter your phone number.",
+  "de": "Bitte geben Sie Ihre Telefonnummer ein."
+ },
+ "Merhaba, :urun hakkında detaylı bilgi almak istiyorum.": {
+  "en": "Hello, I would like detailed information about :urun.",
+  "de": "Guten Tag, ich hätte gern detaillierte Informationen zu :urun."
+ },
+ "PDF · tüm modeller": {
+  "en": "PDF · all models",
+  "de": "PDF · alle Modelle"
+ },
+ "Sayfa ": {
+  "en": "Page ",
+  "de": "Seite "
+ },
+ "Teşekkürler, talebiniz alındı. En kısa sürede sizi arayacağız.": {
+  "en": "Thank you, your request has been received. We will call you shortly.",
+  "de": "Vielen Dank, Ihre Anfrage ist eingegangen. Wir rufen Sie in Kürze an."
+ },
+ "Tüm hakları saklıdır.": {
+  "en": "All rights reserved.",
+  "de": "Alle Rechte vorbehalten."
+ },
+ "Video: ": {
+  "en": "Video: ",
+  "de": "Video: "
+ },
+ "Ürün kataloğunu indir": {
+  "en": "Download the product catalogue",
+  "de": "Produktkatalog herunterladen"
+ },
+ "İNCELE": {
+  "en": "VIEW",
+  "de": "ANSEHEN"
+ },
+ "İZLE": {
+  "en": "WATCH",
+  "de": "ANSEHEN"
+ },
+ "İçeriğe geç": {
+  "en": "Skip to content",
+  "de": "Zum Inhalt springen"
+ },
+ "Çok fazla deneme yaptınız. Lütfen biraz sonra tekrar deneyin.": {
+  "en": "Too many attempts. Please try again a little later.",
+  "de": "Zu viele Versuche. Bitte versuchen Sie es etwas später erneut."
+ }
+}

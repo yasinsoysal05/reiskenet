@@ -1,0 +1,686 @@
+[
+ {
+  "group": "cati-kenet-makineleri",
+  "lang": "tr",
+  "order": 1,
+  "slug": "cati-kenet-makineleri",
+  "title": "Çatı Kenet Makineleri",
+  "menu_title": "Çatı Kenet Makineleri",
+  "summary": "R-Pro serisi çatı kenet makineleri: 25 mm kenet tava, 9 m/dk hız, 7 istasyon. R-Pro 25, 25 Plus, Max, Duo ve Run modellerini karşılaştırın.",
+  "cover_image": "/site/img/kenet-cati-boyali-sac-konut.webp",
+  "meta_title": "Çatı Kenet Makineleri | R-Pro Serisi | REİS Kenet",
+  "meta_description": "R-Pro serisi çatı kenet makineleri: 25 mm kenet tava, 9 m/dk hız, 7 istasyon. R-Pro 25, 25 Plus, Max, Duo ve Run modellerini karşılaştırın.",
+  "schema": "{\"@context\":\"https://schema.org\",\"@graph\":[\n{\"@type\":\"Organization\",\"@id\":\"https://reiskenet.com.tr/#organization\",\"name\":\"REİS Kenet Teknolojileri\",\"alternateName\":\"REIS Standing Seam Technologies\",\"url\":\"https://reiskenet.com.tr/\",\"logo\":\"https://reiskenet.com.tr/assets/logo/reis-kenet-logo.png\",\"description\":\"Çatı kenet (standing seam) makineleri, rulo açıcılar ve kenet çatı el aletleri üreticisi.\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Konaklar Mah. Selvili Sk. No:1/2 4. Levent\",\"addressLocality\":\"Beşiktaş\",\"addressRegion\":\"İstanbul\",\"postalCode\":\"34330\",\"addressCountry\":\"TR\"},\"telephone\":\"+902123202069\",\"email\":\"info@reiskenet.com.tr\",\"contactPoint\":{\"@type\":\"ContactPoint\",\"telephone\":\"+902123202069\",\"email\":\"info@reiskenet.com.tr\",\"contactType\":\"sales\",\"availableLanguage\":[\"tr\",\"en\",\"de\"]},\"sameAs\":[\"https://www.facebook.com/reis.standing.seam.technologies\",\"https://www.youtube.com/@reis-standing-seam\",\"https://www.instagram.com/reis_standing_seam/\",\"https://www.tiktok.com/@reis.standing.sea\"]},\n{\"@type\":\"WebSite\",\"@id\":\"https://reiskenet.com.tr/#website\",\"url\":\"https://reiskenet.com.tr/\",\"name\":\"REİS Kenet Teknolojileri\",\"inLanguage\":\"tr\",\"publisher\":{\"@id\":\"https://reiskenet.com.tr/#organization\"}},\n{\"@type\":\"BreadcrumbList\",\"itemListElement\":[\n{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Ana Sayfa\",\"item\":\"https://reiskenet.com.tr/\"},\n{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Ürünler\",\"item\":\"https://reiskenet.com.tr/urunler\"},\n{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Çatı Kenet Makineleri\",\"item\":\"https://reiskenet.com.tr/urunler/cati-kenet-makineleri\"}]},\n{\"@type\":\"CollectionPage\",\"@id\":\"https://reiskenet.com.tr/urunler/cati-kenet-makineleri#sayfa\",\"url\":\"https://reiskenet.com.tr/urunler/cati-kenet-makineleri\",\"name\":\"Çatı Kenet Makineleri\",\"description\":\"REİS R-Pro serisi çatı kenet makineleri: R-Pro 25, R-Pro 25 Plus, R-Pro Max, R-Pro Duo ve R-Pro Run.\",\"inLanguage\":\"tr\",\"isPartOf\":{\"@id\":\"https://reiskenet.com.tr/#website\"},\"mainEntity\":{\"@type\":\"ItemList\",\"numberOfItems\":5,\"itemListElement\":[\n{\"@type\":\"ListItem\",\"position\":1,\"name\":\"R-Pro 25\",\"url\":\"https://reiskenet.com.tr/urunler/cati-kenet-makineleri/r-pro-25-cati-kenet-makinesi\"},\n{\"@type\":\"ListItem\",\"position\":2,\"name\":\"R-Pro 25 Plus\",\"url\":\"https://reiskenet.com.tr/urunler/cati-kenet-makineleri/r-pro-25-plus-cati-kenet-makinesi\"},\n{\"@type\":\"ListItem\",\"position\":3,\"name\":\"R-Pro Max\",\"url\":\"https://reiskenet.com.tr/urun/r-pro-max-cati-kenet-makinesi\"},\n{\"@type\":\"ListItem\",\"position\":4,\"name\":\"R-Pro Duo\",\"url\":\"https://reiskenet.com.tr/urun/r-pro-duo-cati-kenet-makinesi\"},\n{\"@type\":\"ListItem\",\"position\":5,\"name\":\"R-Pro Run\",\"url\":\"https://reiskenet.com.tr/urun/r-pro-run-cati-kenet-makinesi\"}]}},\n{\"@type\":\"FAQPage\",\"mainEntity\":[\n{\"@type\":\"Question\",\"name\":\"Kenet çatı makinesi hangi malzemeleri işler?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"R-Pro serisi beş metali işler: titanyum çinko (0,60–0,80 mm), bakır (0,50–0,80 mm), alüminyum (0,60–0,80 mm), boyalı sac (0,50–0,70 mm) ve paslanmaz çelik (0,40–0,50 mm). Bu aralıklar beş modelde de aynıdır.\"}},\n{\"@type\":\"Question\",\"name\":\"Makine şantiyeye nasıl taşınır?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"R-Pro makineleri tekerleklidir ve kısa sürede parçalara ayrılır. 190 kg ağırlığındaki R-Pro 25 üç parçaya ayrılır ve iki kişiyle taşınır. Makineler binek, station wagon ve panelvan araçlara sığar.\"}},\n{\"@type\":\"Question\",\"name\":\"Garanti ve servis nasıl işler?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tüm R-Pro çatı kenet makineleri 2 yıl garantilidir ve CE belgesine sahiptir. Her makine sevk öncesinde test ve muayeneden geçer. Teknik servis ve stoklu yedek parça desteğini doğrudan REİS Kenet Teknolojileri verir.\"}},\n{\"@type\":\"Question\",\"name\":\"Makineler hangi elektrikle çalışır?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Beş model de 220 V / 50 Hz tek faz şebekeyle çalışır ve 1 adet 1,1 kW motor kullanır. Şantiyede üç faz bağlantı ya da ek pano gerekmez.\"}},\n{\"@type\":\"Question\",\"name\":\"En kısa ve en uzun tava boyu ne kadardır?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"R-Pro 25, R-Pro 25 Plus, R-Pro Max ve R-Pro Duo için en kısa pano boyu 500 mm'dir. Üst sınır yoktur; makine rulodan beslendiği sürece istenen uzunlukta tava üretir.\"}},\n{\"@type\":\"Question\",\"name\":\"Konik tava üretilebilir mi?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Evet. Konik levhalar iki geçişte kenetlenir: önce bir kenar, sonra diğer kenar şekillendirilir. Tek taraflı kenet üretiminde en küçük aks ölçüsü 80 mm'dir.\"}}\n]}\n]}",
+  "blocks": [
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sayfa\" class=\"page-head page-head--cine\">\n<div aria-hidden=\"true\" class=\"ph__bg\"><img alt=\"\" decoding=\"async\" fetchpriority=\"high\" height=\"699\" src=\"/site/img/kenet-cati-boyali-sac-konut.webp\" width=\"1000\"/></div>\n<span aria-hidden=\"true\" class=\"ph__ghost\">R-PRO</span>\n<div class=\"container\">\n<nav aria-label=\"breadcrumb\" class=\"breadcrumb\">\n<ol>\n<li><a href=\"/\">Ana Sayfa</a></li>\n<li><a href=\"/urunler\">Ürünler</a></li>\n<li><span aria-current=\"page\">Çatı Kenet Makineleri</span></li>\n</ol>\n</nav>\n<div class=\"page-head__grid\">\n<div class=\"page-head__body\">\n<p class=\"eyebrow\">R-Pro serisi · 5 model</p>\n<h1 class=\"split\" id=\"h-sayfa\">Çatı Kenet Makineleri</h1>\n<p class=\"lead\">Çatı kenet makinesi, rulo ya da levha sacdan tek geçişte kenet tava üreten taşınabilir bir roll-form makinesidir. REİS R-Pro serisinin beş modeli de 25 mm yüksekliğindeki tavayı 7 istasyonda, 9 m/dk hızla şekillendirir. Modeller kesim, dijital kontrol ve otomasyon donanımıyla birbirinden ayrılır.</p>\n<dl class=\"page-specs\">\n<div><dt>Tava yüksekliği</dt><dd>25<small>mm</small></dd></div>\n<div><dt>Çalışma hızı</dt><dd>9<small>m/dk</small></dd></div>\n<div><dt>İstasyon</dt><dd>7</dd></div>\n<div><dt>Besleme</dt><dd>220<small>V</small></dd></div>\n</dl>\n</div>\n<div class=\"page-head__media sig\">\n<img alt=\"R-Pro 25 Plus çatı kenet makinesi\" decoding=\"async\" fetchpriority=\"high\" height=\"765\" src=\"/site/img/r-pro-25-plus-kenet-makinesi.webp\" width=\"1208\"/>\n<div aria-hidden=\"true\" class=\"dim\"><span>Giriş 250 – 700 mm</span></div>\n</div>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "product-cards",
+    "data": {
+     "style": "tile",
+     "cta_eyebrow": "Seçim rehberi",
+     "cta_title": "Hangi model size uygun?",
+     "cta_text": "Çalışma şeklinize en yakın senaryoyu seçin.",
+     "cta_link_label": "Rehbere git",
+     "cta_url": "#h-rehber",
+     "eyebrow": "Modeller",
+     "title": "R-Pro serisi çatı kenet makineleri",
+     "text": "Modelin üzerine gelerek kısa açıklamasını görün, kartı açarak ayrıntılı özelliklere ulaşın.",
+     "link_label": "",
+     "link_url": "",
+     "category": "cati-kenet-makineleri",
+     "columns": "3",
+     "background": "white",
+     "anchor": "",
+     "heading_id": "h-modeller"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-karsilastirma\" class=\"section light\">\n<div class=\"container\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Karşılaştırma</p>\n<h2 id=\"h-karsilastirma\">R-Pro modelleri yan yana</h2>\n<p>Beş modelin şekillendirme değerleri aynıdır: 7 istasyon, 9 m/dk, 25 mm tava. Fark; kesim donanımı, kontrol ünitesi, ölçü ve ağırlıktadır.</p>\n</div>\n<div aria-labelledby=\"h-karsilastirma\" class=\"table-wrap reveal\" role=\"region\" tabindex=\"0\">\n<table class=\"compare\">\n<caption>R-Pro serisi çatı kenet makineleri teknik karşılaştırması</caption>\n<thead>\n<tr>\n<th scope=\"col\">Özellik</th>\n<th scope=\"col\"><a href=\"/urunler/cati-kenet-makineleri/r-pro-25-cati-kenet-makinesi\">R-Pro 25</a></th>\n<th scope=\"col\"><a href=\"/urunler/cati-kenet-makineleri/r-pro-25-plus-cati-kenet-makinesi\">R-Pro 25 Plus</a></th>\n<th scope=\"col\">R-Pro Max</th>\n<th scope=\"col\">R-Pro Duo</th>\n<th scope=\"col\">R-Pro Run</th>\n</tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Konumlandırma</th><td>Giriş seviyesi, hafif ve kompakt</td><td>Ölçülü üretim, çıkışta kesim</td><td>Tam donanım, çapaksız kesim</td><td>Girişte kesim, firesiz üretim</td><td>Tam otomatik üretim</td></tr>\n<tr><th scope=\"row\">Kesim donanımı</th><td class=\"no\">Yok</td><td>Çıkışta daire testere</td><td>Çıkışta manuel giyotin makas</td><td>Girişte makas</td><td>Çıkışta motorlu giyotin makas</td></tr>\n<tr><th scope=\"row\">Dijital kontrol ünitesi</th><td>Opsiyonel</td><td><span class=\"yes\">Standart</span></td><td><span class=\"yes\">Standart</span></td><td><span class=\"yes\">Standart</span></td><td><span class=\"yes\">Standart</span></td></tr>\n<tr><th scope=\"row\">İz yapıcı (nervür) ekipmanı</th><td class=\"no\">Yok</td><td><span class=\"yes\">Standart</span></td><td><span class=\"yes\">Standart</span></td><td><span class=\"yes\">Standart</span></td><td><span class=\"yes\">Standart</span></td></tr>\n<tr><th scope=\"row\">Ağırlık</th><td><b>190 kg</b></td><td><b>245 kg</b></td><td><b>300 kg</b></td><td><b>250 kg</b></td><td><b>375 kg</b></td></tr>\n<tr><th scope=\"row\">Ölçü (U × G × Y, tekerlekli)</th><td>900 × 1300 × 750 mm</td><td>1300 × 1300 × 750 mm</td><td>1300 × 1300 × 750 mm</td><td>1300 × 1300 × 750 mm</td><td>1000 × 1250 × 650 mm</td></tr>\n<tr><th scope=\"row\">Tava (hadve) yüksekliği</th><td>25 mm, tek geçiş</td><td>25 mm, tek geçiş</td><td>25 mm, tek geçiş</td><td>25 mm, tek geçiş</td><td>25 mm, tek geçiş</td></tr>\n<tr><th scope=\"row\">Çalışma hızı</th><td>9 m/dk</td><td>9 m/dk</td><td>9 m/dk</td><td>9 m/dk</td><td>9 m/dk</td></tr>\n<tr><th scope=\"row\">İstasyon sayısı</th><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>\n<tr><th scope=\"row\">Giriş genişliği</th><td>250–700 mm</td><td>250–700 mm</td><td>250–700 mm</td><td>250–700 mm</td><td>250–700 mm</td></tr>\n<tr><th scope=\"row\">Aks genişliği*</th><td>170–620 mm</td><td>170–620 mm</td><td>170–620 mm</td><td>170–620 mm</td><td>170–620 mm</td></tr>\n<tr><th scope=\"row\">En kısa pano boyu</th><td>500 mm</td><td>500 mm</td><td>500 mm</td><td>500 mm</td><td class=\"no\">Belirtilmemiş</td></tr>\n<tr><th scope=\"row\">Çalışma voltajı</th><td>220 V / 50 Hz / 1 faz</td><td>220 V / 50 Hz / 1 faz</td><td>220 V / 50 Hz / 1 faz</td><td>220 V / 50 Hz / 1 faz</td><td>220 V / 50 Hz / 1 faz</td></tr>\n<tr><th scope=\"row\">Motor gücü</th><td>1 × 1,1 kW</td><td>1 × 1,1 kW</td><td>1 × 1,1 kW</td><td>1 × 1,1 kW</td><td>1 × 1,1 kW</td></tr>\n<tr><th scope=\"row\">Garanti ve belge</th><td>2 yıl · CE</td><td>2 yıl · CE</td><td>2 yıl · CE</td><td>2 yıl · CE</td><td>2 yıl · CE</td></tr>\n</tbody>\n</table>\n</div>\n<p class=\"table-hint\">Tabloyu yana kaydırarak tüm modelleri görebilirsiniz. * Aks genişliği malzemeye göre değişebilir.</p>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-rehber\" class=\"section light is-white\">\n<div class=\"container\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Seçim rehberi</p>\n<h2 id=\"h-rehber\">Hangi model size uygun?</h2>\n<p>Doğru model, makineyi nerede kullanacağınıza ve tavayı nasıl keseceğinize göre belirlenir. Çalışma şeklinize en yakın senaryoyu seçin.</p>\n</div>\n<ul class=\"guide\">\n<li class=\"card reveal\"><div class=\"card__body\">\n<p class=\"guide__q\">Şantiyede çalışıyorum, makineyi araçla taşıyıp çatıya yakın kuracağım.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro 25</h3>\n<p>190 kg, üç parça. Binek araca sığar, iki kişiyle taşınır.</p>\n<a class=\"link\" href=\"/urunler/cati-kenet-makineleri/r-pro-25-cati-kenet-makinesi\">R-Pro 25'i incele<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n<li class=\"card reveal\" style=\"--d:.06s\"><div class=\"card__body\">\n<p class=\"guide__q\">Ölçülü kesim ve dijital kontrol istiyorum; boy ve adedi girip seri üretim yapacağım.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro 25 Plus / Max</h3>\n<p>Plus çıkışta testereyle, Max giyotin makasla çapaksız keser.</p>\n<a class=\"link\" href=\"#h-karsilastirma\">İki modeli karşılaştır<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n<li class=\"card reveal\" style=\"--d:.12s\"><div class=\"card__body\">\n<p class=\"guide__q\">Fire vermek istemiyorum; sacı düzken kesip sonra kenetlemek istiyorum.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro Duo</h3>\n<p>Kesim makine girişinde yapılır, tava formu kesimden etkilenmez.</p>\n<a class=\"link\" href=\"/urunler/cati-kenet-makineleri/r-pro-duo-cati-kenet-makinesi\">R-Pro Duo'yu incele<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n<li class=\"card reveal\" style=\"--d:.18s\"><div class=\"card__body\">\n<p class=\"guide__q\">Operatör makine başında beklemesin; tam otomatik üretim istiyorum.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro Run</h3>\n<p>Otomatik ve yarı otomatik mod; motorlu giyotin kesip devam eder.</p>\n<a class=\"link\" href=\"/urunler/cati-kenet-makineleri/r-pro-run-cati-kenet-makinesi\">R-Pro Run'ı incele<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n</ul>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-cta1\" class=\"series__cta\">\n<div class=\"container\">\n<div class=\"reveal\">\n<h2 id=\"h-cta1\">Doğru modeli seçmek için uzmanımıza danışın</h2>\n<p>Malzemenizi, tava boyunuzu ve aylık üretim miktarınızı paylaşın; size uygun R-Pro modelini birlikte belirleyelim.</p>\n</div>\n<div class=\"btn-row reveal\" style=\"--d:.1s\">\n<a class=\"btn\" href=\"#iletisim\">Bilgi Alın<svg aria-hidden=\"true\" class=\"icon arrow\"><use href=\"#i-arrow\"></use></svg></a>\n<a class=\"btn btn--wa\" href=\"https://wa.me/902123202069?text=Merhaba%2C%20%C3%A7at%C4%B1%20kenet%20makineleri%20hakk%C4%B1nda%20detayl%C4%B1%20bilgi%20almak%20istiyorum.\" rel=\"noopener\" target=\"_blank\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-wa\"></use></svg>WhatsApp'tan Yazın</a>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-malzeme\" class=\"section light is-white\">\n<div class=\"container mat-wrap\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Malzemeler</p>\n<h2 id=\"h-malzeme\">İşlenebilir malzemeler ve kalınlık aralıkları</h2>\n<p>R-Pro serisi beş farklı metali işler. Kalınlık aralıkları beş modelde de aynıdır; en geniş aralık 0,50–0,80 mm ile bakırdadır.</p>\n</div>\n<div aria-label=\"Malzemelere göre işlenebilir sac kalınlığı: titanyum çinko 0,60–0,80 mm; bakır 0,50–0,80 mm; alüminyum 0,60–0,80 mm; boyalı sac 0,50–0,70 mm; paslanmaz çelik 0,40–0,50 mm\" class=\"bars bars--wide reveal\" role=\"img\">\n<div class=\"bar\"><span class=\"bar__name\">Titanyum Çinko</span><span class=\"bar__val\">0,60–0,80 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:50%;--w:33.33%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Bakır</span><span class=\"bar__val\">0,50–0,80 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:33.33%;--w:50%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Alüminyum</span><span class=\"bar__val\">0,60–0,80 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:50%;--w:33.33%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Boyalı Sac</span><span class=\"bar__val\">0,50–0,70 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:33.33%;--w:33.33%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Paslanmaz Çelik</span><span class=\"bar__val\">0,40–0,50 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:16.67%;--w:16.67%\"></div></div></div>\n<div aria-hidden=\"true\" class=\"bars__axis\"><span>0,30</span><span>0,40</span><span>0,50</span><span>0,60</span><span>0,70</span><span>0,80</span><span>0,90</span></div>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-icerik\" class=\"section light\">\n<div class=\"container article\">\n<div class=\"article__main reveal\">\n<p class=\"eyebrow\">Bilgi</p>\n<h2 id=\"h-icerik\">Çatı kenet makinesi ne işe yarar?</h2>\n<p class=\"lead\">Çatı kenet makinesi, düz sacın iki kenarını yukarı doğru bükerek birbirine geçen erkek ve dişi kenet formunu oluşturur. Ortaya çıkan tavalar çatıda yan yana dizilir ve el aletiyle ya da kenet robotuyla kapatılır; yüzeyde vida deliği kalmaz.</p>\n<div>\n<h3>Hızlı ve verimli çatı kapama</h3>\n<p>R-Pro makineleri dakikada 9 metre tava üretir ve tava boyunda üst sınır yoktur. Saçaktan mahyaya tek parça tava çekilebildiği için ek yeri azalır, montaj hızlanır ve sızdırma riski düşer. Makine şantiyede, çatının yanında çalıştığından uzun tavaların nakliyesi de gerekmez.</p>\n</div>\n<div>\n<h3>Endüstriyel ve ticari çatılarda makine seçimi</h3>\n<p>Geniş yüzeyli endüstriyel ve ticari çatılarda aynı boyda çok sayıda tava gerekir. Bu işlerde boy ve adedin girildiği dijital kontrol ünitesi ile kesim donanımı belirleyicidir: R-Pro 25 Plus, R-Pro Max ve R-Pro Duo ölçüye gelince durur, R-Pro Run ise kesip üretime kendisi devam eder. Küçük ve parçalı çatılarda, sık taşınan işlerde 190 kg'lık R-Pro 25 daha pratiktir.</p>\n</div>\n</div>\n<aside aria-labelledby=\"h-avantaj\" class=\"article__side reveal\" style=\"--d:.1s\">\n<h3 id=\"h-avantaj\">Kenet çatının avantajları</h3>\n<ul class=\"adv\">\n<li><span aria-hidden=\"true\" class=\"sp\">01</span><h4>Dayanıklılık</h4><p>Tavalar gizli klipslerle bağlanır; metal ısıl genleşmede serbest çalışır ve kaplama uzun yıllar formunu korur.</p></li>\n<li><span aria-hidden=\"true\" class=\"sp\">02</span><h4>Hızlı montaj</h4><p>Tek parça uzun tavalar şantiyede üretilir; ek yeri ve işçilik süresi azalır.</p></li>\n<li><span aria-hidden=\"true\" class=\"sp\">03</span><h4>Estetik</h4><p>Düzgün ve paralel hadve çizgileri çatıda ve cephede sade, modern bir görünüm verir.</p></li>\n<li><span aria-hidden=\"true\" class=\"sp\">04</span><h4>Su yalıtımı</h4><p>Birleşim 25 mm yükseklikte kalır ve yüzeyde vida deliği olmaz; su birleşime ulaşmadan akar.</p></li>\n<li class=\"adv--green\"><span aria-hidden=\"true\" class=\"sp\">05</span><h4>Geri dönüştürülebilir malzeme</h4><p>Kenet çatıda kullanılan bakır, titanyum çinko ve alüminyum geri dönüştürülebilir metallerdir; tava şantiyede üretildiği için uzun tavaların nakliyesi de gerekmez.</p></li>\n</ul>\n</aside>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sss\" class=\"section light is-white\">\n<div class=\"container faq-wrap\">\n<div class=\"faq-side reveal\">\n<div class=\"sec-head\">\n<p class=\"eyebrow\">SSS</p>\n<h2 id=\"h-sss\">Çatı kenet makineleri hakkında sorular</h2>\n<p>Satın almadan önce en sık sorulan altı soru.</p>\n<a class=\"link\" href=\"#iletisim\">Soru sorun<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div>\n<figure class=\"faq-side__img\"><img alt=\"Kenet çatı sisteminde tavaların birleşim detayı\" decoding=\"async\" height=\"630\" loading=\"lazy\" src=\"/site/img/kenet-cati-sistemi-yakin.webp\" width=\"1120\"/></figure>\n</div>\n<div class=\"faq reveal\">\n<details open=\"\"><summary><h3>Kenet çatı makinesi hangi malzemeleri işler?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>R-Pro serisi beş metali işler: titanyum çinko (0,60–0,80 mm), bakır (0,50–0,80 mm), alüminyum (0,60–0,80 mm), boyalı sac (0,50–0,70 mm) ve paslanmaz çelik (0,40–0,50 mm). Bu aralıklar beş modelde de aynıdır.</p></div></details>\n<details><summary><h3>Makine şantiyeye nasıl taşınır?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>R-Pro makineleri tekerleklidir ve kısa sürede parçalara ayrılır. 190 kg ağırlığındaki R-Pro 25 üç parçaya ayrılır ve iki kişiyle taşınır. Makineler binek, station wagon ve panelvan araçlara sığar.</p></div></details>\n<details><summary><h3>Garanti ve servis nasıl işler?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>Tüm R-Pro çatı kenet makineleri 2 yıl garantilidir ve CE belgesine sahiptir. Her makine sevk öncesinde test ve muayeneden geçer. Teknik servis ve stoklu yedek parça desteğini doğrudan REİS Kenet Teknolojileri verir.</p></div></details>\n<details><summary><h3>Makineler hangi elektrikle çalışır?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>Beş model de 220 V / 50 Hz tek faz şebekeyle çalışır ve 1 adet 1,1 kW motor kullanır. Şantiyede üç faz bağlantı ya da ek pano gerekmez.</p></div></details>\n<details><summary><h3>En kısa ve en uzun tava boyu ne kadardır?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>R-Pro 25, R-Pro 25 Plus, R-Pro Max ve R-Pro Duo için en kısa pano boyu 500 mm'dir. Üst sınır yoktur; makine rulodan beslendiği sürece istenen uzunlukta tava üretir.</p></div></details>\n<details><summary><h3>Konik tava üretilebilir mi?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>Evet. Konik levhalar iki geçişte kenetlenir: önce bir kenar, sonra diğer kenar şekillendirilir. Tek taraflı kenet üretiminde en küçük aks ölçüsü 80 mm'dir.</p></div></details>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-diger\" class=\"section light\">\n<div class=\"container\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Diğer kategoriler</p>\n<h2 id=\"h-diger\">Makineyi tamamlayan ekipmanlar</h2>\n<p>Rulo açıcı sacı makineye besler, el aletleri üretilen tavaları çatıda kapatır.</p>\n</div>\n<div class=\"grid-3\">\n<a class=\"card reveal\" href=\"/urunler/rulo-acicilar\">\n<div class=\"media media--pad\" style=\"aspect-ratio:4/3\"><img alt=\"R1500 rulo açıcı\" class=\"nat\" decoding=\"async\" height=\"294\" loading=\"lazy\" src=\"/site/img/r1500-rulo-acici.webp\" width=\"350\"/></div>\n<div class=\"card__body\">\n<span class=\"row__count\">1 model</span>\n<h3>Rulo Açıcılar</h3>\n<p>1500 kg taşıma kapasiteli, 800 mm çalışma genişliğine sahip manuel R1500 rulo açıcı.</p>\n<span class=\"link\">Rulo açıcıyı incele<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></span>\n</div>\n</a>\n<a class=\"card reveal\" href=\"/urunler/kenet-cati-el-aletleri\" style=\"--d:.1s\">\n<div class=\"media media--pad\" style=\"aspect-ratio:4/3\"><img alt=\"SS tek kenet çatı kapama cakası\" class=\"nat\" decoding=\"async\" height=\"408\" loading=\"lazy\" src=\"/site/img/ss-tek-kenet-kapama-cakasi-90.webp\" width=\"408\"/></div>\n<div class=\"card__body\">\n<span class=\"row__count\">3 ürün</span>\n<h3>Kenet Çatı El Aletleri</h3>\n<p>Tek kenet (90°), çift kenet (180°) ve saçak kapama için 220 mm çalışma genişliğinde cakalar.</p>\n<span class=\"link\">El aletlerini incele<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></span>\n</div>\n</a>\n<a class=\"card reveal\" href=\"/katalog-dokuman\" style=\"--d:.2s;background:var(--tint)\">\n<div class=\"card__body\" style=\"align-content:center;gap:18px\">\n<svg aria-hidden=\"true\" class=\"icon\" style=\"width:36px;height:36px;stroke-width:1.3;color:var(--acc-t)\"><use href=\"#i-download\"></use></svg>\n<h3>Ürün Kataloğu</h3>\n<p>Tüm modellerin teknik özellikleri, üretilebilen tava formları ve el aletleri tek PDF'te.</p>\n<span class=\"link\">Kataloğu indir<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></span>\n</div>\n</a>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "contact-form",
+    "data": {
+     "variant": "contact",
+     "anchor": "iletisim",
+     "eyebrow": "Bilgi alın",
+     "title": "Hangi model size uygun? Birlikte seçelim",
+     "text": "İşinizin türünü ve malzemesini yazın, ekibimiz size en uygun R-Pro modelini önerip fiyatı iletsin.",
+     "whatsapp_text": "Merhaba, çatı kenet makineleri hakkında detaylı bilgi almak istiyorum.",
+     "extra_links": [],
+     "link_label": "",
+     "link_url": "",
+     "message_placeholder": "Malzeme, tava boyu, proje büyüklüğü…",
+     "other_option": "Emin değilim, öneri istiyorum",
+     "note": "Aynı gün içinde dönüş yapıyoruz.",
+     "success": "Teşekkürler, talebiniz alındı. En kısa sürede sizi arayacağız."
+    }
+   }
+  ]
+ },
+ {
+  "group": "cati-kenet-makineleri",
+  "lang": "en",
+  "order": 1,
+  "slug": "standing-seam-profiling-machines",
+  "title": "Standing Seam Profiling Machines",
+  "menu_title": "Standing Seam Profiling Machines",
+  "summary": "R-Pro standing seam profiling machines: 25 mm seam pan, 9 m/min speed, 7 stations. Compare the R-Pro 25, 25 Plus, Max, Duo and Run models.",
+  "cover_image": "/site/img/kenet-cati-boyali-sac-konut.webp",
+  "meta_title": "Standing Seam Profiling Machines | R-Pro Series | REİS Standing Seam",
+  "meta_description": "R-Pro standing seam profiling machines: 25 mm seam pan, 9 m/min speed, 7 stations. Compare the R-Pro 25, 25 Plus, Max, Duo and Run models.",
+  "schema": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://reiskenet.com.tr/en#organization\", \"name\": \"REİS Standing Seam Technologies\", \"alternateName\": \"REIS Standing Seam Technologies\", \"url\": \"https://reiskenet.com.tr/en\", \"logo\": \"https://reiskenet.com.tr/assets/logo/reis-kenet-logo.png\", \"description\": \"Manufacturer of standing seam profiling machines, decoilers and standing seam roofing hand tools.\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Konaklar Mah. Selvili Sk. No:1/2 4. Levent\", \"addressLocality\": \"Beşiktaş\", \"addressRegion\": \"İstanbul\", \"postalCode\": \"34330\", \"addressCountry\": \"TR\"}, \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactPoint\": {\"@type\": \"ContactPoint\", \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactType\": \"sales\", \"availableLanguage\": [\"tr\", \"en\", \"de\"]}, \"sameAs\": [\"https://www.facebook.com/reis.standing.seam.technologies\", \"https://www.youtube.com/@reis-standing-seam\", \"https://www.instagram.com/reis_standing_seam/\", \"https://www.tiktok.com/@reis.standing.sea\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://reiskenet.com.tr/en#website\", \"url\": \"https://reiskenet.com.tr/en\", \"name\": \"REİS Standing Seam Technologies\", \"inLanguage\": \"en\", \"publisher\": {\"@id\": \"https://reiskenet.com.tr/en#organization\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://reiskenet.com.tr/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Products\", \"item\": \"https://reiskenet.com.tr/en/products\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Standing Seam Profiling Machines\", \"item\": \"https://reiskenet.com.tr/en/standing-seam-profiling-machines\"}]}, {\"@type\": \"CollectionPage\", \"@id\": \"https://reiskenet.com.tr/en/standing-seam-profiling-machines#sayfa\", \"url\": \"https://reiskenet.com.tr/en/standing-seam-profiling-machines\", \"name\": \"Standing Seam Profiling Machines\", \"description\": \"REİS R-Pro series standing seam profiling machines: R-Pro 25, R-Pro 25 Plus, R-Pro Max, R-Pro Duo and R-Pro Run.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@id\": \"https://reiskenet.com.tr/en#website\"}, \"mainEntity\": {\"@type\": \"ItemList\", \"numberOfItems\": 5, \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"R-Pro 25\", \"url\": \"https://reiskenet.com.tr/en/product/r-pro-25-standing-seam-profiling-machine\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"R-Pro 25 Plus\", \"url\": \"https://reiskenet.com.tr/en/product/r-pro-25-plus-standing-seam-profiling-machine\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"R-Pro Max\", \"url\": \"https://reiskenet.com.tr/urun/r-pro-max-cati-kenet-makinesi\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"R-Pro Duo\", \"url\": \"https://reiskenet.com.tr/urun/r-pro-duo-cati-kenet-makinesi\"}, {\"@type\": \"ListItem\", \"position\": 5, \"name\": \"R-Pro Run\", \"url\": \"https://reiskenet.com.tr/urun/r-pro-run-cati-kenet-makinesi\"}]}}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Which materials does a standing seam machine process?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The R-Pro series processes five metals: titanium zinc (0.60–0.80 mm), copper (0.50–0.80 mm), aluminium (0.60–0.80 mm), painted sheet (0.50–0.70 mm) and stainless steel (0.40–0.50 mm). These ranges are the same on all five models.\"}}, {\"@type\": \"Question\", \"name\": \"How is the machine transported to the job site?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"R-Pro machines have wheels and can be taken apart in a short time. The 190 kg R-Pro 25 splits into three parts and is carried by two people. The machines fit in passenger cars, station wagons and panel vans.\"}}, {\"@type\": \"Question\", \"name\": \"How do the warranty and service work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"All R-Pro standing seam machines have a 2-year warranty and a CE certificate. Every machine goes through testing and inspection before shipping. Technical service and spare parts from stock are provided directly by REİS Standing Seam Technologies.\"}}, {\"@type\": \"Question\", \"name\": \"What electricity do the machines run on?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"All five models run on a 220 V / 50 Hz single-phase supply and use one 1.1 kW motor. No three-phase connection or extra panel is needed on site.\"}}, {\"@type\": \"Question\", \"name\": \"What are the shortest and longest pan lengths?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For the R-Pro 25, R-Pro 25 Plus, R-Pro Max and R-Pro Duo the shortest panel length is 500 mm. There is no upper limit; as long as the machine is fed from the coil, it produces pans of any length.\"}}, {\"@type\": \"Question\", \"name\": \"Can tapered pans be produced?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Tapered sheets are seamed in two passes: first one edge is formed, then the other. For single-sided seam production the smallest axle dimension is 80 mm.\"}}]}]}",
+  "blocks": [
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sayfa\" class=\"page-head page-head--cine\">\n<div aria-hidden=\"true\" class=\"ph__bg\"><img alt=\"\" decoding=\"async\" fetchpriority=\"high\" height=\"699\" src=\"/site/img/kenet-cati-boyali-sac-konut.webp\" width=\"1000\"/></div>\n<span aria-hidden=\"true\" class=\"ph__ghost\">R-PRO</span>\n<div class=\"container\">\n<nav aria-label=\"breadcrumb\" class=\"breadcrumb\">\n<ol>\n<li><a href=\"/en\">Home</a></li>\n<li><a href=\"/en/products\">Products</a></li>\n<li><span aria-current=\"page\">Standing Seam Profiling Machines</span></li>\n</ol>\n</nav>\n<div class=\"page-head__grid\">\n<div class=\"page-head__body\">\n<p class=\"eyebrow\">R-Pro series · 5 models</p>\n<h1 class=\"split\" id=\"h-sayfa\">Standing Seam Profiling Machines</h1>\n<p class=\"lead\">A standing seam machine is a portable roll-forming machine that forms a standing seam pan in a single pass from coil or flat sheet. All five models of the REİS R-Pro series form the 25 mm high pan over 7 stations at 9 m/min. The models differ in cutting, digital control and automation equipment.</p>\n<dl class=\"page-specs\">\n<div><dt>Pan height</dt><dd>25<small>mm</small></dd></div>\n<div><dt>Working speed</dt><dd>9<small>m/min</small></dd></div>\n<div><dt>Stations</dt><dd>7</dd></div>\n<div><dt>Feeding</dt><dd>220<small>V</small></dd></div>\n</dl>\n</div>\n<div class=\"page-head__media sig\">\n<img alt=\"R-Pro 25 Plus standing seam profiling machine\" decoding=\"async\" fetchpriority=\"high\" height=\"765\" src=\"/site/img/r-pro-25-plus-kenet-makinesi.webp\" width=\"1208\"/>\n<div aria-hidden=\"true\" class=\"dim\"><span>Entry 250 – 700 mm</span></div>\n</div>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "product-cards",
+    "data": {
+     "style": "tile",
+     "cta_eyebrow": "Selection guide",
+     "cta_title": "Which model suits you?",
+     "cta_text": "Choose the scenario closest to the way you work.",
+     "cta_link_label": "Go to the guide",
+     "cta_url": "#h-rehber",
+     "eyebrow": "Models",
+     "title": "R-Pro series standing seam profiling machines",
+     "text": "Hover over a model to see a short description, open the card for detailed specifications.",
+     "link_label": "",
+     "link_url": "",
+     "category": "@product:/en/product/r-pro-25-standing-seam-profiling-machine",
+     "columns": "3",
+     "background": "white",
+     "anchor": "",
+     "heading_id": "h-modeller"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-karsilastirma\" class=\"section light\">\n<div class=\"container\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Comparison</p>\n<h2 id=\"h-karsilastirma\">R-Pro models side by side</h2>\n<p>The forming values are the same on all five models: 7 stations, 9 m/min, 25 mm pan. The difference is in cutting equipment, control unit, dimensions and weight.</p>\n</div>\n<div aria-labelledby=\"h-karsilastirma\" class=\"table-wrap reveal\" role=\"region\" tabindex=\"0\">\n<table class=\"compare\">\n<caption>Technical comparison of R-Pro standing seam profiling machines</caption>\n<thead>\n<tr>\n<th scope=\"col\">Feature</th>\n<th scope=\"col\"><a href=\"/en/product/r-pro-25-standing-seam-profiling-machine\">R-Pro 25</a></th>\n<th scope=\"col\"><a href=\"/en/product/r-pro-25-plus-standing-seam-profiling-machine\">R-Pro 25 Plus</a></th>\n<th scope=\"col\">R-Pro Max</th>\n<th scope=\"col\">R-Pro Duo</th>\n<th scope=\"col\">R-Pro Run</th>\n</tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Positioning</th><td>Entry level, light and compact</td><td>Measured production, exit cutting</td><td>Fully equipped, burr-free cutting</td><td>Entry cutting, scrap-free production</td><td>Fully automatic production</td></tr>\n<tr><th scope=\"row\">Cutting equipment</th><td class=\"no\">None</td><td>Circular saw at the exit</td><td>Manual guillotine shear at the exit</td><td>Shear at the entry</td><td>Motorised guillotine shear at the exit</td></tr>\n<tr><th scope=\"row\">Digital control unit</th><td>Optional</td><td><span class=\"yes\">Standard</span></td><td><span class=\"yes\">Standard</span></td><td><span class=\"yes\">Standard</span></td><td><span class=\"yes\">Standard</span></td></tr>\n<tr><th scope=\"row\">Rib-forming (stiffening) device</th><td class=\"no\">None</td><td><span class=\"yes\">Standard</span></td><td><span class=\"yes\">Standard</span></td><td><span class=\"yes\">Standard</span></td><td><span class=\"yes\">Standard</span></td></tr>\n<tr><th scope=\"row\">Weight</th><td><b>190 kg</b></td><td><b>245 kg</b></td><td><b>300 kg</b></td><td><b>250 kg</b></td><td><b>375 kg</b></td></tr>\n<tr><th scope=\"row\">Dimensions (L × W × H, on wheels)</th><td>900 × 1300 × 750 mm</td><td>1300 × 1300 × 750 mm</td><td>1300 × 1300 × 750 mm</td><td>1300 × 1300 × 750 mm</td><td>1000 × 1250 × 650 mm</td></tr>\n<tr><th scope=\"row\">Pan (seam) height</th><td>25 mm, single pass</td><td>25 mm, single pass</td><td>25 mm, single pass</td><td>25 mm, single pass</td><td>25 mm, single pass</td></tr>\n<tr><th scope=\"row\">Working speed</th><td>9 m/min</td><td>9 m/min</td><td>9 m/min</td><td>9 m/min</td><td>9 m/min</td></tr>\n<tr><th scope=\"row\">Number of stations</th><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>\n<tr><th scope=\"row\">Entry width</th><td>250–700 mm</td><td>250–700 mm</td><td>250–700 mm</td><td>250–700 mm</td><td>250–700 mm</td></tr>\n<tr><th scope=\"row\">Axle width*</th><td>170–620 mm</td><td>170–620 mm</td><td>170–620 mm</td><td>170–620 mm</td><td>170–620 mm</td></tr>\n<tr><th scope=\"row\">Shortest panel length</th><td>500 mm</td><td>500 mm</td><td>500 mm</td><td>500 mm</td><td class=\"no\">Not specified</td></tr>\n<tr><th scope=\"row\">Operating voltage</th><td>220 V / 50 Hz / single phase</td><td>220 V / 50 Hz / single phase</td><td>220 V / 50 Hz / single phase</td><td>220 V / 50 Hz / single phase</td><td>220 V / 50 Hz / single phase</td></tr>\n<tr><th scope=\"row\">Motor power</th><td>1 × 1.1 kW</td><td>1 × 1.1 kW</td><td>1 × 1.1 kW</td><td>1 × 1.1 kW</td><td>1 × 1.1 kW</td></tr>\n<tr><th scope=\"row\">Warranty and certificate</th><td>2 years · CE</td><td>2 years · CE</td><td>2 years · CE</td><td>2 years · CE</td><td>2 years · CE</td></tr>\n</tbody>\n</table>\n</div>\n<p class=\"table-hint\">Scroll the table sideways to see all models. * Axle width may vary with the material.</p>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-rehber\" class=\"section light is-white\">\n<div class=\"container\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Selection guide</p>\n<h2 id=\"h-rehber\">Which model suits you?</h2>\n<p>The right model depends on where you will use the machine and how you will cut the pan. Choose the scenario closest to the way you work.</p>\n</div>\n<ul class=\"guide\">\n<li class=\"card reveal\"><div class=\"card__body\">\n<p class=\"guide__q\">I work on job sites, transporting the machine by car and setting it up close to the roof.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro 25</h3>\n<p>190 kg, three parts. Fits in a passenger car, carried by two people.</p>\n<a class=\"link\" href=\"/en/product/r-pro-25-standing-seam-profiling-machine\">Explore the R-Pro 25<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n<li class=\"card reveal\" style=\"--d:.06s\"><div class=\"card__body\">\n<p class=\"guide__q\">I want measured cutting and digital control; I will enter length and quantity and run series production.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro 25 Plus / Max</h3>\n<p>The Plus cuts with a saw at the exit, the Max cuts burr-free with a guillotine shear.</p>\n<a class=\"link\" href=\"#h-karsilastirma\">Compare the two models<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n<li class=\"card reveal\" style=\"--d:.12s\"><div class=\"card__body\">\n<p class=\"guide__q\">I do not want any scrap; I want to cut the sheet flat and then seam it.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro Duo</h3>\n<p>Cutting is done at the machine entry, so the pan profile is unaffected by the cut.</p>\n<a class=\"link\" href=\"/en/product/r-pro-duo-standing-seam-profiling-machine\">Explore the R-Pro Duo<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n<li class=\"card reveal\" style=\"--d:.18s\"><div class=\"card__body\">\n<p class=\"guide__q\">The operator should not have to wait at the machine; I want fully automatic production.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro Run</h3>\n<p>Automatic and semi-automatic mode; cuts with a motorised guillotine and continues.</p>\n<a class=\"link\" href=\"/en/product/r-pro-run-standing-seam-profiling-machine\">Explore the R-Pro Run<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n</ul>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-cta1\" class=\"series__cta\">\n<div class=\"container\">\n<div class=\"reveal\">\n<h2 id=\"h-cta1\">Ask our expert to choose the right model</h2>\n<p>Share your material, pan length and monthly production volume; let's determine the right R-Pro model together.</p>\n</div>\n<div class=\"btn-row reveal\" style=\"--d:.1s\">\n<a class=\"btn\" href=\"#iletisim\">Get in touch<svg aria-hidden=\"true\" class=\"icon arrow\"><use href=\"#i-arrow\"></use></svg></a>\n<a class=\"btn btn--wa\" href=\"https://wa.me/902123202069?text=Hello%2C%20I%20would%20like%20detailed%20information%20about%20standing%20seam%20profiling%20machines.\" rel=\"noopener\" target=\"_blank\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-wa\"></use></svg>Write on WhatsApp</a>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-malzeme\" class=\"section light is-white\">\n<div class=\"container mat-wrap\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Materials</p>\n<h2 id=\"h-malzeme\">Processable materials and thickness ranges</h2>\n<p>The R-Pro series processes five different metals. The thickness ranges are the same on all five models; the widest range, 0.50–0.80 mm, applies to copper.</p>\n</div>\n<div aria-label=\"Processable sheet thickness by material: titanium zinc 0.60–0.80 mm; copper 0.50–0.80 mm; aluminium 0.60–0.80 mm; painted sheet 0.50–0.70 mm; stainless steel 0.40–0.50 mm\" class=\"bars bars--wide reveal\" role=\"img\">\n<div class=\"bar\"><span class=\"bar__name\">Titanium Zinc</span><span class=\"bar__val\">0.60–0.80 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:50%;--w:33.33%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Copper</span><span class=\"bar__val\">0.50–0.80 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:33.33%;--w:50%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Aluminium</span><span class=\"bar__val\">0.60–0.80 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:50%;--w:33.33%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Painted Sheet</span><span class=\"bar__val\">0.50–0.70 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:33.33%;--w:33.33%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Stainless Steel</span><span class=\"bar__val\">0.40–0.50 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:16.67%;--w:16.67%\"></div></div></div>\n<div aria-hidden=\"true\" class=\"bars__axis\"><span>0,30</span><span>0,40</span><span>0,50</span><span>0,60</span><span>0,70</span><span>0,80</span><span>0,90</span></div>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-icerik\" class=\"section light\">\n<div class=\"container article\">\n<div class=\"article__main reveal\">\n<p class=\"eyebrow\">Information</p>\n<h2 id=\"h-icerik\">What is a standing seam machine used for?</h2>\n<p class=\"lead\">A standing seam machine bends both edges of a flat sheet upward to form interlocking male and female seam profiles. The resulting pans are laid side by side on the roof and closed with a hand tool or a seaming robot; no screw holes remain on the surface.</p>\n<div>\n<h3>Fast and efficient roofing</h3>\n<p>R-Pro machines produce 9 metres of pan per minute and there is no upper limit on pan length. Because a single pan can run from eaves to ridge, there are fewer joints, installation is faster and the risk of leaks drops. Since the machine works on site next to the roof, long pans do not need to be transported.</p>\n</div>\n<div>\n<h3>Choosing a machine for industrial and commercial roofs</h3>\n<p>Large industrial and commercial roofs need many pans of the same length. In such jobs the digital control unit, where length and quantity are entered, and the cutting equipment are decisive: the R-Pro 25 Plus, R-Pro Max and R-Pro Duo stop at the set length, while the R-Pro Run cuts and continues production by itself. For small, fragmented roofs and jobs that move often, the 190 kg R-Pro 25 is more practical.</p>\n</div>\n</div>\n<aside aria-labelledby=\"h-avantaj\" class=\"article__side reveal\" style=\"--d:.1s\">\n<h3 id=\"h-avantaj\">Advantages of standing seam roofs</h3>\n<ul class=\"adv\">\n<li><span aria-hidden=\"true\" class=\"sp\">01</span><h4>Durability</h4><p>Pans are fixed with concealed clips; the metal moves freely with thermal expansion and the roofing keeps its form for many years.</p></li>\n<li><span aria-hidden=\"true\" class=\"sp\">02</span><h4>Fast installation</h4><p>Long single-piece pans are produced on site; joints and labour time are reduced.</p></li>\n<li><span aria-hidden=\"true\" class=\"sp\">03</span><h4>Aesthetics</h4><p>Straight, parallel seam lines give roofs and façades a clean, modern look.</p></li>\n<li><span aria-hidden=\"true\" class=\"sp\">04</span><h4>Waterproofing</h4><p>The joint stays 25 mm high and there are no screw holes on the surface; water runs off before reaching the joint.</p></li>\n<li class=\"adv--green\"><span aria-hidden=\"true\" class=\"sp\">05</span><h4>Recyclable material</h4><p>The copper, titanium zinc and aluminium used in standing seam roofs are recyclable metals; because the pans are produced on site, long pans do not need to be transported.</p></li>\n</ul>\n</aside>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sss\" class=\"section light is-white\">\n<div class=\"container faq-wrap\">\n<div class=\"faq-side reveal\">\n<div class=\"sec-head\">\n<p class=\"eyebrow\">FAQ</p>\n<h2 id=\"h-sss\">Questions about standing seam machines</h2>\n<p>The six questions we are asked most before a purchase.</p>\n<a class=\"link\" href=\"#iletisim\">Ask a question<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div>\n<figure class=\"faq-side__img\"><img alt=\"Joint detail of pans in a standing seam roof system\" decoding=\"async\" height=\"630\" loading=\"lazy\" src=\"/site/img/kenet-cati-sistemi-yakin.webp\" width=\"1120\"/></figure>\n</div>\n<div class=\"faq reveal\">\n<details open=\"\"><summary><h3>Which materials does a standing seam machine process?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>The R-Pro series processes five metals: titanium zinc (0.60–0.80 mm), copper (0.50–0.80 mm), aluminium (0.60–0.80 mm), painted sheet (0.50–0.70 mm) and stainless steel (0.40–0.50 mm). These ranges are the same on all five models.</p></div></details>\n<details><summary><h3>How is the machine transported to the job site?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>R-Pro machines have wheels and can be taken apart in a short time. The 190 kg R-Pro 25 splits into three parts and is carried by two people. The machines fit in passenger cars, station wagons and panel vans.</p></div></details>\n<details><summary><h3>How do the warranty and service work?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>All R-Pro standing seam machines have a 2-year warranty and a CE certificate. Every machine goes through testing and inspection before shipping. Technical service and spare parts from stock are provided directly by REİS Standing Seam Technologies.</p></div></details>\n<details><summary><h3>What electricity do the machines run on?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>All five models run on a 220 V / 50 Hz single-phase supply and use one 1.1 kW motor. No three-phase connection or extra panel is needed on site.</p></div></details>\n<details><summary><h3>What are the shortest and longest pan lengths?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>For the R-Pro 25, R-Pro 25 Plus, R-Pro Max and R-Pro Duo the shortest panel length is 500 mm. There is no upper limit; as long as the machine is fed from the coil, it produces pans of any length.</p></div></details>\n<details><summary><h3>Can tapered pans be produced?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>Yes. Tapered sheets are seamed in two passes: first one edge is formed, then the other. For single-sided seam production the smallest axle dimension is 80 mm.</p></div></details>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-diger\" class=\"section light\">\n<div class=\"container\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Other categories</p>\n<h2 id=\"h-diger\">Equipment that completes the machine</h2>\n<p>The decoiler feeds the sheet into the machine and the hand tools close the formed pans on the roof.</p>\n</div>\n<div class=\"grid-3\">\n<a class=\"card reveal\" href=\"/en/decoilers\">\n<div class=\"media media--pad\" style=\"aspect-ratio:4/3\"><img alt=\"R1500 decoiler\" class=\"nat\" decoding=\"async\" height=\"294\" loading=\"lazy\" src=\"/site/img/r1500-rulo-acici.webp\" width=\"350\"/></div>\n<div class=\"card__body\">\n<span class=\"row__count\">1 model</span>\n<h3>Decoilers</h3>\n<p>Manual R1500 decoiler with a 1500 kg capacity and 800 mm working width.</p>\n<span class=\"link\">Explore the decoiler<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></span>\n</div>\n</a>\n<a class=\"card reveal\" href=\"/en/roofing-tools\" style=\"--d:.1s\">\n<div class=\"media media--pad\" style=\"aspect-ratio:4/3\"><img alt=\"SS single lock roof seaming hand seamer\" class=\"nat\" decoding=\"async\" height=\"408\" loading=\"lazy\" src=\"/site/img/ss-tek-kenet-kapama-cakasi-90.webp\" width=\"408\"/></div>\n<div class=\"card__body\">\n<span class=\"row__count\">3 products</span>\n<h3>Roofing Tools</h3>\n<p>Hand seamers with a 220 mm working width for single lock (90°), double lock (180°) and eaves closing.</p>\n<span class=\"link\">Explore the hand tools<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></span>\n</div>\n</a>\n<a class=\"card reveal\" href=\"/en/catalogue\" style=\"--d:.2s;background:var(--tint)\">\n<div class=\"card__body\" style=\"align-content:center;gap:18px\">\n<svg aria-hidden=\"true\" class=\"icon\" style=\"width:36px;height:36px;stroke-width:1.3;color:var(--acc-t)\"><use href=\"#i-download\"></use></svg>\n<h3>Product Catalogue</h3>\n<p>Technical specifications of all models, producible pan profiles and hand tools in a single PDF.</p>\n<span class=\"link\">Download the catalogue<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></span>\n</div>\n</a>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "contact-form",
+    "data": {
+     "variant": "contact",
+     "anchor": "iletisim",
+     "eyebrow": "Get information",
+     "title": "Which model suits you? Let's choose together",
+     "text": "Tell us your type of work and material; our team will recommend the most suitable R-Pro model and send the price.",
+     "whatsapp_text": "Hello, I would like detailed information about standing seam profiling machines.",
+     "extra_links": [],
+     "link_label": "",
+     "link_url": "",
+     "message_placeholder": "Material, pan length, project size…",
+     "other_option": "Not sure, I would like a recommendation",
+     "note": "We reply within the same day.",
+     "success": "Thank you, your request has been received. We will call you shortly."
+    }
+   }
+  ]
+ },
+ {
+  "group": "cati-kenet-makineleri",
+  "lang": "de",
+  "order": 1,
+  "slug": "stehfalzmaschine",
+  "title": "Stehfalz-Profiliermaschinen",
+  "menu_title": "Stehfalz-Profiliermaschinen",
+  "summary": "R-Pro Stehfalz-Profiliermaschinen: 25-mm-Falzbahn, 9 m/min, 7 Stationen. Vergleichen Sie die Modelle R-Pro 25, 25 Plus, Max, Duo und Run.",
+  "cover_image": "/site/img/kenet-cati-boyali-sac-konut.webp",
+  "meta_title": "Stehfalz-Profiliermaschinen | R-Pro-Serie | REİS Stehfalz",
+  "meta_description": "R-Pro Stehfalz-Profiliermaschinen: 25-mm-Falzbahn, 9 m/min, 7 Stationen. Vergleichen Sie die Modelle R-Pro 25, 25 Plus, Max, Duo und Run.",
+  "schema": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://reiskenet.com.tr/ger#organization\", \"name\": \"REİS Stehfalz-Technologien\", \"alternateName\": \"REIS Standing Seam Technologies\", \"url\": \"https://reiskenet.com.tr/ger\", \"logo\": \"https://reiskenet.com.tr/assets/logo/reis-kenet-logo.png\", \"description\": \"Hersteller von Stehfalz-Profiliermaschinen, Abwickelhaspeln und Stehfalz-Dachdeckerwerkzeugen.\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Konaklar Mah. Selvili Sk. No:1/2 4. Levent\", \"addressLocality\": \"Beşiktaş\", \"addressRegion\": \"İstanbul\", \"postalCode\": \"34330\", \"addressCountry\": \"TR\"}, \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactPoint\": {\"@type\": \"ContactPoint\", \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactType\": \"sales\", \"availableLanguage\": [\"tr\", \"en\", \"de\"]}, \"sameAs\": [\"https://www.facebook.com/reis.standing.seam.technologies\", \"https://www.youtube.com/@reis-standing-seam\", \"https://www.instagram.com/reis_standing_seam/\", \"https://www.tiktok.com/@reis.standing.sea\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://reiskenet.com.tr/ger#website\", \"url\": \"https://reiskenet.com.tr/ger\", \"name\": \"REİS Stehfalz-Technologien\", \"inLanguage\": \"de\", \"publisher\": {\"@id\": \"https://reiskenet.com.tr/ger#organization\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Startseite\", \"item\": \"https://reiskenet.com.tr/ger\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Produkte\", \"item\": \"https://reiskenet.com.tr/ger/products\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Stehfalz-Profiliermaschinen\", \"item\": \"https://reiskenet.com.tr/ger/stehfalzmaschine\"}]}, {\"@type\": \"CollectionPage\", \"@id\": \"https://reiskenet.com.tr/ger/stehfalzmaschine#sayfa\", \"url\": \"https://reiskenet.com.tr/ger/stehfalzmaschine\", \"name\": \"Stehfalz-Profiliermaschinen\", \"description\": \"REİS Stehfalz-Profiliermaschinen der R-Pro-Serie: R-Pro 25, R-Pro 25 Plus, R-Pro Max, R-Pro Duo und R-Pro Run.\", \"inLanguage\": \"de\", \"isPartOf\": {\"@id\": \"https://reiskenet.com.tr/ger#website\"}, \"mainEntity\": {\"@type\": \"ItemList\", \"numberOfItems\": 5, \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"R-Pro 25\", \"url\": \"https://reiskenet.com.tr/ger/product/r-pro-25-standing-seam-profiling-machine-ger\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"R-Pro 25 Plus\", \"url\": \"https://reiskenet.com.tr/ger/product/r-pro-25-plus-standing-seam-profiling-machine-ger\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"R-Pro Max\", \"url\": \"https://reiskenet.com.tr/urun/r-pro-max-cati-kenet-makinesi\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"R-Pro Duo\", \"url\": \"https://reiskenet.com.tr/urun/r-pro-duo-cati-kenet-makinesi\"}, {\"@type\": \"ListItem\", \"position\": 5, \"name\": \"R-Pro Run\", \"url\": \"https://reiskenet.com.tr/urun/r-pro-run-cati-kenet-makinesi\"}]}}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Welche Materialien verarbeitet eine Stehfalzmaschine?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Die R-Pro-Serie verarbeitet fünf Metalle: Titanzink (0,60–0,80 mm), Kupfer (0,50–0,80 mm), Aluminium (0,60–0,80 mm), lackiertes Blech (0,50–0,70 mm) und Edelstahl (0,40–0,50 mm). Diese Bereiche sind bei allen fünf Modellen gleich.\"}}, {\"@type\": \"Question\", \"name\": \"Wie wird die Maschine zur Baustelle transportiert?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"R-Pro-Maschinen haben Räder und lassen sich in kurzer Zeit zerlegen. Die 190 kg schwere R-Pro 25 lässt sich in drei Teile zerlegen und wird von zwei Personen getragen. Die Maschinen passen in Pkw, Kombi und Kastenwagen.\"}}, {\"@type\": \"Question\", \"name\": \"Wie funktionieren Garantie und Service?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Alle R-Pro Stehfalzmaschinen haben 2 Jahre Garantie und ein CE-Zertifikat. Jede Maschine durchläuft vor dem Versand Test und Prüfung. Technischer Service und Ersatzteile ab Lager kommen direkt von REİS Stehfalz-Technologien.\"}}, {\"@type\": \"Question\", \"name\": \"Mit welchem Strom arbeiten die Maschinen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Alle fünf Modelle laufen an einem einphasigen 220-V-/50-Hz-Netz und nutzen einen 1,1-kW-Motor. Auf der Baustelle wird weder ein Drehstromanschluss noch ein zusätzlicher Schaltschrank benötigt.\"}}, {\"@type\": \"Question\", \"name\": \"Wie lang sind die kürzeste und die längste Bahn?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Für R-Pro 25, R-Pro 25 Plus, R-Pro Max und R-Pro Duo beträgt die kürzeste Bahnlänge 500 mm. Eine Obergrenze gibt es nicht; solange die Maschine vom Coil gespeist wird, produziert sie Bahnen in beliebiger Länge.\"}}, {\"@type\": \"Question\", \"name\": \"Können konische Bahnen hergestellt werden?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ja. Konische Bleche werden in zwei Durchgängen gefalzt: erst wird die eine Kante geformt, dann die andere. Bei der Herstellung einseitiger Falze beträgt das kleinste Achsmaß 80 mm.\"}}]}]}",
+  "blocks": [
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sayfa\" class=\"page-head page-head--cine\">\n<div aria-hidden=\"true\" class=\"ph__bg\"><img alt=\"\" decoding=\"async\" fetchpriority=\"high\" height=\"699\" src=\"/site/img/kenet-cati-boyali-sac-konut.webp\" width=\"1000\"/></div>\n<span aria-hidden=\"true\" class=\"ph__ghost\">R-PRO</span>\n<div class=\"container\">\n<nav aria-label=\"breadcrumb\" class=\"breadcrumb\">\n<ol>\n<li><a href=\"/ger\">Startseite</a></li>\n<li><a href=\"/ger/products\">Produkte</a></li>\n<li><span aria-current=\"page\">Stehfalz-Profiliermaschinen</span></li>\n</ol>\n</nav>\n<div class=\"page-head__grid\">\n<div class=\"page-head__body\">\n<p class=\"eyebrow\">R-Pro-Serie · 5 Modelle</p>\n<h1 class=\"split\" id=\"h-sayfa\">Stehfalz-Profiliermaschinen</h1>\n<p class=\"lead\">Eine Stehfalzmaschine ist eine tragbare Rollformmaschine, die aus Coil oder Tafelblech in einem Durchgang eine Stehfalzbahn formt. Alle fünf Modelle der REİS R-Pro-Serie formen die 25 mm hohe Bahn über 7 Stationen mit 9 m/min. Die Modelle unterscheiden sich in Schneid-, Digitalsteuerungs- und Automatisierungsausstattung.</p>\n<dl class=\"page-specs\">\n<div><dt>Bahnhöhe</dt><dd>25<small>mm</small></dd></div>\n<div><dt>Arbeitsgeschwindigkeit</dt><dd>9<small>m/min</small></dd></div>\n<div><dt>Stationen</dt><dd>7</dd></div>\n<div><dt>Zuführung</dt><dd>220<small>V</small></dd></div>\n</dl>\n</div>\n<div class=\"page-head__media sig\">\n<img alt=\"R-Pro 25 Plus Stehfalz-Profiliermaschine\" decoding=\"async\" fetchpriority=\"high\" height=\"765\" src=\"/site/img/r-pro-25-plus-kenet-makinesi.webp\" width=\"1208\"/>\n<div aria-hidden=\"true\" class=\"dim\"><span>Einlauf 250 – 700 mm</span></div>\n</div>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "product-cards",
+    "data": {
+     "style": "tile",
+     "cta_eyebrow": "Auswahlhilfe",
+     "cta_title": "Welches Modell passt zu Ihnen?",
+     "cta_text": "Wählen Sie das Szenario, das Ihrer Arbeitsweise am nächsten kommt.",
+     "cta_link_label": "Zur Auswahlhilfe",
+     "cta_url": "#h-rehber",
+     "eyebrow": "Modelle",
+     "title": "R-Pro-Serie Stehfalz-Profiliermaschinen",
+     "text": "Fahren Sie mit der Maus über ein Modell für eine Kurzbeschreibung und öffnen Sie die Karte für die Details.",
+     "link_label": "",
+     "link_url": "",
+     "category": "@product:/ger/product/r-pro-25-standing-seam-profiling-machine-ger",
+     "columns": "3",
+     "background": "white",
+     "anchor": "",
+     "heading_id": "h-modeller"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-karsilastirma\" class=\"section light\">\n<div class=\"container\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Vergleich</p>\n<h2 id=\"h-karsilastirma\">R-Pro-Modelle im Vergleich</h2>\n<p>Die Formwerte sind bei allen fünf Modellen gleich: 7 Stationen, 9 m/min, 25-mm-Bahn. Unterschiede gibt es bei Schneidausstattung, Steuereinheit, Maßen und Gewicht.</p>\n</div>\n<div aria-labelledby=\"h-karsilastirma\" class=\"table-wrap reveal\" role=\"region\" tabindex=\"0\">\n<table class=\"compare\">\n<caption>Technischer Vergleich der R-Pro Stehfalz-Profiliermaschinen</caption>\n<thead>\n<tr>\n<th scope=\"col\">Merkmal</th>\n<th scope=\"col\"><a href=\"/ger/product/r-pro-25-standing-seam-profiling-machine-ger\">R-Pro 25</a></th>\n<th scope=\"col\"><a href=\"/ger/product/r-pro-25-plus-standing-seam-profiling-machine-ger\">R-Pro 25 Plus</a></th>\n<th scope=\"col\">R-Pro Max</th>\n<th scope=\"col\">R-Pro Duo</th>\n<th scope=\"col\">R-Pro Run</th>\n</tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Positionierung</th><td>Einstiegsmodell, leicht und kompakt</td><td>Längenbezogene Produktion, Schnitt am Ausgang</td><td>Vollausstattung, gratfreier Schnitt</td><td>Schnitt am Eingang, verschnittfreie Produktion</td><td>Vollautomatische Produktion</td></tr>\n<tr><th scope=\"row\">Schneidausstattung</th><td class=\"no\">Keine</td><td>Kreissäge am Ausgang</td><td>Manuelle Guillotineschere am Ausgang</td><td>Schere am Eingang</td><td>Motorisierte Guillotineschere am Ausgang</td></tr>\n<tr><th scope=\"row\">Digitale Steuereinheit</th><td>Optional</td><td><span class=\"yes\">Serienmäßig</span></td><td><span class=\"yes\">Serienmäßig</span></td><td><span class=\"yes\">Serienmäßig</span></td><td><span class=\"yes\">Serienmäßig</span></td></tr>\n<tr><th scope=\"row\">Sickeneinrichtung (Versteifungsrippe)</th><td class=\"no\">Keine</td><td><span class=\"yes\">Serienmäßig</span></td><td><span class=\"yes\">Serienmäßig</span></td><td><span class=\"yes\">Serienmäßig</span></td><td><span class=\"yes\">Serienmäßig</span></td></tr>\n<tr><th scope=\"row\">Gewicht</th><td><b>190 kg</b></td><td><b>245 kg</b></td><td><b>300 kg</b></td><td><b>250 kg</b></td><td><b>375 kg</b></td></tr>\n<tr><th scope=\"row\">Maße (L × B × H, auf Rädern)</th><td>900 × 1300 × 750 mm</td><td>1300 × 1300 × 750 mm</td><td>1300 × 1300 × 750 mm</td><td>1300 × 1300 × 750 mm</td><td>1000 × 1250 × 650 mm</td></tr>\n<tr><th scope=\"row\">Bahnhöhe (Falzhöhe)</th><td>25 mm, ein Durchgang</td><td>25 mm, ein Durchgang</td><td>25 mm, ein Durchgang</td><td>25 mm, ein Durchgang</td><td>25 mm, ein Durchgang</td></tr>\n<tr><th scope=\"row\">Arbeitsgeschwindigkeit</th><td>9 m/min</td><td>9 m/min</td><td>9 m/min</td><td>9 m/min</td><td>9 m/min</td></tr>\n<tr><th scope=\"row\">Anzahl der Stationen</th><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>\n<tr><th scope=\"row\">Einlaufbreite</th><td>250–700 mm</td><td>250–700 mm</td><td>250–700 mm</td><td>250–700 mm</td><td>250–700 mm</td></tr>\n<tr><th scope=\"row\">Achsbreite*</th><td>170–620 mm</td><td>170–620 mm</td><td>170–620 mm</td><td>170–620 mm</td><td>170–620 mm</td></tr>\n<tr><th scope=\"row\">Kürzeste Bahnlänge</th><td>500 mm</td><td>500 mm</td><td>500 mm</td><td>500 mm</td><td class=\"no\">Nicht angegeben</td></tr>\n<tr><th scope=\"row\">Betriebsspannung</th><td>220 V / 50 Hz / einphasig</td><td>220 V / 50 Hz / einphasig</td><td>220 V / 50 Hz / einphasig</td><td>220 V / 50 Hz / einphasig</td><td>220 V / 50 Hz / einphasig</td></tr>\n<tr><th scope=\"row\">Motorleistung</th><td>1 × 1,1 kW</td><td>1 × 1,1 kW</td><td>1 × 1,1 kW</td><td>1 × 1,1 kW</td><td>1 × 1,1 kW</td></tr>\n<tr><th scope=\"row\">Garantie und Zertifikat</th><td>2 Jahre · CE</td><td>2 Jahre · CE</td><td>2 Jahre · CE</td><td>2 Jahre · CE</td><td>2 Jahre · CE</td></tr>\n</tbody>\n</table>\n</div>\n<p class=\"table-hint\">Scrollen Sie die Tabelle seitlich, um alle Modelle zu sehen. * Die Achsbreite kann je nach Material variieren.</p>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-rehber\" class=\"section light is-white\">\n<div class=\"container\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Auswahlhilfe</p>\n<h2 id=\"h-rehber\">Welches Modell passt zu Ihnen?</h2>\n<p>Das richtige Modell hängt davon ab, wo Sie die Maschine einsetzen und wie Sie die Bahn schneiden. Wählen Sie das Szenario, das Ihrer Arbeitsweise am nächsten kommt.</p>\n</div>\n<ul class=\"guide\">\n<li class=\"card reveal\"><div class=\"card__body\">\n<p class=\"guide__q\">Ich arbeite auf Baustellen, transportiere die Maschine im Auto und baue sie nahe am Dach auf.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro 25</h3>\n<p>190 kg, drei Teile. Passt in einen Pkw, von zwei Personen tragbar.</p>\n<a class=\"link\" href=\"/ger/product/r-pro-25-standing-seam-profiling-machine-ger\">R-Pro 25 ansehen<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n<li class=\"card reveal\" style=\"--d:.06s\"><div class=\"card__body\">\n<p class=\"guide__q\">Ich möchte längenbezogenes Schneiden und digitale Steuerung; ich gebe Länge und Stückzahl ein und produziere in Serie.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro 25 Plus / Max</h3>\n<p>Die Plus schneidet am Ausgang mit der Säge, die Max gratfrei mit einer Guillotineschere.</p>\n<a class=\"link\" href=\"#h-karsilastirma\">Beide Modelle vergleichen<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n<li class=\"card reveal\" style=\"--d:.12s\"><div class=\"card__body\">\n<p class=\"guide__q\">Ich möchte keinen Verschnitt; ich will das Blech flach schneiden und danach falzen.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro Duo</h3>\n<p>Der Schnitt erfolgt am Maschineneingang, das Bahnprofil bleibt vom Schnitt unbeeinflusst.</p>\n<a class=\"link\" href=\"/ger/product/r-pro-duo-standing-seam-profiling-machine-ger\">R-Pro Duo ansehen<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n<li class=\"card reveal\" style=\"--d:.18s\"><div class=\"card__body\">\n<p class=\"guide__q\">Der Bediener soll nicht an der Maschine warten müssen; ich möchte vollautomatische Produktion.</p>\n<h3 class=\"guide__a\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg>R-Pro Run</h3>\n<p>Automatik- und Halbautomatikmodus; schneidet mit motorisierter Guillotine und macht weiter.</p>\n<a class=\"link\" href=\"/ger/product/r-pro-run-standing-seam-profiling-machine-ger\">R-Pro Run ansehen<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div></li>\n</ul>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-cta1\" class=\"series__cta\">\n<div class=\"container\">\n<div class=\"reveal\">\n<h2 id=\"h-cta1\">Lassen Sie sich von unserem Experten beraten</h2>\n<p>Teilen Sie uns Material, Bahnlänge und monatliche Produktionsmenge mit; wir bestimmen gemeinsam das passende R-Pro-Modell.</p>\n</div>\n<div class=\"btn-row reveal\" style=\"--d:.1s\">\n<a class=\"btn\" href=\"#iletisim\">Anfrage senden<svg aria-hidden=\"true\" class=\"icon arrow\"><use href=\"#i-arrow\"></use></svg></a>\n<a class=\"btn btn--wa\" href=\"https://wa.me/902123202069?text=Guten%20Tag%2C%20ich%20h%C3%A4tte%20gern%20detaillierte%20Informationen%20zu%20Stehfalz-Profiliermaschinen.\" rel=\"noopener\" target=\"_blank\"><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-wa\"></use></svg>Per WhatsApp schreiben</a>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-malzeme\" class=\"section light is-white\">\n<div class=\"container mat-wrap\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Materialien</p>\n<h2 id=\"h-malzeme\">Verarbeitbare Materialien und Dickenbereiche</h2>\n<p>Die R-Pro-Serie verarbeitet fünf verschiedene Metalle. Die Dickenbereiche sind bei allen fünf Modellen gleich; der größte Bereich, 0,50–0,80 mm, gilt für Kupfer.</p>\n</div>\n<div aria-label=\"Verarbeitbare Blechdicke je Material: Titanzink 0,60–0,80 mm; Kupfer 0,50–0,80 mm; Aluminium 0,60–0,80 mm; lackiertes Blech 0,50–0,70 mm; Edelstahl 0,40–0,50 mm\" class=\"bars bars--wide reveal\" role=\"img\">\n<div class=\"bar\"><span class=\"bar__name\">Titanzink</span><span class=\"bar__val\">0,60–0,80 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:50%;--w:33.33%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Kupfer</span><span class=\"bar__val\">0,50–0,80 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:33.33%;--w:50%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Aluminium</span><span class=\"bar__val\">0,60–0,80 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:50%;--w:33.33%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Lackiertes Blech</span><span class=\"bar__val\">0,50–0,70 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:33.33%;--w:33.33%\"></div></div></div>\n<div class=\"bar\"><span class=\"bar__name\">Edelstahl</span><span class=\"bar__val\">0,40–0,50 <small>mm</small></span><div class=\"bar__track\"><div class=\"bar__fill\" style=\"--l:16.67%;--w:16.67%\"></div></div></div>\n<div aria-hidden=\"true\" class=\"bars__axis\"><span>0,30</span><span>0,40</span><span>0,50</span><span>0,60</span><span>0,70</span><span>0,80</span><span>0,90</span></div>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-icerik\" class=\"section light\">\n<div class=\"container article\">\n<div class=\"article__main reveal\">\n<p class=\"eyebrow\">Information</p>\n<h2 id=\"h-icerik\">Wofür wird eine Stehfalzmaschine eingesetzt?</h2>\n<p class=\"lead\">Eine Stehfalzmaschine biegt beide Kanten eines flachen Blechs nach oben und erzeugt so ineinandergreifende Hohl- und Vollfalzprofile. Die entstandenen Bahnen werden auf dem Dach nebeneinander verlegt und mit einem Handwerkzeug oder Falzroboter geschlossen; auf der Oberfläche bleiben keine Schraublöcher.</p>\n<div>\n<h3>Schnelle und effiziente Dacheindeckung</h3>\n<p>R-Pro-Maschinen produzieren 9 Meter Bahn pro Minute, und die Bahnlänge ist nach oben nicht begrenzt. Weil eine Bahn in einem Stück von der Traufe bis zum First reichen kann, gibt es weniger Stöße, die Montage geht schneller und das Leckrisiko sinkt. Da die Maschine auf der Baustelle neben dem Dach arbeitet, entfällt auch der Transport langer Bahnen.</p>\n</div>\n<div>\n<h3>Maschinenwahl für Industrie- und Gewerbedächer</h3>\n<p>Große Industrie- und Gewerbedächer benötigen viele Bahnen gleicher Länge. Hier sind die digitale Steuereinheit zur Eingabe von Länge und Stückzahl und die Schneidausstattung entscheidend: R-Pro 25 Plus, R-Pro Max und R-Pro Duo stoppen bei der eingestellten Länge, die R-Pro Run schneidet und produziert selbstständig weiter. Für kleine, kleinteilige Dächer und häufig wechselnde Einsatzorte ist die nur 190 kg schwere R-Pro 25 praktischer.</p>\n</div>\n</div>\n<aside aria-labelledby=\"h-avantaj\" class=\"article__side reveal\" style=\"--d:.1s\">\n<h3 id=\"h-avantaj\">Vorteile von Stehfalzdächern</h3>\n<ul class=\"adv\">\n<li><span aria-hidden=\"true\" class=\"sp\">01</span><h4>Langlebigkeit</h4><p>Die Bahnen werden mit verdeckten Klammern befestigt; das Metall kann sich bei Wärmeausdehnung frei bewegen und die Eindeckung behält über Jahre ihre Form.</p></li>\n<li><span aria-hidden=\"true\" class=\"sp\">02</span><h4>Schnelle Montage</h4><p>Lange, einteilige Bahnen werden auf der Baustelle produziert; Stöße und Arbeitszeit verringern sich.</p></li>\n<li><span aria-hidden=\"true\" class=\"sp\">03</span><h4>Ästhetik</h4><p>Gerade, parallele Falzlinien verleihen Dach und Fassade ein klares, modernes Erscheinungsbild.</p></li>\n<li><span aria-hidden=\"true\" class=\"sp\">04</span><h4>Abdichtung</h4><p>Die Verbindung bleibt 25 mm hoch und auf der Oberfläche gibt es keine Schraublöcher; Wasser läuft ab, bevor es die Verbindung erreicht.</p></li>\n<li class=\"adv--green\"><span aria-hidden=\"true\" class=\"sp\">05</span><h4>Recycelbares Material</h4><p>Das für Stehfalzdächer verwendete Kupfer, Titanzink und Aluminium sind recycelbare Metalle; da die Bahnen auf der Baustelle produziert werden, entfällt der Transport langer Bahnen.</p></li>\n</ul>\n</aside>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sss\" class=\"section light is-white\">\n<div class=\"container faq-wrap\">\n<div class=\"faq-side reveal\">\n<div class=\"sec-head\">\n<p class=\"eyebrow\">FAQ</p>\n<h2 id=\"h-sss\">Fragen zu Stehfalzmaschinen</h2>\n<p>Die sechs Fragen, die vor einem Kauf am häufigsten gestellt werden.</p>\n<a class=\"link\" href=\"#iletisim\">Frage stellen<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></a>\n</div>\n<figure class=\"faq-side__img\"><img alt=\"Verbindungsdetail der Bahnen im Stehfalz-Dachsystem\" decoding=\"async\" height=\"630\" loading=\"lazy\" src=\"/site/img/kenet-cati-sistemi-yakin.webp\" width=\"1120\"/></figure>\n</div>\n<div class=\"faq reveal\">\n<details open=\"\"><summary><h3>Welche Materialien verarbeitet eine Stehfalzmaschine?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>Die R-Pro-Serie verarbeitet fünf Metalle: Titanzink (0,60–0,80 mm), Kupfer (0,50–0,80 mm), Aluminium (0,60–0,80 mm), lackiertes Blech (0,50–0,70 mm) und Edelstahl (0,40–0,50 mm). Diese Bereiche sind bei allen fünf Modellen gleich.</p></div></details>\n<details><summary><h3>Wie wird die Maschine zur Baustelle transportiert?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>R-Pro-Maschinen haben Räder und lassen sich in kurzer Zeit zerlegen. Die 190 kg schwere R-Pro 25 lässt sich in drei Teile zerlegen und wird von zwei Personen getragen. Die Maschinen passen in Pkw, Kombi und Kastenwagen.</p></div></details>\n<details><summary><h3>Wie funktionieren Garantie und Service?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>Alle R-Pro Stehfalzmaschinen haben 2 Jahre Garantie und ein CE-Zertifikat. Jede Maschine durchläuft vor dem Versand Test und Prüfung. Technischer Service und Ersatzteile ab Lager kommen direkt von REİS Stehfalz-Technologien.</p></div></details>\n<details><summary><h3>Mit welchem Strom arbeiten die Maschinen?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>Alle fünf Modelle laufen an einem einphasigen 220-V-/50-Hz-Netz und nutzen einen 1,1-kW-Motor. Auf der Baustelle wird weder ein Drehstromanschluss noch ein zusätzlicher Schaltschrank benötigt.</p></div></details>\n<details><summary><h3>Wie lang sind die kürzeste und die längste Bahn?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>Für R-Pro 25, R-Pro 25 Plus, R-Pro Max und R-Pro Duo beträgt die kürzeste Bahnlänge 500 mm. Eine Obergrenze gibt es nicht; solange die Maschine vom Coil gespeist wird, produziert sie Bahnen in beliebiger Länge.</p></div></details>\n<details><summary><h3>Können konische Bahnen hergestellt werden?</h3><i aria-hidden=\"true\"></i></summary><div class=\"faq__a\"><p>Ja. Konische Bleche werden in zwei Durchgängen gefalzt: erst wird die eine Kante geformt, dann die andere. Bei der Herstellung einseitiger Falze beträgt das kleinste Achsmaß 80 mm.</p></div></details>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-diger\" class=\"section light\">\n<div class=\"container\">\n<div class=\"sec-head reveal\">\n<p class=\"eyebrow\">Weitere Kategorien</p>\n<h2 id=\"h-diger\">Ausrüstung, die die Maschine ergänzt</h2>\n<p>Die Abwickelhaspel führt das Blech in die Maschine, und die Handwerkzeuge schließen die geformten Bahnen auf dem Dach.</p>\n</div>\n<div class=\"grid-3\">\n<a class=\"card reveal\" href=\"/ger/abwickelhaspel\">\n<div class=\"media media--pad\" style=\"aspect-ratio:4/3\"><img alt=\"R1500 Abwickelhaspel\" class=\"nat\" decoding=\"async\" height=\"294\" loading=\"lazy\" src=\"/site/img/r1500-rulo-acici.webp\" width=\"350\"/></div>\n<div class=\"card__body\">\n<span class=\"row__count\">1 Modell</span>\n<h3>Abwickelhaspeln</h3>\n<p>Manuelle R1500 Abwickelhaspel mit 1500 kg Tragfähigkeit und 800 mm Arbeitsbreite.</p>\n<span class=\"link\">Abwickelhaspel ansehen<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></span>\n</div>\n</a>\n<a class=\"card reveal\" href=\"/ger/dachdeckerwerkzeuge\" style=\"--d:.1s\">\n<div class=\"media media--pad\" style=\"aspect-ratio:4/3\"><img alt=\"SS Winkelfalzschließer für Stehfalzdächer\" class=\"nat\" decoding=\"async\" height=\"408\" loading=\"lazy\" src=\"/site/img/ss-tek-kenet-kapama-cakasi-90.webp\" width=\"408\"/></div>\n<div class=\"card__body\">\n<span class=\"row__count\">3 Produkte</span>\n<h3>Dachdeckerwerkzeuge</h3>\n<p>Falzzangen mit 220 mm Arbeitsbreite für Winkelfalz (90°), Doppelfalz (180°) und Traufenabschluss.</p>\n<span class=\"link\">Handwerkzeuge ansehen<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></span>\n</div>\n</a>\n<a class=\"card reveal\" href=\"/ger/catalogue\" style=\"--d:.2s;background:var(--tint)\">\n<div class=\"card__body\" style=\"align-content:center;gap:18px\">\n<svg aria-hidden=\"true\" class=\"icon\" style=\"width:36px;height:36px;stroke-width:1.3;color:var(--acc-t)\"><use href=\"#i-download\"></use></svg>\n<h3>Produktkatalog</h3>\n<p>Technische Daten aller Modelle, herstellbare Bahnprofile und Handwerkzeuge in einer einzigen PDF.</p>\n<span class=\"link\">Katalog herunterladen<svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"></use></svg></span>\n</div>\n</a>\n</div>\n</div>\n</section>"
+    }
+   },
+   {
+    "type": "contact-form",
+    "data": {
+     "variant": "contact",
+     "anchor": "iletisim",
+     "eyebrow": "Anfrage",
+     "title": "Welches Modell passt zu Ihnen? Wählen wir gemeinsam",
+     "text": "Nennen Sie uns Ihre Arbeitsart und Ihr Material; unser Team empfiehlt das passende R-Pro-Modell und sendet den Preis.",
+     "whatsapp_text": "Guten Tag, ich hätte gern detaillierte Informationen zu Stehfalz-Profiliermaschinen.",
+     "extra_links": [],
+     "link_label": "",
+     "link_url": "",
+     "message_placeholder": "Material, Bahnlänge, Projektgröße…",
+     "other_option": "Ich bin unsicher und wünsche eine Empfehlung",
+     "note": "Wir antworten noch am selben Tag.",
+     "success": "Vielen Dank, Ihre Anfrage ist eingegangen. Wir rufen Sie in Kürze an."
+    }
+   }
+  ]
+ },
+ {
+  "group": "rulo-acicilar",
+  "lang": "tr",
+  "order": 2,
+  "slug": "rulo-acicilar",
+  "title": "Rulo Açıcılar",
+  "menu_title": "Rulo Açıcılar",
+  "summary": "REİS rulo açıcılar: 1500 kg kapasiteli, 800 mm çalışma genişlikli, 30–60 cm ayarlanabilir iç çaplı R1500 manuel rulo açıcı. Roll-form ve çatı kenet makineleriyle uyumlu.",
+  "cover_image": "/site/img/r1500-rulo-acici.webp",
+  "meta_title": "Rulo Açıcılar – R1500 Manuel Rulo Açıcı | REİS Kenet",
+  "meta_description": "REİS rulo açıcılar: 1500 kg kapasiteli, 800 mm çalışma genişlikli, 30–60 cm ayarlanabilir iç çaplı R1500 manuel rulo açıcı. Roll-form ve çatı kenet makineleriyle uyumlu.",
+  "schema": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://reiskenet.com.tr/#organization\", \"name\": \"REİS Kenet Teknolojileri\", \"alternateName\": \"REIS Standing Seam Technologies\", \"url\": \"https://reiskenet.com.tr/\", \"logo\": \"https://reiskenet.com.tr/assets/logo/reis-kenet-logo.png\", \"description\": \"Çatı kenet (standing seam) makineleri, rulo açıcılar ve kenet çatı el aletleri üreticisi.\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Konaklar Mah. Selvili Sk. No:1/2 4. Levent\", \"addressLocality\": \"Beşiktaş\", \"addressRegion\": \"İstanbul\", \"postalCode\": \"34330\", \"addressCountry\": \"TR\"}, \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactPoint\": {\"@type\": \"ContactPoint\", \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactType\": \"sales\", \"availableLanguage\": [\"tr\", \"en\", \"de\"]}, \"sameAs\": [\"https://www.facebook.com/reis.standing.seam.technologies\", \"https://www.youtube.com/@reis-standing-seam\", \"https://www.instagram.com/reis_standing_seam/\", \"https://www.tiktok.com/@reis.standing.sea\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://reiskenet.com.tr/#website\", \"url\": \"https://reiskenet.com.tr/\", \"name\": \"REİS Kenet Teknolojileri\", \"inLanguage\": \"tr\", \"publisher\": {\"@id\": \"https://reiskenet.com.tr/#organization\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Ana Sayfa\", \"item\": \"https://reiskenet.com.tr/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Ürünler\", \"item\": \"https://reiskenet.com.tr/urunler\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Rulo Açıcılar\", \"item\": \"https://reiskenet.com.tr/urunler/rulo-acicilar\"}]}, {\"@type\": \"CollectionPage\", \"name\": \"Rulo Açıcılar\", \"description\": \"REİS rulo açıcılar: 1500 kg kapasiteli, 800 mm çalışma genişlikli, 30–60 cm ayarlanabilir iç çaplı R1500 manuel rulo açıcı. Roll-form ve çatı kenet makineleriyle uyumlu.\", \"url\": \"https://reiskenet.com.tr/urunler/rulo-acicilar\", \"mainEntity\": {\"@type\": \"ItemList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"url\": \"https://reiskenet.com.tr/urunler/rulo-acicilar/r-pro-rulo-acici\", \"name\": \"R1500 Rulo Açıcı\"}]}}]}",
+  "blocks": [
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sayfa\" class=\"page-head page-head--simple has-media\"><div class=\"container\"><nav aria-label=\"breadcrumb\" class=\"breadcrumb\"><ol><li><a href=\"/\">Ana Sayfa</a></li><li><a href=\"/urunler\">Ürünler</a></li><li><span aria-current=\"page\">Rulo Açıcılar</span></li></ol></nav><div class=\"page-head__grid\"><div class=\"page-head__body\"><p class=\"eyebrow\">1 model</p><h1 class=\"split\" id=\"h-sayfa\">Rulo Açıcılar</h1><p class=\"lead\">Rulo açıcı, sac ruloyu çatı kenet makinesine ve roll-form hatlarına düzgün ve kaymadan besleyen ekipmandır. REİS R1500 rulo açıcı 1500 kg taşıma kapasitesi ve 800 mm çalışma genişliğiyle R-Pro serisiyle birlikte kullanılmak üzere tasarlanmıştır.</p><dl class=\"page-specs page-specs--3\"><div><dt>Kapasite</dt><dd>1500<small>kg</small></dd></div><div><dt>Genişlik</dt><dd>800<small>mm</small></dd></div><div><dt>İç çap</dt><dd>30–60<small>cm</small></dd></div></dl></div><div class=\"page-head__media sig\"><img alt=\"R1500 rulo açıcı\" class=\"nat\" decoding=\"async\" fetchpriority=\"high\" height=\"294\" src=\"/site/img/r1500-rulo-acici.webp\" width=\"350\"/></div></div></div></section>"
+    }
+   },
+   {
+    "type": "product-cards",
+    "data": {
+     "style": "tile",
+     "cta_eyebrow": "",
+     "cta_title": "",
+     "cta_text": "",
+     "cta_link_label": "",
+     "cta_url": "",
+     "eyebrow": "Modeller",
+     "title": "Rulo Açıcılar modelleri",
+     "text": "",
+     "link_label": "",
+     "link_url": "",
+     "category": "rulo-acicilar",
+     "columns": "2",
+     "background": "light",
+     "anchor": "",
+     "heading_id": "h-modeller"
+    }
+   },
+   {
+    "type": "contact-form",
+    "data": {
+     "variant": "contact",
+     "anchor": "iletisim",
+     "eyebrow": "Bilgi alın",
+     "title": "Hangi model size uygun? Birlikte seçelim",
+     "text": "İşinizin türünü yazın, ekibimiz size en uygun ürünü önerip fiyatı iletsin.",
+     "whatsapp_text": "Merhaba, rulo açıcılar hakkında detaylı bilgi almak istiyorum.",
+     "extra_links": [],
+     "link_label": "",
+     "link_url": "",
+     "message_placeholder": "Malzeme, tava boyu, proje büyüklüğü…",
+     "other_option": "Emin değilim, öneri istiyorum",
+     "note": "Aynı gün içinde dönüş yapıyoruz.",
+     "success": "Teşekkürler, talebiniz alındı. En kısa sürede sizi arayacağız."
+    }
+   }
+  ]
+ },
+ {
+  "group": "rulo-acicilar",
+  "lang": "en",
+  "order": 2,
+  "slug": "decoilers",
+  "title": "Decoilers",
+  "menu_title": "Decoilers",
+  "summary": "REİS decoilers: R1500 manual decoiler with 1500 kg capacity, 800 mm working width and an adjustable inner diameter of 30–60 cm. Compatible with roll-forming and standing seam machines.",
+  "cover_image": "/site/img/r1500-rulo-acici.webp",
+  "meta_title": "Decoilers – R1500 Manual Decoiler | REİS Standing Seam",
+  "meta_description": "REİS decoilers: R1500 manual decoiler with 1500 kg capacity, 800 mm working width and an adjustable inner diameter of 30–60 cm. Compatible with roll-forming and standing seam machines.",
+  "schema": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://reiskenet.com.tr/en#organization\", \"name\": \"REİS Standing Seam Technologies\", \"alternateName\": \"REIS Standing Seam Technologies\", \"url\": \"https://reiskenet.com.tr/en\", \"logo\": \"https://reiskenet.com.tr/assets/logo/reis-kenet-logo.png\", \"description\": \"Manufacturer of standing seam profiling machines, decoilers and standing seam roofing hand tools.\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Konaklar Mah. Selvili Sk. No:1/2 4. Levent\", \"addressLocality\": \"Beşiktaş\", \"addressRegion\": \"İstanbul\", \"postalCode\": \"34330\", \"addressCountry\": \"TR\"}, \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactPoint\": {\"@type\": \"ContactPoint\", \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactType\": \"sales\", \"availableLanguage\": [\"tr\", \"en\", \"de\"]}, \"sameAs\": [\"https://www.facebook.com/reis.standing.seam.technologies\", \"https://www.youtube.com/@reis-standing-seam\", \"https://www.instagram.com/reis_standing_seam/\", \"https://www.tiktok.com/@reis.standing.sea\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://reiskenet.com.tr/en#website\", \"url\": \"https://reiskenet.com.tr/en\", \"name\": \"REİS Standing Seam Technologies\", \"inLanguage\": \"en\", \"publisher\": {\"@id\": \"https://reiskenet.com.tr/en#organization\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://reiskenet.com.tr/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Products\", \"item\": \"https://reiskenet.com.tr/en/products\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Decoilers\", \"item\": \"https://reiskenet.com.tr/en/decoilers\"}]}, {\"@type\": \"CollectionPage\", \"name\": \"Decoilers\", \"description\": \"REİS decoilers: R1500 manual decoiler with 1500 kg capacity, 800 mm working width and an adjustable inner diameter of 30–60 cm. Compatible with roll-forming and standing seam machines.\", \"url\": \"https://reiskenet.com.tr/en/decoilers\", \"mainEntity\": {\"@type\": \"ItemList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"url\": \"https://reiskenet.com.tr/en/product/decoiler\", \"name\": \"R1500 Decoiler\"}]}}]}",
+  "blocks": [
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sayfa\" class=\"page-head page-head--simple has-media\"><div class=\"container\"><nav aria-label=\"breadcrumb\" class=\"breadcrumb\"><ol><li><a href=\"/en\">Home</a></li><li><a href=\"/en/products\">Products</a></li><li><span aria-current=\"page\">Decoilers</span></li></ol></nav><div class=\"page-head__grid\"><div class=\"page-head__body\"><p class=\"eyebrow\">1 model</p><h1 class=\"split\" id=\"h-sayfa\">Decoilers</h1><p class=\"lead\">A decoiler is the equipment that feeds coil smoothly and without slipping into standing seam machines and roll-forming lines. The REİS R1500 decoiler, with a 1500 kg carrying capacity and 800 mm working width, is designed to be used together with the R-Pro series.</p><dl class=\"page-specs page-specs--3\"><div><dt>Capacity</dt><dd>1500<small>kg</small></dd></div><div><dt>Width</dt><dd>800<small>mm</small></dd></div><div><dt>Inner diameter</dt><dd>30–60<small>cm</small></dd></div></dl></div><div class=\"page-head__media sig\"><img alt=\"R1500 decoiler\" class=\"nat\" decoding=\"async\" fetchpriority=\"high\" height=\"294\" src=\"/site/img/r1500-rulo-acici.webp\" width=\"350\"/></div></div></div></section>"
+    }
+   },
+   {
+    "type": "product-cards",
+    "data": {
+     "style": "tile",
+     "cta_eyebrow": "",
+     "cta_title": "",
+     "cta_text": "",
+     "cta_link_label": "",
+     "cta_url": "",
+     "eyebrow": "Models",
+     "title": "Decoiler models",
+     "text": "",
+     "link_label": "",
+     "link_url": "",
+     "category": "@product:/en/product/decoiler",
+     "columns": "2",
+     "background": "light",
+     "anchor": "",
+     "heading_id": "h-modeller"
+    }
+   },
+   {
+    "type": "contact-form",
+    "data": {
+     "variant": "contact",
+     "anchor": "iletisim",
+     "eyebrow": "Get information",
+     "title": "Which model suits you? Let's choose together",
+     "text": "Tell us about your work and our team will recommend the most suitable product and send the price.",
+     "whatsapp_text": "Hello, I would like detailed information about rulo açıcılar.",
+     "extra_links": [],
+     "link_label": "",
+     "link_url": "",
+     "message_placeholder": "Material, pan length, project size…",
+     "other_option": "Not sure, I would like a recommendation",
+     "note": "We reply within the same day.",
+     "success": "Thank you, your request has been received. We will call you shortly."
+    }
+   }
+  ]
+ },
+ {
+  "group": "rulo-acicilar",
+  "lang": "de",
+  "order": 2,
+  "slug": "abwickelhaspel",
+  "title": "Abwickelhaspeln",
+  "menu_title": "Abwickelhaspeln",
+  "summary": "REİS Abwickelhaspeln: manuelle R1500 Abwickelhaspel mit 1500 kg Tragfähigkeit, 800 mm Arbeitsbreite und einstellbarem Innendurchmesser von 30–60 cm. Kompatibel mit Rollform- und Stehfalzmaschinen.",
+  "cover_image": "/site/img/r1500-rulo-acici.webp",
+  "meta_title": "Abwickelhaspeln – R1500 manuelle Abwickelhaspel | REİS Stehfalz",
+  "meta_description": "REİS Abwickelhaspeln: manuelle R1500 Abwickelhaspel mit 1500 kg Tragfähigkeit, 800 mm Arbeitsbreite und einstellbarem Innendurchmesser von 30–60 cm. Kompatibel mit Rollform- und Stehfalzmaschinen.",
+  "schema": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://reiskenet.com.tr/ger#organization\", \"name\": \"REİS Stehfalz-Technologien\", \"alternateName\": \"REIS Standing Seam Technologies\", \"url\": \"https://reiskenet.com.tr/ger\", \"logo\": \"https://reiskenet.com.tr/assets/logo/reis-kenet-logo.png\", \"description\": \"Hersteller von Stehfalz-Profiliermaschinen, Abwickelhaspeln und Stehfalz-Dachdeckerwerkzeugen.\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Konaklar Mah. Selvili Sk. No:1/2 4. Levent\", \"addressLocality\": \"Beşiktaş\", \"addressRegion\": \"İstanbul\", \"postalCode\": \"34330\", \"addressCountry\": \"TR\"}, \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactPoint\": {\"@type\": \"ContactPoint\", \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactType\": \"sales\", \"availableLanguage\": [\"tr\", \"en\", \"de\"]}, \"sameAs\": [\"https://www.facebook.com/reis.standing.seam.technologies\", \"https://www.youtube.com/@reis-standing-seam\", \"https://www.instagram.com/reis_standing_seam/\", \"https://www.tiktok.com/@reis.standing.sea\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://reiskenet.com.tr/ger#website\", \"url\": \"https://reiskenet.com.tr/ger\", \"name\": \"REİS Stehfalz-Technologien\", \"inLanguage\": \"de\", \"publisher\": {\"@id\": \"https://reiskenet.com.tr/ger#organization\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Startseite\", \"item\": \"https://reiskenet.com.tr/ger\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Produkte\", \"item\": \"https://reiskenet.com.tr/ger/products\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Abwickelhaspeln\", \"item\": \"https://reiskenet.com.tr/ger/abwickelhaspel\"}]}, {\"@type\": \"CollectionPage\", \"name\": \"Abwickelhaspeln\", \"description\": \"REİS Abwickelhaspeln: manuelle R1500 Abwickelhaspel mit 1500 kg Tragfähigkeit, 800 mm Arbeitsbreite und einstellbarem Innendurchmesser von 30–60 cm. Kompatibel mit Rollform- und Stehfalzmaschinen.\", \"url\": \"https://reiskenet.com.tr/ger/abwickelhaspel\", \"mainEntity\": {\"@type\": \"ItemList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"url\": \"https://reiskenet.com.tr/ger/product/abwickelhaspel-ger\", \"name\": \"R1500 Abwickelhaspel\"}]}}]}",
+  "blocks": [
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sayfa\" class=\"page-head page-head--simple has-media\"><div class=\"container\"><nav aria-label=\"breadcrumb\" class=\"breadcrumb\"><ol><li><a href=\"/ger\">Startseite</a></li><li><a href=\"/ger/products\">Produkte</a></li><li><span aria-current=\"page\">Abwickelhaspeln</span></li></ol></nav><div class=\"page-head__grid\"><div class=\"page-head__body\"><p class=\"eyebrow\">1 Modell</p><h1 class=\"split\" id=\"h-sayfa\">Abwickelhaspeln</h1><p class=\"lead\">Eine Abwickelhaspel ist die Ausrüstung, die Coil gleichmäßig und rutschfrei in Stehfalzmaschinen und Rollformlinien einführt. Die REİS R1500 Abwickelhaspel mit 1500 kg Tragfähigkeit und 800 mm Arbeitsbreite ist für den Einsatz zusammen mit der R-Pro-Serie konzipiert.</p><dl class=\"page-specs page-specs--3\"><div><dt>Tragfähigkeit</dt><dd>1500<small>kg</small></dd></div><div><dt>Breite</dt><dd>800<small>mm</small></dd></div><div><dt>Innendurchmesser</dt><dd>30–60<small>cm</small></dd></div></dl></div><div class=\"page-head__media sig\"><img alt=\"R1500 Abwickelhaspel\" class=\"nat\" decoding=\"async\" fetchpriority=\"high\" height=\"294\" src=\"/site/img/r1500-rulo-acici.webp\" width=\"350\"/></div></div></div></section>"
+    }
+   },
+   {
+    "type": "product-cards",
+    "data": {
+     "style": "tile",
+     "cta_eyebrow": "",
+     "cta_title": "",
+     "cta_text": "",
+     "cta_link_label": "",
+     "cta_url": "",
+     "eyebrow": "Modelle",
+     "title": "Abwickelhaspel-Modelle",
+     "text": "",
+     "link_label": "",
+     "link_url": "",
+     "category": "@product:/ger/product/abwickelhaspel-ger",
+     "columns": "2",
+     "background": "light",
+     "anchor": "",
+     "heading_id": "h-modeller"
+    }
+   },
+   {
+    "type": "contact-form",
+    "data": {
+     "variant": "contact",
+     "anchor": "iletisim",
+     "eyebrow": "Anfrage",
+     "title": "Welches Modell passt zu Ihnen? Wählen wir gemeinsam",
+     "text": "Beschreiben Sie Ihre Arbeit; unser Team empfiehlt das passende Produkt und sendet den Preis.",
+     "whatsapp_text": "Guten Tag, ich hätte gern detaillierte Informationen zu rulo açıcılar.",
+     "extra_links": [],
+     "link_label": "",
+     "link_url": "",
+     "message_placeholder": "Material, Bahnlänge, Projektgröße…",
+     "other_option": "Ich bin unsicher und wünsche eine Empfehlung",
+     "note": "Wir antworten noch am selben Tag.",
+     "success": "Vielen Dank, Ihre Anfrage ist eingegangen. Wir rufen Sie in Kürze an."
+    }
+   }
+  ]
+ },
+ {
+  "group": "kenet-cati-el-aletleri",
+  "lang": "tr",
+  "order": 3,
+  "slug": "kenet-cati-el-aletleri",
+  "title": "Kenet Çatı El Aletleri",
+  "menu_title": "Kenet Çatı El Aletleri",
+  "summary": "REİS kenet çatı el aletleri: SS tek kenet (90°), DS çift kenet (180°) ve EC saçak kapama cakaları. 220 mm çalışma genişliği, birinci kalite çelik, fırın boyalı.",
+  "cover_image": "/site/img/ss-tek-kenet-kapama-cakasi-90.webp",
+  "meta_title": "Kenet Çatı El Aletleri – Kapama Cakaları (SS, DS, EC) | REİS Kenet",
+  "meta_description": "REİS kenet çatı el aletleri: SS tek kenet (90°), DS çift kenet (180°) ve EC saçak kapama cakaları. 220 mm çalışma genişliği, birinci kalite çelik, fırın boyalı.",
+  "schema": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://reiskenet.com.tr/#organization\", \"name\": \"REİS Kenet Teknolojileri\", \"alternateName\": \"REIS Standing Seam Technologies\", \"url\": \"https://reiskenet.com.tr/\", \"logo\": \"https://reiskenet.com.tr/assets/logo/reis-kenet-logo.png\", \"description\": \"Çatı kenet (standing seam) makineleri, rulo açıcılar ve kenet çatı el aletleri üreticisi.\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Konaklar Mah. Selvili Sk. No:1/2 4. Levent\", \"addressLocality\": \"Beşiktaş\", \"addressRegion\": \"İstanbul\", \"postalCode\": \"34330\", \"addressCountry\": \"TR\"}, \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactPoint\": {\"@type\": \"ContactPoint\", \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactType\": \"sales\", \"availableLanguage\": [\"tr\", \"en\", \"de\"]}, \"sameAs\": [\"https://www.facebook.com/reis.standing.seam.technologies\", \"https://www.youtube.com/@reis-standing-seam\", \"https://www.instagram.com/reis_standing_seam/\", \"https://www.tiktok.com/@reis.standing.sea\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://reiskenet.com.tr/#website\", \"url\": \"https://reiskenet.com.tr/\", \"name\": \"REİS Kenet Teknolojileri\", \"inLanguage\": \"tr\", \"publisher\": {\"@id\": \"https://reiskenet.com.tr/#organization\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Ana Sayfa\", \"item\": \"https://reiskenet.com.tr/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Ürünler\", \"item\": \"https://reiskenet.com.tr/urunler\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Kenet Çatı El Aletleri\", \"item\": \"https://reiskenet.com.tr/urunler/kenet-cati-el-aletleri\"}]}, {\"@type\": \"CollectionPage\", \"name\": \"Kenet Çatı El Aletleri\", \"description\": \"REİS kenet çatı el aletleri: SS tek kenet (90°), DS çift kenet (180°) ve EC saçak kapama cakaları. 220 mm çalışma genişliği, birinci kalite çelik, fırın boyalı.\", \"url\": \"https://reiskenet.com.tr/urunler/kenet-cati-el-aletleri\", \"mainEntity\": {\"@type\": \"ItemList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"url\": \"https://reiskenet.com.tr/urunler/kenet-cati-el-aletleri/tek-kenet-sikma-cakasi-90\", \"name\": \"SS Tek Kenet Cakası\"}, {\"@type\": \"ListItem\", \"position\": 2, \"url\": \"https://reiskenet.com.tr/urunler/kenet-cati-el-aletleri/cift-kenet-sikma-cakasi-180\", \"name\": \"DS Çift Kenet Cakası\"}, {\"@type\": \"ListItem\", \"position\": 3, \"url\": \"https://reiskenet.com.tr/urunler/kenet-cati-el-aletleri/sacak-kapama-cakasi\", \"name\": \"EC Saçak Kapama Cakası\"}]}}]}",
+  "blocks": [
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sayfa\" class=\"page-head page-head--simple has-media\"><div class=\"container\"><nav aria-label=\"breadcrumb\" class=\"breadcrumb\"><ol><li><a href=\"/\">Ana Sayfa</a></li><li><a href=\"/urunler\">Ürünler</a></li><li><span aria-current=\"page\">Kenet Çatı El Aletleri</span></li></ol></nav><div class=\"page-head__grid\"><div class=\"page-head__body\"><p class=\"eyebrow\">3 ürün</p><h1 class=\"split\" id=\"h-sayfa\">Kenet Çatı El Aletleri</h1><p class=\"lead\">Kenet çatı el aletleri, R-Pro makineleriyle üretilen kenetli metal panellerin çatıda birbirine kenetlenmesi için kullanılır. REİS tek kenet (90°), çift kenet (180°) ve saçak kapama cakaları 220 mm çalışma genişliğinde, birinci kalite çelikten ve fırın boyalıdır.</p><dl class=\"page-specs page-specs--2\"><div><dt>Çalışma genişliği</dt><dd>220<small>mm</small></dd></div><div><dt>Cakalar</dt><dd>3<small>çeşit</small></dd></div></dl></div><div class=\"page-head__media sig\"><img alt=\"SS tek kenet çatı kapama cakası\" class=\"nat\" decoding=\"async\" fetchpriority=\"high\" height=\"408\" src=\"/site/img/ss-tek-kenet-kapama-cakasi-90.webp\" width=\"408\"/></div></div></div></section>"
+    }
+   },
+   {
+    "type": "product-cards",
+    "data": {
+     "style": "tile",
+     "cta_eyebrow": "",
+     "cta_title": "",
+     "cta_text": "",
+     "cta_link_label": "",
+     "cta_url": "",
+     "eyebrow": "Modeller",
+     "title": "Kenet Çatı El Aletleri modelleri",
+     "text": "",
+     "link_label": "",
+     "link_url": "",
+     "category": "kenet-cati-el-aletleri",
+     "columns": "3",
+     "background": "light",
+     "anchor": "",
+     "heading_id": "h-modeller"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section class=\"section light is-white\"><div class=\"container\"><div class=\"seo\"><div class=\"seo__lead reveal\"><p class=\"eyebrow\">Bilgi</p><h2>Kenet çatı el aletleri: çatı kapama işlemlerinde verimliliği artıran ekipmanlar</h2><p>Çatı kapama işlemleri, inşaat sektöründeki en önemli adımlardan biridir. Kenet çatı el aletleri, çatı kapama sürecinin hızını artırırken iş gücünü de optimize eden önemli ekipmanlardır. Reis Kenet Teknolojileri, sağlam ve dayanıklı çatı el aletleri sunarak çatı kapama işlemlerini daha verimli ve kolay hale getiriyor. Kenet çatı el aletleri, hem ticari hem de endüstriyel projelerde kullanılarak mükemmel sonuçlar elde edilmesini sağlar.</p></div><div class=\"seo__grid\"><article class=\"seo__c reveal\"><span class=\"seo__n\">01</span><h3>Kenet çatı el aletleri ile yüksek performans ve dayanıklılık</h3><p>Kenet çatı el aletleri, dayanıklı yapılarıyla uzun süreli kullanım için tasarlanmıştır. Bu aletler, çatı kapama işlemlerinde hem verimliliği artırır hem de hataları minimize eder. Özellikle çatı kenetleme işlemleri sırasında doğru alet kullanımı, işlemin kalitesini doğrudan etkiler. Reis Kenet'in sunduğu el aletleri sağlam çelikten üretilmiş olup her türlü hava koşuluna dayanıklıdır.</p></article><article class=\"seo__c reveal\" style=\"--d:0.07s\"><span class=\"seo__n\">02</span><h3>Kenet çatı el aletlerinin avantajları</h3><ul><li>Hızlı ve verimli kullanım: çatı kapama işlemlerini hızlandırarak projelerin kısa sürede tamamlanmasına yardımcı olur.</li><li>Dayanıklılık: uzun ömürlü kullanım için dayanıklı malzemelerle üretilmiştir.</li><li>Kolay kullanım: ergonomik tasarımlar iş gücünü azaltır, işlemi kolaylaştırır.</li><li>Yüksek performans: her türlü zorlu çatı kapama işlemi için ideal çözümler sunar.</li></ul></article><article class=\"seo__c reveal\"><span class=\"seo__n\">03</span><h3>Kenet çatı el aletleri ile çatı kenetleme işlemleri</h3><p>Kenet çatı el aletleri, çatı kenetleme işlemlerinin en önemli parçasıdır. Özellikle tek ve çift kenet sıkma çakaları, çatı panellerinin mükemmel bir şekilde birbirine kenetlenmesini sağlar. Bu aletler, çatı kapama sürecinde kullanılan en etkili ve verimli ekipmanlardır.</p></article><article class=\"seo__c reveal\" style=\"--d:0.07s\"><span class=\"seo__n\">04</span><h3>Su yalıtımı ve güvenlik</h3><p>Kenet çatı el aletlerinin sağladığı en önemli avantajlardan biri su yalıtımına katkıdır. Çatı kenetleme işlemi sırasında panellerin mükemmel şekilde kenetlenmesi su geçirmezliği artırır; çatılar su sızıntılarına karşı dayanıklı hale gelir. Ergonomik tasarımlar iş kazalarını engeller ve çalışanların daha verimli çalışmasına olanak tanır.</p></article><article class=\"seo__c reveal\"><span class=\"seo__n\">05</span><h3>Kenet çatı el aletlerinin uygulama alanları</h3><p>Kenet çatı el aletleri geniş bir uygulama yelpazesinde kullanılabilir. Ticari binalar, endüstriyel tesisler ve konut projelerinde kenet çatı sistemleri yaygın olarak tercih edilmektedir. Bu aletler, özellikle büyük projelerde hızlı ve güvenli çatı kapama işlemi yapılmasını sağlar.</p></article><article class=\"seo__c reveal\" style=\"--d:0.07s\"><span class=\"seo__n\">06</span><h3>Çatı kapama sürecinde verimlilik</h3><p>Reis Kenet'in sunduğu kenet çatı el aletleri yalnızca verimliliği artırmakla kalmaz, çatı kapama sürecinin her aşamasında yüksek kalite sağlar. Çatı kapama işleminin her adımında doğru alet kullanımı, iş gücünü ve zaman kaybını en aza indirir.</p></article></div></div></div></section>"
+    }
+   },
+   {
+    "type": "contact-form",
+    "data": {
+     "variant": "contact",
+     "anchor": "iletisim",
+     "eyebrow": "Bilgi alın",
+     "title": "Hangi model size uygun? Birlikte seçelim",
+     "text": "İşinizin türünü yazın, ekibimiz size en uygun ürünü önerip fiyatı iletsin.",
+     "whatsapp_text": "Merhaba, kenet çatı el aletleri hakkında detaylı bilgi almak istiyorum.",
+     "extra_links": [],
+     "link_label": "",
+     "link_url": "",
+     "message_placeholder": "Malzeme, tava boyu, proje büyüklüğü…",
+     "other_option": "Emin değilim, öneri istiyorum",
+     "note": "Aynı gün içinde dönüş yapıyoruz.",
+     "success": "Teşekkürler, talebiniz alındı. En kısa sürede sizi arayacağız."
+    }
+   }
+  ]
+ },
+ {
+  "group": "kenet-cati-el-aletleri",
+  "lang": "en",
+  "order": 3,
+  "slug": "roofing-tools",
+  "title": "Roofing Tools",
+  "menu_title": "Roofing Tools",
+  "summary": "REİS standing seam roofing tools: SS single lock (90°), DS double lock (180°) and EC eaves closing hand seamers. 220 mm working width, first-quality steel, oven-painted.",
+  "cover_image": "/site/img/ss-tek-kenet-kapama-cakasi-90.webp",
+  "meta_title": "Standing Seam Roofing Tools – Hand Seamers (SS, DS, EC) | REİS Standing Seam",
+  "meta_description": "REİS standing seam roofing tools: SS single lock (90°), DS double lock (180°) and EC eaves closing hand seamers. 220 mm working width, first-quality steel, oven-painted.",
+  "schema": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://reiskenet.com.tr/en#organization\", \"name\": \"REİS Standing Seam Technologies\", \"alternateName\": \"REIS Standing Seam Technologies\", \"url\": \"https://reiskenet.com.tr/en\", \"logo\": \"https://reiskenet.com.tr/assets/logo/reis-kenet-logo.png\", \"description\": \"Manufacturer of standing seam profiling machines, decoilers and standing seam roofing hand tools.\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Konaklar Mah. Selvili Sk. No:1/2 4. Levent\", \"addressLocality\": \"Beşiktaş\", \"addressRegion\": \"İstanbul\", \"postalCode\": \"34330\", \"addressCountry\": \"TR\"}, \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactPoint\": {\"@type\": \"ContactPoint\", \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactType\": \"sales\", \"availableLanguage\": [\"tr\", \"en\", \"de\"]}, \"sameAs\": [\"https://www.facebook.com/reis.standing.seam.technologies\", \"https://www.youtube.com/@reis-standing-seam\", \"https://www.instagram.com/reis_standing_seam/\", \"https://www.tiktok.com/@reis.standing.sea\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://reiskenet.com.tr/en#website\", \"url\": \"https://reiskenet.com.tr/en\", \"name\": \"REİS Standing Seam Technologies\", \"inLanguage\": \"en\", \"publisher\": {\"@id\": \"https://reiskenet.com.tr/en#organization\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://reiskenet.com.tr/en\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Products\", \"item\": \"https://reiskenet.com.tr/en/products\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Roofing Tools\", \"item\": \"https://reiskenet.com.tr/en/roofing-tools\"}]}, {\"@type\": \"CollectionPage\", \"name\": \"Roofing Tools\", \"description\": \"REİS standing seam roofing tools: SS single lock (90°), DS double lock (180°) and EC eaves closing hand seamers. 220 mm working width, first-quality steel, oven-painted.\", \"url\": \"https://reiskenet.com.tr/en/roofing-tools\", \"mainEntity\": {\"@type\": \"ItemList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"url\": \"https://reiskenet.com.tr/en/product/ss-single-lock-hand-seamer-90\", \"name\": \"SS Single Lock Hand Seamer\"}, {\"@type\": \"ListItem\", \"position\": 2, \"url\": \"https://reiskenet.com.tr/en/product/ds-double-lock-hand-seamer-180\", \"name\": \"DS Double Lock Hand Seamer\"}, {\"@type\": \"ListItem\", \"position\": 3, \"url\": \"https://reiskenet.com.tr/en/product/ec-eaves-closing-jaws\", \"name\": \"EC Eaves Closing Jaws\"}]}}]}",
+  "blocks": [
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sayfa\" class=\"page-head page-head--simple has-media\"><div class=\"container\"><nav aria-label=\"breadcrumb\" class=\"breadcrumb\"><ol><li><a href=\"/en\">Home</a></li><li><a href=\"/en/products\">Products</a></li><li><span aria-current=\"page\">Roofing Tools</span></li></ol></nav><div class=\"page-head__grid\"><div class=\"page-head__body\"><p class=\"eyebrow\">3 products</p><h1 class=\"split\" id=\"h-sayfa\">Roofing Tools</h1><p class=\"lead\">Standing seam roofing tools are used to seam the standing seam metal panels formed by R-Pro machines together on the roof. REİS single lock (90°), double lock (180°) and eaves closing hand seamers have a 220 mm working width and are made of first-quality steel with an oven-baked paint finish.</p><dl class=\"page-specs page-specs--2\"><div><dt>Working width</dt><dd>220<small>mm</small></dd></div><div><dt>Hand seamers</dt><dd>3<small>types</small></dd></div></dl></div><div class=\"page-head__media sig\"><img alt=\"SS single lock roof seaming hand seamer\" class=\"nat\" decoding=\"async\" fetchpriority=\"high\" height=\"408\" src=\"/site/img/ss-tek-kenet-kapama-cakasi-90.webp\" width=\"408\"/></div></div></div></section>"
+    }
+   },
+   {
+    "type": "product-cards",
+    "data": {
+     "style": "tile",
+     "cta_eyebrow": "",
+     "cta_title": "",
+     "cta_text": "",
+     "cta_link_label": "",
+     "cta_url": "",
+     "eyebrow": "Models",
+     "title": "Roofing Tools models",
+     "text": "",
+     "link_label": "",
+     "link_url": "",
+     "category": "@product:/en/product/ss-single-lock-hand-seamer-90",
+     "columns": "3",
+     "background": "light",
+     "anchor": "",
+     "heading_id": "h-modeller"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section class=\"section light is-white\"><div class=\"container\"><div class=\"seo\"><div class=\"seo__lead reveal\"><p class=\"eyebrow\">Information</p><h2>Standing seam roofing hand tools: equipment that increases efficiency in roof closing</h2><p>Roof closing is one of the most important steps in the construction industry. Standing seam hand tools are important equipment that speeds up the roofing process while optimising labour. By offering sturdy and durable roofing tools, REİS Standing Seam Technologies makes roof closing more efficient and easier. Standing seam hand tools are used in both commercial and industrial projects to achieve excellent results.</p></div><div class=\"seo__grid\"><article class=\"seo__c reveal\"><span class=\"seo__n\">01</span><h3>High performance and durability with standing seam hand tools</h3><p>Standing seam hand tools are designed for long-term use thanks to their durable construction. These tools both increase efficiency and minimise errors during roof closing. Using the right tool during roof seaming in particular has a direct effect on the quality of the work. The hand tools offered by REİS are made of strong steel and withstand all weather conditions.</p></article><article class=\"seo__c reveal\" style=\"--d:0.07s\"><span class=\"seo__n\">02</span><h3>Advantages of standing seam hand tools</h3><ul><li>Fast and efficient use: speeds up roof closing and helps projects finish in a short time.</li><li>Durability: made of durable materials for long-lasting use.</li><li>Easy to use: ergonomic designs reduce effort and make the work easier.</li><li>High performance: offers ideal solutions for every demanding roof closing job.</li></ul></article><article class=\"seo__c reveal\"><span class=\"seo__n\">03</span><h3>Roof seaming with standing seam hand tools</h3><p>Standing seam hand tools are the most important part of roof seaming. Single and double lock seamers in particular ensure the roof panels are seamed together perfectly. These tools are the most effective and efficient equipment used in roof closing.</p></article><article class=\"seo__c reveal\" style=\"--d:0.07s\"><span class=\"seo__n\">04</span><h3>Waterproofing and safety</h3><p>One of the most important advantages of standing seam hand tools is their contribution to waterproofing. When the panels are seamed perfectly during roof seaming, watertightness increases and roofs become resistant to leaks. Ergonomic designs prevent work accidents and let workers work more efficiently.</p></article><article class=\"seo__c reveal\"><span class=\"seo__n\">05</span><h3>Applications of standing seam hand tools</h3><p>Standing seam hand tools can be used in a wide range of applications. Standing seam roof systems are widely preferred on commercial buildings, industrial facilities and residential projects. These tools enable fast and safe roof closing, especially on large projects.</p></article><article class=\"seo__c reveal\" style=\"--d:0.07s\"><span class=\"seo__n\">06</span><h3>Efficiency in the roofing process</h3><p>The standing seam hand tools offered by REİS not only increase efficiency, they deliver high quality at every stage of the roofing process. Using the right tool at every step of roof closing minimises labour and lost time.</p></article></div></div></div></section>"
+    }
+   },
+   {
+    "type": "contact-form",
+    "data": {
+     "variant": "contact",
+     "anchor": "iletisim",
+     "eyebrow": "Get information",
+     "title": "Which model suits you? Let's choose together",
+     "text": "Tell us about your work and our team will recommend the most suitable product and send the price.",
+     "whatsapp_text": "Hello, I would like detailed information about kenet çatı el aletleri.",
+     "extra_links": [],
+     "link_label": "",
+     "link_url": "",
+     "message_placeholder": "Material, pan length, project size…",
+     "other_option": "Not sure, I would like a recommendation",
+     "note": "We reply within the same day.",
+     "success": "Thank you, your request has been received. We will call you shortly."
+    }
+   }
+  ]
+ },
+ {
+  "group": "kenet-cati-el-aletleri",
+  "lang": "de",
+  "order": 3,
+  "slug": "dachdeckerwerkzeuge",
+  "title": "Dachdeckerwerkzeuge",
+  "menu_title": "Dachdeckerwerkzeuge",
+  "summary": "REİS Stehfalz-Dachdeckerwerkzeuge: SS Winkelfalz (90°), DS Doppelfalz (180°) und EC Traufenschließer. 220 mm Arbeitsbreite, erstklassiger Stahl, einbrennlackiert.",
+  "cover_image": "/site/img/ss-tek-kenet-kapama-cakasi-90.webp",
+  "meta_title": "Stehfalz-Dachdeckerwerkzeuge – Falzzangen (SS, DS, EC) | REİS Stehfalz",
+  "meta_description": "REİS Stehfalz-Dachdeckerwerkzeuge: SS Winkelfalz (90°), DS Doppelfalz (180°) und EC Traufenschließer. 220 mm Arbeitsbreite, erstklassiger Stahl, einbrennlackiert.",
+  "schema": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://reiskenet.com.tr/ger#organization\", \"name\": \"REİS Stehfalz-Technologien\", \"alternateName\": \"REIS Standing Seam Technologies\", \"url\": \"https://reiskenet.com.tr/ger\", \"logo\": \"https://reiskenet.com.tr/assets/logo/reis-kenet-logo.png\", \"description\": \"Hersteller von Stehfalz-Profiliermaschinen, Abwickelhaspeln und Stehfalz-Dachdeckerwerkzeugen.\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Konaklar Mah. Selvili Sk. No:1/2 4. Levent\", \"addressLocality\": \"Beşiktaş\", \"addressRegion\": \"İstanbul\", \"postalCode\": \"34330\", \"addressCountry\": \"TR\"}, \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactPoint\": {\"@type\": \"ContactPoint\", \"telephone\": \"+902123202069\", \"email\": \"info@reiskenet.com.tr\", \"contactType\": \"sales\", \"availableLanguage\": [\"tr\", \"en\", \"de\"]}, \"sameAs\": [\"https://www.facebook.com/reis.standing.seam.technologies\", \"https://www.youtube.com/@reis-standing-seam\", \"https://www.instagram.com/reis_standing_seam/\", \"https://www.tiktok.com/@reis.standing.sea\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://reiskenet.com.tr/ger#website\", \"url\": \"https://reiskenet.com.tr/ger\", \"name\": \"REİS Stehfalz-Technologien\", \"inLanguage\": \"de\", \"publisher\": {\"@id\": \"https://reiskenet.com.tr/ger#organization\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Startseite\", \"item\": \"https://reiskenet.com.tr/ger\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Produkte\", \"item\": \"https://reiskenet.com.tr/ger/products\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Dachdeckerwerkzeuge\", \"item\": \"https://reiskenet.com.tr/ger/dachdeckerwerkzeuge\"}]}, {\"@type\": \"CollectionPage\", \"name\": \"Dachdeckerwerkzeuge\", \"description\": \"REİS Stehfalz-Dachdeckerwerkzeuge: SS Winkelfalz (90°), DS Doppelfalz (180°) und EC Traufenschließer. 220 mm Arbeitsbreite, erstklassiger Stahl, einbrennlackiert.\", \"url\": \"https://reiskenet.com.tr/ger/dachdeckerwerkzeuge\", \"mainEntity\": {\"@type\": \"ItemList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"url\": \"https://reiskenet.com.tr/ger/product/ss-winkelfalzschliesser-90\", \"name\": \"SS Winkelfalzschließer\"}, {\"@type\": \"ListItem\", \"position\": 2, \"url\": \"https://reiskenet.com.tr/ger/product/ds-winkeldoppelfalzer-180\", \"name\": \"DS Winkeldoppelfalzer\"}, {\"@type\": \"ListItem\", \"position\": 3, \"url\": \"https://reiskenet.com.tr/ger/product/ec-traufenschliesser\", \"name\": \"EC Traufenschließer\"}]}}]}",
+  "blocks": [
+   {
+    "type": "html",
+    "data": {
+     "html": "<section aria-labelledby=\"h-sayfa\" class=\"page-head page-head--simple has-media\"><div class=\"container\"><nav aria-label=\"breadcrumb\" class=\"breadcrumb\"><ol><li><a href=\"/ger\">Startseite</a></li><li><a href=\"/ger/products\">Produkte</a></li><li><span aria-current=\"page\">Dachdeckerwerkzeuge</span></li></ol></nav><div class=\"page-head__grid\"><div class=\"page-head__body\"><p class=\"eyebrow\">3 Produkte</p><h1 class=\"split\" id=\"h-sayfa\">Dachdeckerwerkzeuge</h1><p class=\"lead\">Stehfalz-Dachdeckerwerkzeuge dienen dazu, die mit R-Pro-Maschinen geformten Stehfalz-Metallbahnen auf dem Dach miteinander zu verfalzen. Die REİS Falzzangen für Winkelfalz (90°), Doppelfalz (180°) und Traufenabschluss haben 220 mm Arbeitsbreite und sind aus erstklassigem Stahl mit Einbrennlackierung gefertigt.</p><dl class=\"page-specs page-specs--2\"><div><dt>Arbeitsbreite</dt><dd>220<small>mm</small></dd></div><div><dt>Falzzangen</dt><dd>3<small>Arten</small></dd></div></dl></div><div class=\"page-head__media sig\"><img alt=\"SS Winkelfalzschließer für Stehfalzdächer\" class=\"nat\" decoding=\"async\" fetchpriority=\"high\" height=\"408\" src=\"/site/img/ss-tek-kenet-kapama-cakasi-90.webp\" width=\"408\"/></div></div></div></section>"
+    }
+   },
+   {
+    "type": "product-cards",
+    "data": {
+     "style": "tile",
+     "cta_eyebrow": "",
+     "cta_title": "",
+     "cta_text": "",
+     "cta_link_label": "",
+     "cta_url": "",
+     "eyebrow": "Modelle",
+     "title": "Dachdeckerwerkzeuge – Modelle",
+     "text": "",
+     "link_label": "",
+     "link_url": "",
+     "category": "@product:/ger/product/ss-winkelfalzschliesser-90",
+     "columns": "3",
+     "background": "light",
+     "anchor": "",
+     "heading_id": "h-modeller"
+    }
+   },
+   {
+    "type": "html",
+    "data": {
+     "html": "<section class=\"section light is-white\"><div class=\"container\"><div class=\"seo\"><div class=\"seo__lead reveal\"><p class=\"eyebrow\">Information</p><h2>Stehfalz-Dachdeckerwerkzeuge: Ausrüstung, die die Effizienz beim Eindecken steigert</h2><p>Das Eindecken ist einer der wichtigsten Arbeitsschritte im Bauwesen. Stehfalz-Handwerkzeuge sind wichtige Ausrüstung, die den Dachdeckprozess beschleunigt und gleichzeitig den Arbeitseinsatz optimiert. Mit robusten und langlebigen Dachdeckerwerkzeugen macht REİS Stehfalz-Technologien das Eindecken effizienter und einfacher. Stehfalz-Handwerkzeuge werden sowohl in gewerblichen als auch industriellen Projekten eingesetzt und führen zu hervorragenden Ergebnissen.</p></div><div class=\"seo__grid\"><article class=\"seo__c reveal\"><span class=\"seo__n\">01</span><h3>Hohe Leistung und Langlebigkeit mit Stehfalz-Handwerkzeugen</h3><p>Stehfalz-Handwerkzeuge sind dank ihrer robusten Bauweise für den langfristigen Einsatz konzipiert. Diese Werkzeuge steigern beim Eindecken die Effizienz und minimieren Fehler. Gerade beim Verfalzen des Dachs wirkt sich der Einsatz des richtigen Werkzeugs unmittelbar auf die Qualität der Arbeit aus. Die von REİS angebotenen Handwerkzeuge sind aus stabilem Stahl gefertigt und halten jeder Witterung stand.</p></article><article class=\"seo__c reveal\" style=\"--d:0.07s\"><span class=\"seo__n\">02</span><h3>Vorteile von Stehfalz-Handwerkzeugen</h3><ul><li>Schnelle und effiziente Anwendung: beschleunigt das Eindecken und hilft, Projekte in kurzer Zeit abzuschließen.</li><li>Langlebigkeit: aus robusten Materialien für lange Nutzungsdauer gefertigt.</li><li>Einfache Bedienung: ergonomische Gestaltung verringert den Kraftaufwand und erleichtert die Arbeit.</li><li>Hohe Leistung: bietet ideale Lösungen für jede anspruchsvolle Eindeckungsarbeit.</li></ul></article><article class=\"seo__c reveal\"><span class=\"seo__n\">03</span><h3>Dachverfalzung mit Stehfalz-Handwerkzeugen</h3><p>Stehfalz-Handwerkzeuge sind der wichtigste Bestandteil des Dachverfalzens. Besonders Winkel- und Doppelfalzzangen sorgen dafür, dass die Dachbahnen perfekt miteinander verfalzt werden. Diese Werkzeuge sind die wirksamste und effizienteste Ausrüstung beim Eindecken.</p></article><article class=\"seo__c reveal\" style=\"--d:0.07s\"><span class=\"seo__n\">04</span><h3>Abdichtung und Sicherheit</h3><p>Einer der wichtigsten Vorteile von Stehfalz-Handwerkzeugen ist ihr Beitrag zur Abdichtung. Werden die Bahnen beim Verfalzen des Dachs perfekt verschlossen, steigt die Wasserdichtheit und die Dächer werden gegen Undichtigkeiten widerstandsfähig. Ergonomische Gestaltung verhindert Arbeitsunfälle und ermöglicht effizienteres Arbeiten.</p></article><article class=\"seo__c reveal\"><span class=\"seo__n\">05</span><h3>Einsatzbereiche von Stehfalz-Handwerkzeugen</h3><p>Stehfalz-Handwerkzeuge lassen sich in einem breiten Anwendungsspektrum einsetzen. Stehfalz-Dachsysteme werden bei Gewerbebauten, Industrieanlagen und Wohnbauprojekten häufig bevorzugt. Diese Werkzeuge ermöglichen besonders bei Großprojekten ein schnelles und sicheres Eindecken.</p></article><article class=\"seo__c reveal\" style=\"--d:0.07s\"><span class=\"seo__n\">06</span><h3>Effizienz im Dachdeckprozess</h3><p>Die von REİS angebotenen Stehfalz-Handwerkzeuge steigern nicht nur die Effizienz, sondern sichern in jeder Phase des Eindeckens hohe Qualität. Der Einsatz des richtigen Werkzeugs bei jedem Arbeitsschritt minimiert Arbeitsaufwand und Zeitverlust.</p></article></div></div></div></section>"
+    }
+   },
+   {
+    "type": "contact-form",
+    "data": {
+     "variant": "contact",
+     "anchor": "iletisim",
+     "eyebrow": "Anfrage",
+     "title": "Welches Modell passt zu Ihnen? Wählen wir gemeinsam",
+     "text": "Beschreiben Sie Ihre Arbeit; unser Team empfiehlt das passende Produkt und sendet den Preis.",
+     "whatsapp_text": "Guten Tag, ich hätte gern detaillierte Informationen zu kenet çatı el aletleri.",
+     "extra_links": [],
+     "link_label": "",
+     "link_url": "",
+     "message_placeholder": "Material, Bahnlänge, Projektgröße…",
+     "other_option": "Ich bin unsicher und wünsche eine Empfehlung",
+     "note": "Wir antworten noch am selben Tag.",
+     "success": "Vielen Dank, Ihre Anfrage ist eingegangen. Wir rufen Sie in Kürze an."
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,162 @@
+[
+ {
+  "from": "/urun/r-pro-max-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-max-cati-kenet-makinesi"
+ },
+ {
+  "from": "/r-pro-max-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-max-cati-kenet-makinesi"
+ },
+ {
+  "from": "/cati-kenet-makineleri/r-pro-max-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-max-cati-kenet-makinesi"
+ },
+ {
+  "from": "/urun/r-pro-duo-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-duo-cati-kenet-makinesi"
+ },
+ {
+  "from": "/r-pro-duo-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-duo-cati-kenet-makinesi"
+ },
+ {
+  "from": "/cati-kenet-makineleri/r-pro-duo-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-duo-cati-kenet-makinesi"
+ },
+ {
+  "from": "/urun/r-pro-rulo-acici",
+  "to": "/urunler/rulo-acicilar/r-pro-rulo-acici"
+ },
+ {
+  "from": "/r-pro-rulo-acici",
+  "to": "/urunler/rulo-acicilar/r-pro-rulo-acici"
+ },
+ {
+  "from": "/rulo-acicilar/r-pro-rulo-acici",
+  "to": "/urunler/rulo-acicilar/r-pro-rulo-acici"
+ },
+ {
+  "from": "/urun/tek-kenet-sikma-cakasi-90",
+  "to": "/urunler/kenet-cati-el-aletleri/tek-kenet-sikma-cakasi-90"
+ },
+ {
+  "from": "/tek-kenet-sikma-cakasi-90",
+  "to": "/urunler/kenet-cati-el-aletleri/tek-kenet-sikma-cakasi-90"
+ },
+ {
+  "from": "/kenet-cati-el-aletleri/tek-kenet-sikma-cakasi-90",
+  "to": "/urunler/kenet-cati-el-aletleri/tek-kenet-sikma-cakasi-90"
+ },
+ {
+  "from": "/urun/cift-kenet-sikma-cakasi-180",
+  "to": "/urunler/kenet-cati-el-aletleri/cift-kenet-sikma-cakasi-180"
+ },
+ {
+  "from": "/cift-kenet-sikma-cakasi-180",
+  "to": "/urunler/kenet-cati-el-aletleri/cift-kenet-sikma-cakasi-180"
+ },
+ {
+  "from": "/kenet-cati-el-aletleri/cift-kenet-sikma-cakasi-180",
+  "to": "/urunler/kenet-cati-el-aletleri/cift-kenet-sikma-cakasi-180"
+ },
+ {
+  "from": "/urun/sacak-kapama-cakasi",
+  "to": "/urunler/kenet-cati-el-aletleri/sacak-kapama-cakasi"
+ },
+ {
+  "from": "/sacak-kapama-cakasi",
+  "to": "/urunler/kenet-cati-el-aletleri/sacak-kapama-cakasi"
+ },
+ {
+  "from": "/kenet-cati-el-aletleri/sacak-kapama-cakasi",
+  "to": "/urunler/kenet-cati-el-aletleri/sacak-kapama-cakasi"
+ },
+ {
+  "from": "/urun/r-pro-25-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-25-cati-kenet-makinesi"
+ },
+ {
+  "from": "/r-pro-25-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-25-cati-kenet-makinesi"
+ },
+ {
+  "from": "/cati-kenet-makineleri/r-pro-25-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-25-cati-kenet-makinesi"
+ },
+ {
+  "from": "/urun/r-pro-25-plus-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-25-plus-cati-kenet-makinesi"
+ },
+ {
+  "from": "/r-pro-25-plus-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-25-plus-cati-kenet-makinesi"
+ },
+ {
+  "from": "/cati-kenet-makineleri/r-pro-25-plus-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-25-plus-cati-kenet-makinesi"
+ },
+ {
+  "from": "/cati-kenet-makineleri",
+  "to": "/urunler/cati-kenet-makineleri"
+ },
+ {
+  "from": "/rulo-acicilar",
+  "to": "/urunler/rulo-acicilar"
+ },
+ {
+  "from": "/kenet-cati-el-aletleri",
+  "to": "/urunler/kenet-cati-el-aletleri"
+ },
+ {
+  "from": "/standing-seam-profiling-machines",
+  "to": "/en/standing-seam-profiling-machines"
+ },
+ {
+  "from": "/decoilers",
+  "to": "/en/decoilers"
+ },
+ {
+  "from": "/roofing-tools",
+  "to": "/en/roofing-tools"
+ },
+ {
+  "from": "/dachdeckerwerkzeuge",
+  "to": "/ger/dachdeckerwerkzeuge"
+ },
+ {
+  "from": "/stehfalzmaschine",
+  "to": "/ger/stehfalzmaschine"
+ },
+ {
+  "from": "/abwickelhaspel",
+  "to": "/ger/abwickelhaspel"
+ },
+ {
+  "from": "/ger/stehfalz-profiliermaschine",
+  "to": "/ger/stehfalzmaschine"
+ },
+ {
+  "from": "/en/r-pro-max-standing-seam-machine",
+  "to": "/en/product/r-pro-max-standing-seam-profiling-machine"
+ },
+ {
+  "from": "/ger/r-pro-max-standing-seam-machine",
+  "to": "/ger/product/r-pro-max-standing-seam-profiling-machine-ger"
+ },
+ {
+  "from": "/ger/r-pro-25-standing-seam-profiling-machine",
+  "to": "/ger/product/r-pro-25-standing-seam-profiling-machine-ger"
+ },
+ {
+  "from": "/ger/r-pro-25-plus-standing-seam-profiling-machine",
+  "to": "/ger/product/r-pro-25-plus-standing-seam-profiling-machine-ger"
+ },
+ {
+  "from": "/ger/decoiler",
+  "to": "/ger/product/abwickelhaspel-ger"
+ },
+ {
+  "from": "/ger/product/Abwickelhaspel-ger",
+  "to": "/ger/product/abwickelhaspel-ger"
+ }
+]

@@ -1,0 +1,359 @@
+[
+ {
+  "lang": "tr",
+  "location": "primary",
+  "title": "Hakkımızda",
+  "url": "/sirket",
+  "position": 1
+ },
+ {
+  "lang": "tr",
+  "location": "primary",
+  "title": "Ürünler",
+  "url": "/urunler",
+  "position": 2
+ },
+ {
+  "lang": "tr",
+  "location": "primary",
+  "title": "Katalog",
+  "url": "/katalog-dokuman",
+  "position": 3
+ },
+ {
+  "lang": "tr",
+  "location": "primary",
+  "title": "Fuar & Etkinlik",
+  "url": "/fuar-etkinlik",
+  "position": 4
+ },
+ {
+  "lang": "tr",
+  "location": "primary",
+  "title": "Galeri",
+  "url": "/resim-galerisi",
+  "position": 5
+ },
+ {
+  "lang": "tr",
+  "location": "primary",
+  "title": "Servis",
+  "url": "/servis",
+  "position": 6
+ },
+ {
+  "lang": "tr",
+  "location": "primary",
+  "title": "Blog",
+  "url": "/blog",
+  "position": 7
+ },
+ {
+  "lang": "tr",
+  "location": "primary",
+  "title": "İletişim",
+  "url": "/iletisim",
+  "position": 8
+ },
+ {
+  "lang": "tr",
+  "location": "footer",
+  "title": "Hakkımızda",
+  "url": "/sirket",
+  "position": 1
+ },
+ {
+  "lang": "tr",
+  "location": "footer",
+  "title": "Katalog",
+  "url": "/katalog-dokuman",
+  "position": 2
+ },
+ {
+  "lang": "tr",
+  "location": "footer",
+  "title": "Fuar & Etkinlik",
+  "url": "/fuar-etkinlik",
+  "position": 3
+ },
+ {
+  "lang": "tr",
+  "location": "footer",
+  "title": "Galeri",
+  "url": "/resim-galerisi",
+  "position": 4
+ },
+ {
+  "lang": "tr",
+  "location": "footer",
+  "title": "Servis",
+  "url": "/servis",
+  "position": 5
+ },
+ {
+  "lang": "tr",
+  "location": "footer",
+  "title": "Blog",
+  "url": "/blog",
+  "position": 6
+ },
+ {
+  "lang": "tr",
+  "location": "footer",
+  "title": "İletişim",
+  "url": "/iletisim",
+  "position": 7
+ },
+ {
+  "lang": "tr",
+  "location": "legal",
+  "title": "KVKK",
+  "url": "/kvkk",
+  "position": 1
+ },
+ {
+  "lang": "tr",
+  "location": "legal",
+  "title": "Çerez Politikası",
+  "url": "/cerez-politikasi",
+  "position": 2
+ },
+ {
+  "lang": "en",
+  "location": "primary",
+  "title": "Company",
+  "url": "/en/company",
+  "position": 1
+ },
+ {
+  "lang": "en",
+  "location": "primary",
+  "title": "Products",
+  "url": "/en/products",
+  "position": 2
+ },
+ {
+  "lang": "en",
+  "location": "primary",
+  "title": "Catalogue",
+  "url": "/en/catalogue",
+  "position": 3
+ },
+ {
+  "lang": "en",
+  "location": "primary",
+  "title": "Events & News",
+  "url": "/en/events-news",
+  "position": 4
+ },
+ {
+  "lang": "en",
+  "location": "primary",
+  "title": "Gallery",
+  "url": "/en/image-gallery",
+  "position": 5
+ },
+ {
+  "lang": "en",
+  "location": "primary",
+  "title": "Service",
+  "url": "/en/service",
+  "position": 6
+ },
+ {
+  "lang": "en",
+  "location": "primary",
+  "title": "Blog",
+  "url": "/en/blog",
+  "position": 7
+ },
+ {
+  "lang": "en",
+  "location": "primary",
+  "title": "Contact",
+  "url": "/en/contact",
+  "position": 8
+ },
+ {
+  "lang": "en",
+  "location": "footer",
+  "title": "Company",
+  "url": "/en/company",
+  "position": 1
+ },
+ {
+  "lang": "en",
+  "location": "footer",
+  "title": "Catalogue",
+  "url": "/en/catalogue",
+  "position": 2
+ },
+ {
+  "lang": "en",
+  "location": "footer",
+  "title": "Events & News",
+  "url": "/en/events-news",
+  "position": 3
+ },
+ {
+  "lang": "en",
+  "location": "footer",
+  "title": "Gallery",
+  "url": "/en/image-gallery",
+  "position": 4
+ },
+ {
+  "lang": "en",
+  "location": "footer",
+  "title": "Service",
+  "url": "/en/service",
+  "position": 5
+ },
+ {
+  "lang": "en",
+  "location": "footer",
+  "title": "Blog",
+  "url": "/en/blog",
+  "position": 6
+ },
+ {
+  "lang": "en",
+  "location": "footer",
+  "title": "Contact",
+  "url": "/en/contact",
+  "position": 7
+ },
+ {
+  "lang": "en",
+  "location": "legal",
+  "title": "Privacy",
+  "url": "/en/privacy-notice",
+  "position": 1
+ },
+ {
+  "lang": "en",
+  "location": "legal",
+  "title": "Cookie Policy",
+  "url": "/en/cookie-policy",
+  "position": 2
+ },
+ {
+  "lang": "de",
+  "location": "primary",
+  "title": "Firma",
+  "url": "/ger/company",
+  "position": 1
+ },
+ {
+  "lang": "de",
+  "location": "primary",
+  "title": "Produkte",
+  "url": "/ger/products",
+  "position": 2
+ },
+ {
+  "lang": "de",
+  "location": "primary",
+  "title": "Katalog",
+  "url": "/ger/catalogue",
+  "position": 3
+ },
+ {
+  "lang": "de",
+  "location": "primary",
+  "title": "Messe & Event",
+  "url": "/ger/events-news",
+  "position": 4
+ },
+ {
+  "lang": "de",
+  "location": "primary",
+  "title": "Galerie",
+  "url": "/ger/image-gallery",
+  "position": 5
+ },
+ {
+  "lang": "de",
+  "location": "primary",
+  "title": "Service",
+  "url": "/ger/service",
+  "position": 6
+ },
+ {
+  "lang": "de",
+  "location": "primary",
+  "title": "Blog",
+  "url": "/ger/blog",
+  "position": 7
+ },
+ {
+  "lang": "de",
+  "location": "primary",
+  "title": "Kontakt",
+  "url": "/ger/contact",
+  "position": 8
+ },
+ {
+  "lang": "de",
+  "location": "footer",
+  "title": "Firma",
+  "url": "/ger/company",
+  "position": 1
+ },
+ {
+  "lang": "de",
+  "location": "footer",
+  "title": "Katalog",
+  "url": "/ger/catalogue",
+  "position": 2
+ },
+ {
+  "lang": "de",
+  "location": "footer",
+  "title": "Messe & Event",
+  "url": "/ger/events-news",
+  "position": 3
+ },
+ {
+  "lang": "de",
+  "location": "footer",
+  "title": "Galerie",
+  "url": "/ger/image-gallery",
+  "position": 4
+ },
+ {
+  "lang": "de",
+  "location": "footer",
+  "title": "Service",
+  "url": "/ger/service",
+  "position": 5
+ },
+ {
+  "lang": "de",
+  "location": "footer",
+  "title": "Blog",
+  "url": "/ger/blog",
+  "position": 6
+ },
+ {
+  "lang": "de",
+  "location": "footer",
+  "title": "Kontakt",
+  "url": "/ger/contact",
+  "position": 7
+ },
+ {
+  "lang": "de",
+  "location": "legal",
+  "title": "Datenschutz",
+  "url": "/ger/datenschutz",
+  "position": 1
+ },
+ {
+  "lang": "de",
+  "location": "legal",
+  "title": "Cookie-Richtlinie",
+  "url": "/ger/cookie-richtlinie",
+  "position": 2
+ }
+]
