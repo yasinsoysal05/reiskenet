@@ -1,0 +1,2 @@
+{{-- Konum yolu: Ana Sayfa › üst sayfalar › bu sayfa (crumb boşsa başlık). --}}
+<nav aria-label="breadcrumb" class="breadcrumb"><ol><li><a href="{{ \App\Support\Locales::home() }}">{{ __('Ana Sayfa') }}</a></li>@foreach (\App\Support\Blocks\Ui::items($d['parents'], 'label') as $p)<li><a href="{{ $p['url'] ?? '' }}">{{ $p['label'] }}</a></li>@endforeach<li><span aria-current="page">{{ $d['crumb'] ?: $d['title'] }}</span></li></ol></nav>

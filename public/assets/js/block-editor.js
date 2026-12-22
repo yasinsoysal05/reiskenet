@@ -533,7 +533,7 @@
       if (typeof window.CKEDITOR === 'undefined') return;
       this.rich.forEach((r) => {
         if (r.ck || !container.contains(r.textarea) || !visible(r.textarea)) return;
-        r.ck = window.CKEDITOR.replace(r.textarea, Object.assign({}, RICH_CONFIG));
+        r.ck = window.CKEDITOR.replace(r.textarea, Object.assign({}, RICH_CONFIG, r.height ? { height: r.height } : {}));
         const save = debounce(() => { r.obj[r.key] = r.ck.getData(); r.scope.changed(r.key); }, 300);
         r.ck.on('change', save);
         r.ck.on('blur', () => save.flush());
@@ -757,11 +757,11 @@
       return w;
     }
 
-    c_richtext({ obj, key, id, scope }) {
+    c_richtext({ f, obj, key, id, scope }) {
       const t = node(`<textarea class="form-control" id="${id}" rows="10"></textarea>`);
       t.value = obj[key] ?? '';
       t.addEventListener('input', () => { obj[key] = t.value; scope.changed(key); });
-      this.rich.push({ textarea: t, obj, key, scope, ck: null });
+      this.rich.push({ textarea: t, obj, key, scope, ck: null, height: f.height });
       return t;
     }
 
@@ -1150,6 +1150,132 @@
           onEnd: (e) => { if (e.oldIndex === e.newIndex) return; const [m] = arr.splice(e.oldIndex, 1); arr.splice(e.newIndex, 0, m); scope.changed(key); },
         });
       }
+      return w;
+    }
+
+    /**
+     * Tablo: ilk satır sütun başlıkları, ilk sütun satır başlıkları. Hücredeki düğme biçimi (kalın, var, yok…) ve bağlantıyı açar.
+     * Excel / E-Tablolar'dan kopyalanan hücreler yapıştırılınca tabloya dağılır.
+     * Değer: {columns: [{text, url}], rows: [{cells: [{text, style, url}]}]}
+     */
+    c_table({ obj, key, scope }) {
+      const STYLES = { '': 'Düz yazı', bold: 'Kalın', yes: 'Var (yeşil onay)', no: 'Yok (soluk)', number: 'Büyük rakam + birim' };
+      const cell = () => ({ text: '', style: '', url: '' });
+      let t = obj[key];
+      if (!t || typeof t !== 'object' || Array.isArray(t)) t = obj[key] = { columns: [], rows: [] };
+      if (!Array.isArray(t.columns) || !t.columns.length) t.columns = [{ text: '', url: '' }, { text: '', url: '' }];
+      if (!Array.isArray(t.rows)) t.rows = [];
+      // Her satırda sütun sayısı kadar hücre bulunur.
+      const fit = () => t.rows.forEach((r) => {
+        if (!Array.isArray(r.cells)) r.cells = [];
+        while (r.cells.length < t.columns.length) r.cells.push(cell());
+        r.cells.length = t.columns.length;
+      });
+      const w = node(`<div class="be-table">
+          <div class="be-table-scroll"><table><thead></thead><tbody></tbody></table></div>
+          <div class="be-table-detail" hidden></div>
+          <div class="be-list-foot">
+            <button type="button" class="btn btn-sm btn-label-primary" data-add-row><i class="ti ti-row-insert-bottom me-1"></i>Satır ekle</button>
+            <button type="button" class="btn btn-sm btn-label-primary" data-add-col><i class="ti ti-column-insert-right me-1"></i>Sütun ekle</button>
+            <span class="be-hint">Excel'den kopyaladığınız hücreleri yapıştırabilirsiniz</span>
+          </div>
+        </div>`);
+      const thead = w.querySelector('thead');
+      const tbody = w.querySelector('tbody');
+      const detail = w.querySelector('.be-table-detail');
+      const at = (r, c) => (r < 0 ? t.columns[c] : t.rows[r].cells[c]);
+      const changed = () => scope.changed(key);
+      const tool = (act, icon, title, off) => `<button type="button" class="btn btn-sm btn-icon btn-text-secondary" data-act="${act}" title="${title}" aria-label="${title}"${off ? ' disabled' : ''}><i class="ti ${icon}"></i></button>`;
+      const field = (r, c) => {
+        const v = at(r, c);
+        const name = `${r < 0 ? 'Başlık' : `${r + 1}. satır`}, ${c + 1}. sütun`;
+        return `<div class="be-cell${v.style ? ' is-' + esc(v.style) : ''}${v.url ? ' has-url' : ''}" data-r="${r}" data-c="${c}"><input type="text" class="form-control form-control-sm" value="${esc(v.text ?? '')}" aria-label="${name}">${tool('cell', v.url ? 'ti-link' : 'ti-dots-vertical', 'Biçim ve bağlantı')}</div>`;
+      };
+      const paint = () => {
+        fit();
+        detail.hidden = true;
+        const cols = t.columns.length;
+        thead.innerHTML = `<tr>${t.columns.map((_, c) => `<th>${field(-1, c)}<div class="be-table-tools" data-c="${c}">${c ? tool('col-left', 'ti-chevron-left', 'Sütunu sola taşı', c === 1) + tool('col-right', 'ti-chevron-right', 'Sütunu sağa taşı', c === cols - 1) + tool('col-del', 'ti-trash', 'Sütunu sil', cols <= 2) : ''}</div></th>`).join('')}<th></th></tr>`;
+        tbody.innerHTML = t.rows.map((row, r) => `<tr>${row.cells.map((_, c) => `<td>${field(r, c)}</td>`).join('')}<td><div class="be-table-tools" data-r="${r}">${tool('row-up', 'ti-chevron-up', 'Satırı yukarı taşı', r === 0)}${tool('row-down', 'ti-chevron-down', 'Satırı aşağı taşı', r === t.rows.length - 1)}${tool('row-del', 'ti-trash', 'Satırı sil')}</div></td></tr>`).join('');
+      };
+      const focus = (r, c) => { const i = w.querySelector(`.be-cell[data-r="${r}"][data-c="${c}"] input`); if (i) i.focus(); };
+      const openDetail = (r, c) => {
+        const v = at(r, c);
+        detail.innerHTML = '';
+        detail.hidden = false;
+        detail.appendChild(node(`<div class="be-table-detail-head"><strong>${esc(v.text || 'Boş hücre')}</strong><button type="button" class="btn-close" aria-label="Kapat" data-close></button></div>`));
+        const row = node('<div class="row g-3"></div>');
+        const inner = { changed: () => {
+          const el = w.querySelector(`.be-cell[data-r="${r}"][data-c="${c}"]`);
+          if (el) {
+            el.className = `be-cell${v.style ? ' is-' + v.style : ''}${v.url ? ' has-url' : ''}`;
+            el.querySelector('i').className = `ti ${v.url ? 'ti-link' : 'ti-dots-vertical'}`;
+          }
+          changed();
+        } };
+        if (r >= 0 && c > 0) row.appendChild(this.renderField('style', { type: 'select', label: 'Biçim', options: STYLES, width: 'half' }, v, inner));
+        row.appendChild(this.renderField('url', { type: 'link', label: 'Bağlantı (isteğe bağlı)', width: 'half' }, v, inner));
+        detail.appendChild(row);
+      };
+      const move = (list, i, j) => { const [x] = list.splice(i, 1); list.splice(j, 0, x); };
+
+      w.addEventListener('input', (e) => {
+        const c = e.target.closest('.be-cell');
+        if (!c) return;
+        at(+c.dataset.r, +c.dataset.c).text = e.target.value;
+        changed();
+      });
+      w.addEventListener('keydown', (e) => {
+        const c = e.target.closest('.be-cell');
+        if (!c || e.target.tagName !== 'INPUT' || e.key !== 'Enter') return;
+        e.preventDefault();
+        const r = +c.dataset.r + 1;
+        if (r >= t.rows.length) { t.rows.push({ cells: [] }); paint(); changed(); }
+        focus(r, +c.dataset.c);
+      });
+      w.addEventListener('paste', (e) => {
+        const c = e.target.closest('.be-cell');
+        const text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+        if (!c || !/[\t\n]/.test(text.replace(/\r?\n$/, ''))) return;
+        e.preventDefault();
+        const grid = text.replace(/\r/g, '').replace(/\n$/, '').split('\n').map((l) => l.split('\t'));
+        const r0 = +c.dataset.r;
+        const c0 = +c.dataset.c;
+        grid.forEach((line, i) => {
+          if (r0 + i >= t.rows.length) t.rows.push({ cells: [] });
+          line.forEach((v, j) => {
+            if (c0 + j >= t.columns.length) t.columns.push({ text: '', url: '' });
+            fit();
+            at(r0 + i, c0 + j).text = v.trim();
+          });
+        });
+        paint();
+        changed();
+      });
+      w.addEventListener('click', (e) => {
+        if (e.target.closest('[data-close]')) { detail.hidden = true; return; }
+        const b = e.target.closest('[data-act]');
+        if (!b) return;
+        const act = b.dataset.act;
+        if (act === 'cell') { const c = b.closest('.be-cell'); openDetail(+c.dataset.r, +c.dataset.c); return; }
+        const host = b.closest('.be-table-tools');
+        if (act.startsWith('row')) {
+          const r = +host.dataset.r;
+          if (act === 'row-del') t.rows.splice(r, 1);
+          else move(t.rows, r, r + (act === 'row-up' ? -1 : 1));
+        } else {
+          const c = +host.dataset.c;
+          [t.columns, ...t.rows.map((x) => x.cells)].forEach((list) => {
+            if (act === 'col-del') list.splice(c, 1);
+            else move(list, c, c + (act === 'col-left' ? -1 : 1));
+          });
+        }
+        paint();
+        changed();
+      });
+      w.querySelector('[data-add-row]').addEventListener('click', () => { t.rows.push({ cells: [] }); paint(); changed(); focus(t.rows.length - 1, 0); });
+      w.querySelector('[data-add-col]').addEventListener('click', () => { t.columns.push({ text: '', url: '' }); paint(); changed(); focus(-1, t.columns.length - 1); });
+      paint();
       return w;
     }
 

@@ -36,7 +36,8 @@ Arayüz metinleri Türkçe yazılır `__('...')`; çevirileri **Ayarlar › Dil 
 
 **Ürünler modülü:** `product_categories` + `products` (`App\Models\{ProductCategory,Product}`), panel `AdminProductCategoryController`, `AdminProductController` (liste, oluştur, düzenle, çoğalt, sil; yetki `AdminProductPolicy`). Ürün alanları: kısa ad, menü notu (`245 kg · 9 m/dk` → kartlarda çip), kart metni, özet, kapak, galeri (repeater, `photo` = fotoğraf kırpması), YouTube videosu + kapak, teknik özellikler, rozetler, broşür, not, benzer ürünler (`related`), SEO, blok içerik. Ürün sayfası şablonu `site/pages/product` (pdp hero + bloklar).
 
-**Blok editörü:** içerik JSON `blocks` (`[{id,type,data}]`). Şema `app/Support/Blocks/ReisBlocks.php` (`html`, `rich-text`, `product-cards`, `contact-form`, `blog-list`, `blog-latest`, `gallery`, `videos`) + `BlockDefinitions` (ortak alanlar, gruplar). Tasarımdaki bölümlerin çoğu `html` bloğudur (tasarımın HTML'i aynen); dinamik bölümler (ürün kartları, form, blog listeleri, galeri) kendi bloklarıdır. Bloklar sayfa şablonunun içinde çizilir ki `@push('after_main')` / `@pushOnce('scripts')` layout'taki `@stack`'e ulaşsın.
+**Blok editörü:** içerik JSON `blocks` (`[{id,type,data}]`). Şemalar `app/Support/Blocks/`: `DesignBlocks` (tasarımın alanlı bölümleri: sayfa başlıkları, genel bakış, donanımlar, teknik tablo, karşılaştırma, SSS, çağrı bandı… 32 tip), `ReisBlocks` (veriden çizilenler: `product-cards`, `contact-form`, `blog-list`, `blog-latest`, `gallery`, `videos`; ayrıca `rich-text` ve ham `html`), `BlockDefinitions` (alan tipleri, gruplar). Şablonların ortak parçaları `Blocks\Ui` ve `site/partials/{section-head,breadcrumb,header-stats,material-bars}`. İçerik panelde alan alan düzenlenir; `html` yalnızca hazır bölümlerin karşılamadığı durum içindir, yeni bölüm gerekiyorsa `DesignBlocks`'a tip eklenir. Telefon / e-posta / WhatsApp butonları numarayı Ayarlar'dan alır.
+`HtmlBlockConverter` tasarımın HTML'ini bu bloklara çevirir (seed'de ve `2026_12_22_100000` migration'ında çalışır): yeni bloğu çizip özgün HTML'le karşılaştırır, birebir değilse HTML bırakır. Bir blok şablonunun HTML'i değişirse seed'deki dönüşüm de etkilenir: `migrate:fresh --seed` çıktısında "0 bölüm HTML olarak kaldı" görünmelidir. Bloklar sayfa şablonunun içinde çizilir ki `@push('after_main')` / `@pushOnce('scripts')` layout'taki `@stack`'e ulaşsın.
 
 **Formlar:** `contact-form` bloğu (`contact` = bilgi formu, `full` = şehir + firma alanlı iletişim formu, `service` = servis talebi + 2 dosya eki) → `POST /form/{contact|service}` (`FormController`: bal tuzağı, hız sınırı 5/10 dk, doğrulama, ekler `local` diskte `form-uploads/` — herkese açık değil, panelden indirilir). Kayıtlar **Formlar** (`contacts`: `company`, `language_code`, `meta`: ürünler, şehir, seri no, ekler, KVKK onayı); yönetici bildirimi `NewContact`.
 
@@ -46,6 +47,7 @@ Arayüz metinleri Türkçe yazılır `__('...')`; çevirileri **Ayarlar › Dil 
 
 ## Komutlar
 
+- `php artisan blocks:convert-html [--dry-run]` — kalan HTML bölümlerini alanlı bloklara çevirir (eski içerik `storage/app/backups`).
 - `php artisan site:isit` — site haritasındaki sayfaları isteyip önbelleği ısıtır.
 - `php artisan media:optimize` — medya küçük resimlerini üretir.
 - `php artisan images:variants` — görsel sürümlerini önceden üretir.

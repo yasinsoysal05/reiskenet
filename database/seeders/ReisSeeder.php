@@ -19,6 +19,7 @@ use App\Support\Locales;
 use App\Support\PageCache;
 use App\Support\TranslationKeys;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -66,6 +67,9 @@ class ReisSeeder extends Seeder
         });
 
         Locales::flush();
+        // Tasarımdan gelen HTML bölümleri panelde düzenlenen alanlı bölümlere çevrilir (ayarlar ve çeviriler hazır olmalı).
+        Artisan::call('blocks:convert-html', ['--no-backup' => true]);
+        $this->command?->line(trim(Artisan::output()));
         PageCache::flush();
     }
 

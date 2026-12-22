@@ -106,5 +106,13 @@
  "Çok fazla deneme yaptınız. Lütfen biraz sonra tekrar deneyin.": {
   "en": "Too many attempts. Please try again a little later.",
   "de": "Zu viele Versuche. Bitte versuchen Sie es etwas später erneut."
+ },
+ "Aşağı kaydır": {
+  "en": "Scroll down",
+  "de": "Nach unten scrollen"
+ },
+ "Harita: :yer": {
+  "en": "Map: :yer",
+  "de": "Karte: :yer"
  }
 }

@@ -5,9 +5,9 @@ namespace App\Support\Blocks;
 /**
  * Reiskenet v3 tasarımının bölümleri. Şablonlar: resources/views/site/blocks/{tip}.blade.php
  *
- * - html: tasarımdaki bölümün HTML'i olduğu gibi (sayfa başlıkları, tanıtım bölümleri, karşılaştırma tabloları, SSS…).
- *   Tasarımın sınıfları (section, container, sec-head, reveal…) korunmalıdır.
- * - Diğerleri veriden çizilen bölümlerdir: ürün kartları ürünler modülünden, blog listeleri yazılardan, form ürün listesi
+ * - Tasarım bölümleri (sayfa başlıkları, tanıtım bölümleri, tablolar, SSS…): alanlı bloklar, bkz. DesignBlocks.
+ * - html: hazır blokların karşılamadığı durumlar için ham HTML.
+ * - Buradaki diğer bloklar veriden çizilen bölümlerdir: ürün kartları ürünler modülünden, blog listeleri yazılardan, form ürün listesi
  *   ürünlerden ve iletişim bilgileri Ayarlar › Genel'den gelir.
  */
 class ReisBlocks
@@ -19,12 +19,12 @@ class ReisBlocks
         $D = BlockDefinitions::class;
         $sectionModules = ['pages', 'products', 'product_categories'];
 
-        return [
+        return DesignBlocks::all() + [
             'html' => [
-                'name' => 'HTML bölümü',
+                'name' => 'HTML bölümü (gelişmiş)',
                 'icon' => 'ti ti-code',
-                'description' => 'Tasarımdaki bir bölümün HTML kodu. Metinleri ve görsel adreslerini buradan değiştirebilirsiniz; sınıf adlarını (section, container, reveal…) silmeyin.',
-                'category' => 'layout',
+                'description' => 'Hazır bölümlerin karşılamadığı durumlar için ham HTML kodu. Sınıf adlarını (section, container, reveal…) koruyun.',
+                'category' => 'advanced',
                 'modules' => self::ALL_MODULES,
                 'fields' => [
                     'label' => ['type' => 'text', 'label' => 'Panelde görünen ad (isteğe bağlı)', 'placeholder' => 'ör. Sayfa başlığı, Neden REİS?, SSS'],
@@ -125,7 +125,7 @@ class ReisBlocks
                 'name' => 'Resim galerisi',
                 'icon' => 'ti ti-photo',
                 'description' => 'Tıklayınca büyüyen fotoğraf ızgarası.',
-                'category' => 'content',
+                'category' => 'gallery',
                 'modules' => $sectionModules,
                 'fields' => [
                     'items' => ['type' => 'repeater', 'label' => 'Fotoğraflar', 'item_label' => 'alt', 'item_name' => 'Fotoğraf', 'thumb' => 'image', 'add_label' => 'Fotoğraf ekle', 'bulk' => 'image', 'bulk_label' => 'Toplu yükle', 'fields' => [
@@ -138,7 +138,7 @@ class ReisBlocks
                 'name' => 'Video galerisi',
                 'icon' => 'ti ti-brand-youtube',
                 'description' => 'YouTube videoları; tıklayınca pencerede oynar.',
-                'category' => 'content',
+                'category' => 'gallery',
                 'modules' => $sectionModules,
                 'fields' => [
                     'items' => ['type' => 'repeater', 'label' => 'Videolar', 'item_label' => 'title', 'item_name' => 'Video', 'thumb' => 'image', 'add_label' => 'Video ekle', 'fields' => [

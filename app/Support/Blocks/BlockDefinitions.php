@@ -5,10 +5,11 @@ namespace App\Support\Blocks;
 /**
  * Blok editörünün tüm blok tipleri — alanlar buradan okunur, admin formu bu şemadan otomatik üretilir.
  *
- * Tanımlar ReisBlocks dosyasındadır (Reiskenet v3 tasarımının bölümleri). Yeni blok = ReisBlocks'a tanım +
+ * Tanımlar DesignBlocks (tasarımın alanlı bölümleri) ve ReisBlocks (veriden çizilen bölümler) dosyalarındadır. Yeni blok = tanım +
  * resources/views/site/blocks/{tip}.blade.php.
  *
  * Alan tipleri: text, textarea, code (eş aralıklı kod / HTML alanı: dosya yükle-indir + belge denetimi), richtext, image, video, audio, file, link, select, multiselect, posts (yazı seçici: kimlik listesi), icon, number, toggle,
+ * table (sütun + satır ızgarası: {columns: [{text, url}], rows: [{cells: [{text, style, url}]}]}),
  * list (metin listesi), repeater (alt alanlı tekrar eden öğeler), blocks (iç içe blok listesi; sitede BlockService::renderNested ile çizilir).
  * Ortak anahtarlar: label, default, help, placeholder, rows, width (full|half|third|quarter|twothirds),
  * options (select / multiselect; 4 ve daha az kısa seçenek düğme grubu olarak çizilir; "post_categories" gibi
@@ -17,7 +18,7 @@ namespace App\Support\Blocks;
  * Repeater/list: fields (alt alanlar), item_label + item_fallback (öğe başlığı), item_name (boş başlık yerine), item_badge (başlık yanındaki etiket),
  * thumb (öğe başlığındaki küçük görsel alanı), add_label, min, max, inline (kısa öğeler kart yerine tek satır),
  * bulk (+ bulk_label: bu görsel alanına çoklu dosya yükleyip her dosyaya bir öğe açar).
- * Metin alanı: suggest (aynı listedeki diğer öğelerin değerlerini önerir), format = 'video-url' (YouTube/Vimeo tanır).
+ * richtext: height (düzenleyici yüksekliği, px). Metin alanı: suggest (aynı listedeki diğer öğelerin değerlerini önerir), format = 'video-url' (YouTube/Vimeo tanır).
  *
  * modules: pages | posts | products | product_categories
  * unique: içerik başına en fazla bir kez eklenebilir.
@@ -87,11 +88,14 @@ class BlockDefinitions
     public static function categories(): array
     {
         return [
-            'layout' => 'Tasarım bölümleri',
-            'article' => 'Metin',
-            'content' => 'Galeri',
+            'header' => 'Sayfa başı',
+            'product' => 'Ürün bölümleri',
+            'content' => 'Tanıtım bölümleri',
             'listing' => 'Otomatik listeler',
-            'cta' => 'Form',
+            'article' => 'Metin',
+            'gallery' => 'Galeri',
+            'cta' => 'Çağrı, iletişim ve form',
+            'advanced' => 'Gelişmiş',
         ];
     }
 }
