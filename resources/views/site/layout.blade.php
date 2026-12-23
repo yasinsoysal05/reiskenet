@@ -12,6 +12,7 @@
     $home = $home ?? false;
     $contact = Site::contact();
     $categories = SiteNavigation::products();
+    $mega = SiteNavigation::megaMenu();
     $productsUrl = SiteNavigation::productsUrl();
     $primary = SiteNavigation::menu('primary');
     $alternates = $alternates ?? Locales::alternates();
@@ -85,20 +86,20 @@
     <div class="container mnav__in">
       <ul class="mnav__main">
         @foreach ($primary as $i => $item)
-          @php $isProducts = $productsUrl !== '' && SiteNavigation::samePath($item['url'], $productsUrl) && $categories->isNotEmpty(); @endphp
+          @php $isProducts = $productsUrl !== '' && SiteNavigation::samePath($item['url'], $productsUrl) && $mega !== []; @endphp
           <li style="--i:{{ $i }}" @if ($isProducts) class="has-sub" @endif><a href="{{ $item['url'] }}" @if ($item['current']) aria-current="page" @endif><span>{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>{{ $item['label'] }}</a>
-          @if ($isProducts)<ul class="mnav__sub">@foreach ($categories as $cat)<li><a href="{{ $cat->url() }}" data-cat="{{ $cat->slug }}">{{ $cat->menuTitle() }}</a></li>@endforeach</ul>@endif
+          @if ($isProducts)<ul class="mnav__sub">@foreach ($mega as ['category' => $cat, 'label' => $label])<li><a href="{{ $cat->url() }}" data-cat="{{ $cat->slug }}">{{ $label }}</a></li>@endforeach</ul>@endif
           </li>
         @endforeach
       </ul>
-      @if ($categories->isNotEmpty())
+      @if ($mega)
       <div class="mnav__prod"><div class="mnav__head"><p class="mnav__lbl">{{ __('Ürünler') }}</p><div class="mtabs" role="tablist">
-        @foreach ($categories as $c => $cat)<button type="button" class="mtab @if ($c === 0) is-on @endif" role="tab" data-cat="{{ $cat->slug }}" aria-selected="{{ $c === 0 ? 'true' : 'false' }}">{{ $cat->menuTitle() }}<small>{{ trans_choice(':count ürün', $cat->activeProducts->count(), ['count' => $cat->activeProducts->count()]) }}</small></button>@endforeach
+        @foreach ($mega as $c => ['category' => $cat, 'label' => $label])<button type="button" class="mtab @if ($c === 0) is-on @endif" role="tab" data-cat="{{ $cat->slug }}" aria-selected="{{ $c === 0 ? 'true' : 'false' }}">{{ $label }}<small>{{ trans_choice(':count ürün', $cat->activeProducts->count(), ['count' => $cat->activeProducts->count()]) }}</small></button>@endforeach
         </div>@if ($productsUrl)<a class="mnav__all" href="{{ $productsUrl }}">{{ __('Tüm ürünler') }}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>@endif</div>
-        @foreach ($categories as $c => $cat)
+        @foreach ($mega as $c => ['category' => $cat, 'label' => $label, 'products' => $items])
         <div class="mnav__grid mpane @if ($c === 0) is-on @endif" role="tabpanel" data-cat="{{ $cat->slug }}" @if ($c > 0) hidden @endif>
-          @foreach ($cat->activeProducts->where('show_in_menu', true)->values() as $p => $product)<a class="mp" style="--i:{{ $p }}" href="{{ $product->url() }}"><span class="mp__img"><img src="{{ $product->coverUrl() }}" alt="" loading="lazy"></span><span class="mp__t">{{ $product->name() }}@if ($product->menu_note)<small>{{ $product->menu_note }}</small>@endif</span></a>@endforeach
-          <a class="mp mp--cat" style="--i:{{ $cat->activeProducts->count() }}" href="{{ $cat->url() }}"><span class="mp__img"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="mp__t">{{ __('Kategoriyi aç') }}<small>{{ $cat->menuTitle() }}</small></span></a>
+          @foreach ($items as $p => ['product' => $product, 'label' => $name])<a class="mp" style="--i:{{ $p }}" href="{{ $product->url() }}"><span class="mp__img"><img src="{{ $product->coverUrl() }}" alt="" loading="lazy"></span><span class="mp__t">{{ $name }}@if ($product->menu_note)<small>{{ $product->menu_note }}</small>@endif</span></a>@endforeach
+          <a class="mp mp--cat" style="--i:{{ $cat->activeProducts->count() }}" href="{{ $cat->url() }}"><span class="mp__img"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="mp__t">{{ __('Kategoriyi aç') }}<small>{{ $label }}</small></span></a>
         </div>
         @endforeach
         @if ($catalog = Site::localized('catalog_url'))<a class="mnav__cat" href="{{ $catalog }}"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>{{ __('Ürün kataloğunu indir') }}<small>{{ __('PDF · tüm modeller') }}</small></a>@endif

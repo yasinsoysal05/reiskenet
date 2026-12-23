@@ -203,11 +203,20 @@ Procfile          text
 *.zip             binary
 
 # Fonts
+*.pfb             binary
 *.ttf             binary
 *.eot             binary
 *.otf             binary
 *.woff            binary
 *.woff2           binary
+
+# Office documents
+*.doc             binary
+*.docx            binary
+*.xls             binary
+*.xlsx            binary
+*.ppt             binary
+*.pptx            binary
 
 # Executables
 *.exe             binary

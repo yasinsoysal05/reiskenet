@@ -80,7 +80,7 @@ final class PageCache
         }
         try {
             $paths = collect(['/'])
-                ->merge(\App\Models\Menu::query()->whereNotNull('url')->orderBy('location')->orderBy('position')->pluck('url'))
+                ->merge(\App\Models\Menu::query()->where('location', '!=', 'mega')->whereNotNull('url')->orderBy('location')->orderBy('position')->pluck('url'))
                 ->map(fn ($url) => '/'.ltrim((string) parse_url((string) $url, PHP_URL_PATH), '/'))
                 ->filter(fn ($path) => ! str_starts_with((string) $path, '//') && ! str_starts_with((string) $path, '/admin') && ! str_contains((string) $path, '#'))
                 ->unique()->take($limit);

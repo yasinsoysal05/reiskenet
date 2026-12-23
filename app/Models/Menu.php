@@ -14,13 +14,54 @@ class Menu extends Model
 
     /** Menü konumları: anahtar => panel etiketi. */
     public const LOCATIONS = [
-        'primary' => 'Ana menü (hamburger menü; ürünler sayfasına giden öğenin altına kategoriler otomatik eklenir)',
+        'primary' => 'Ana menü (hamburger menü; ürünler sayfasına giden öğenin altına mega menüdeki kategoriler eklenir)',
+        'mega' => 'Mega menü (görselli ürün paneli)',
         'footer' => 'Footer — Kurumsal sütunu',
         'legal' => 'Footer — alt satır (KVKK, Çerez Politikası…)',
     ];
 
     /** Konumlarda izin verilen en büyük seviye (1 = yalnızca ana öğeler, 2 = açılır alt öğeler). */
-    public const DEPTH = ['primary' => 1, 'footer' => 1, 'legal' => 1];
+    public const DEPTH = ['primary' => 1, 'mega' => 2, 'footer' => 1, 'legal' => 1];
+
+    /** Bir kayda bağlı öğe tipleri: ad, adres ve görsel `item_id` kaydından gelir (diğer öğeler `link`). */
+    public const ITEM_TYPES = ['product' => Product::class, 'product_category' => ProductCategory::class];
+
+    protected $casts = ['auto_children' => 'boolean'];
+
+    public function isItem(): bool
+    {
+        return isset(self::ITEM_TYPES[$this->type]);
+    }
+
+    /**
+     * Bağlı ürünleri / kategorileri toplu sorguyla `item` ilişkisine koyar (kayıt yoksa null).
+     *
+     * @param  \Illuminate\Support\Collection<int, Menu>  $menus
+     */
+    public static function loadItems(\Illuminate\Support\Collection $menus, bool $withTrashed = false): void
+    {
+        foreach (self::ITEM_TYPES as $type => $model) {
+            $rows = $menus->where('type', $type);
+            if ($rows->isEmpty()) {
+                continue;
+            }
+            $items = $model::query()->whereIn('id', $rows->pluck('item_id')->unique())
+                ->when($withTrashed, fn ($q) => $q->withTrashed())
+                ->when($type === 'product', fn ($q) => $q->with('category'))
+                ->get()->keyBy('id');
+            $rows->each(fn (Menu $menu) => $menu->setRelation('item', $items->get($menu->item_id)));
+        }
+    }
+
+    /** Öğenin görünen adı: menüye özel başlık, yoksa bağlı kaydın adı. */
+    public function label(): string
+    {
+        if ((string) $this->title !== '' || ! $this->isItem() || ! $this->item) {
+            return (string) $this->title;
+        }
+
+        return $this->type === 'product' ? $this->item->name() : $this->item->menuTitle();
+    }
 
     public function user()
     {
