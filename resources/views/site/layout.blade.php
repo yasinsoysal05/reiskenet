@@ -54,6 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap&subset=latin-ext" rel="stylesheet">
 <link rel="stylesheet" href="/site/css/site.css?v={{ @filemtime(public_path('site/css/site.css')) }}">
 @unless ($home)<link rel="stylesheet" href="/site/css/inner.css?v={{ @filemtime(public_path('site/css/inner.css')) }}">@endunless
+<link rel="stylesheet" href="/site/css/menu.css?v={{ @filemtime(public_path('site/css/menu.css')) }}">
 <script>document.documentElement.classList.add('js')</script>
 @if (! empty($meta['schema']))
 <script type="application/ld+json">
@@ -81,7 +82,7 @@
     </div>
   </div>
 </header>
-<nav class="mnav" id="mnav" aria-label="{{ __('Ana menü') }}">
+<nav class="mnav" id="mnav" data-lenis-prevent aria-label="{{ __('Ana menü') }}">
   <div class="mnav__panel">
     <div class="container mnav__in">
       <ul class="mnav__main">
