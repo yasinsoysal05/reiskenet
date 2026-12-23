@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -21,6 +22,8 @@ return new class extends Migration
 
     public function down(): void
     {
+        // Kayda bağlı öğeler sütun olmadan anlamsızdır (adları boş olabilir): menüde boş satır kalmasın.
+        DB::table('menus')->whereIn('type', ['product', 'product_category'])->delete();
         Schema::table('menus', function (Blueprint $table) {
             $table->dropColumn(['item_id', 'auto_children']);
         });
