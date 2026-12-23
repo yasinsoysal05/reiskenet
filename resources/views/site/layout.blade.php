@@ -66,6 +66,7 @@
 <body @if (! empty($bodyClass)) class="{{ $bodyClass }}" @endif>
 <a class="skip" href="#icerik">{{ __('İçeriğe geç') }}</a>
 @include('site.partials.sprite')
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="header" id="header">
   <div class="container hbar">
     <button class="burger" id="burger" type="button" aria-label="{{ __('Menüyü aç') }}" aria-expanded="false" aria-controls="mnav"><span></span></button>

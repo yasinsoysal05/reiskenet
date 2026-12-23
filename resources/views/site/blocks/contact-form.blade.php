@@ -50,3 +50,7 @@
 <p class="qf__status" hidden id="formStatus" role="status">{{ $d['success'] ?: __('Teşekkürler, talebiniz alındı. En kısa sürede sizi arayacağız.') }}</p>
 </form>
 </div></section>
+
+@pushOnce('scripts')
+<script src="/site/js/form-select.js?v={{ @filemtime(public_path('site/js/form-select.js')) }}"></script>
+@endPushOnce
