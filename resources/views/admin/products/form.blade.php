@@ -107,7 +107,8 @@
                             <div class="form-check form-switch">
                                 <input type="hidden" name="show_in_menu" value="0">
                                 <input class="form-check-input" type="checkbox" id="show_in_menu" name="show_in_menu" value="1" @checked(old('show_in_menu', $product->show_in_menu ?? true))>
-                                <label class="form-check-label" for="show_in_menu">Üst menüdeki ürün panelinde ve alt bantta göster</label>
+                                <label class="form-check-label" for="show_in_menu">Mega menüde (üst menüdeki görselli ürün paneli) göster</label>
+                                <div class="form-text mt-0">Kategorinin mega menü ürünleri elle seçildiyse bu ayar yerine o seçim geçerlidir: <a href="{{ route('menus.index', ['konum' => 'mega']) }}">Menüler › Mega menü</a></div>
                             </div>
                             <div class="form-check form-switch mt-2">
                                 <input type="hidden" name="card_photo" value="0">
