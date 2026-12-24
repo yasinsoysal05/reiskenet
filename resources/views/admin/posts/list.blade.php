@@ -41,7 +41,7 @@
                     <option value="draft"  @selected(request('status') === 'draft')>{{ __('admin.Draft') }}</option>
                 </select>
                 @if($counts['other'] > 0 || $written !== 'own')
-                    <select name="written" class="form-select form-select-sm ya-filter-select" aria-label="Yazı dili" onchange="this.form.submit()">
+                    <select name="written" class="form-select form-select-sm ya-filter-select" style="width:auto;max-width:none" aria-label="Yazı dili" onchange="this.form.submit()">
                         <option value="">{{ \App\Support\Locales::adminName($lang) }} yazılar ({{ $counts['own'] }})</option>
                         <option value="other" @selected($written === 'other')>Başka dilde yazılanlar ({{ $counts['other'] }})</option>
                         <option value="all" @selected($written === 'all')>Tüm yazılar ({{ $counts['all'] }})</option>
