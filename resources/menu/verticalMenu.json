@@ -140,6 +140,11 @@
                     "slug": "translations.index"
                 },
                 {
+                    "url": "/admin/settings/footer",
+                    "name": "Footer",
+                    "slug": "settings.footer.edit"
+                },
+                {
                     "url": "/admin/settings/seo",
                     "name": "SEO",
                     "slug": "settings.seo.edit"
