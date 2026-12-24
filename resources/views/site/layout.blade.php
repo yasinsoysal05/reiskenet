@@ -126,10 +126,10 @@
   <div class="container footer__main">
     <div>
       <img src="{{ Site::logoLight() }}" alt="{{ Site::name() }}" width="640" height="227" loading="lazy">
-      @if ($about = Site::localized('site_desc'))<p>{{ $about }}</p>@endif
+      @if ($about = Site::footer('footer_about'))<p>{{ $about }}</p>@endif
     </div>
     @if ($categories->isNotEmpty())
-    <nav aria-label="{{ __('Ürünler') }}"><h2>{{ __('Ürünler') }}</h2><ul>
+    <nav aria-label="{{ Site::footer('footer_products_title') }}"><h2>{{ Site::footer('footer_products_title') }}</h2><ul>
       @foreach ($categories as $c => $cat)
         <li><a href="{{ $cat->url() }}">{{ $cat->menuTitle() }}</a></li>
         @if ($c === 0)@foreach ($cat->activeProducts as $product)<li><a href="{{ $product->url() }}">{{ $product->name() }}</a></li>@endforeach @endif
@@ -137,13 +137,13 @@
     </ul></nav>
     @endif
     @if (count($corporate = SiteNavigation::menu('footer')))
-    <nav aria-label="{{ __('Kurumsal') }}"><h2>{{ __('Kurumsal') }}</h2><ul>
+    <nav aria-label="{{ Site::footer('footer_corporate_title') }}"><h2>{{ Site::footer('footer_corporate_title') }}</h2><ul>
       @foreach ($corporate as $item)<li><a href="{{ $item['url'] }}">{{ $item['label'] }}</a></li>@endforeach
     </ul></nav>
     @endif
   </div>
-  <div class="container"><div class="footer__mark" aria-hidden="true">{{ __('REİS KENET') }}</div></div>
-  <div class="container footer__bar"><span>© {{ date('Y') }} {{ Site::name() }}. {{ __('Tüm hakları saklıdır.') }}@foreach (SiteNavigation::menu('legal') as $item) · <a href="{{ $item['url'] }}">{{ $item['label'] }}</a>@endforeach</span>
+  <div class="container"><div class="footer__mark" aria-hidden="true">{{ Site::footer('footer_mark') }}</div></div>
+  <div class="container footer__bar"><span>© {{ date('Y') }} {{ Site::name() }}. {{ Site::footer('footer_copyright') }}@foreach (SiteNavigation::menu('legal') as $item) · <a href="{{ $item['url'] }}">{{ $item['label'] }}</a>@endforeach</span>
     @include('site.partials.social', ['variant' => 'f'])</div>
 </footer>
 @if ($wa = Site::whatsapp())
