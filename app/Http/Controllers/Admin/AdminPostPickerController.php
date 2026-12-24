@@ -29,6 +29,7 @@ class AdminPostPickerController extends Controller
         $page = Post::query()
             ->where('type', $kind)
             ->where('language_code', $lang)
+            ->inOwnLanguage()
             ->when($q !== '', function ($query) use ($q) {
                 $like = '%'.addcslashes($q, '%_\\').'%';
                 $query->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('summary', 'like', $like));
