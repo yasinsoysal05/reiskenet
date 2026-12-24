@@ -62,7 +62,7 @@ class AdminHomeController extends Controller
       'mediaTotalSize' => $this->getSizeAllFiles(),
       'latestContacts' => \App\Models\Contact::query()->latest()->limit(6)->get(),
       'recentPages' => (clone $pages)->with('pageslug', 'parent.pageslug')->latest('updated_at')->limit(6)->get(),
-      'latestPosts' => (clone $allPosts)->with('category')->latest('created_at')->limit(5)->get(),
+      'latestPosts' => (clone $allPosts)->inOwnLanguage()->with('category')->latest('created_at')->limit(5)->get(),
       'draftPages' => $drafts->sortByDesc('updated_at')->take(5)->values(),
       'emptyPages' => $empty->take(5)->values(),
       'unpublishedHomes' => $unpublishedHomes,

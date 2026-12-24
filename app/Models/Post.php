@@ -270,6 +270,26 @@ class Post extends Model
     return $query->live($lang)->where('show_in_list', true);
   }
 
+  /** Bulunduğu dilde yazılmış yazılar ("Yazının dili" boş ya da kaydın diliyle aynı). */
+  public function scopeInOwnLanguage($query)
+  {
+    return $query->where(fn ($q) => $q->whereNull('body_lang')->orWhere('body_lang', '')->orWhereColumn('body_lang', 'language_code'));
+  }
+
+  /** Başka bir dilde yazılmış yazılar (örn. Türkçe blogdaki Fransızca yazı). */
+  public function scopeInOtherLanguage($query)
+  {
+    return $query->where('body_lang', '!=', '')->whereColumn('body_lang', '!=', 'language_code');
+  }
+
+  /** Yazı başka bir dilde yazılmışsa o dilin kodu, değilse null. */
+  public function otherLanguage(): ?string
+  {
+    $code = trim((string) $this->body_lang);
+
+    return $code !== '' && $code !== $this->language_code ? $code : null;
+  }
+
   /** Yayındaki tüm yazılar (listede gizlenenler dahil), liste sırasıyla. */
   public function scopeLive($query, ?string $lang = null)
   {

@@ -503,16 +503,22 @@ def main():
         seen.add(page['path'])
 
     # --- blog yazıları
+    # Sitenin dilinden farklı dilde yazılmış yazılar (etiketi dil adı olanlar) blog listesine girmez, adresiyle açılır.
+    tag_langs = {'English': 'en', 'Deutsch': 'de', 'Français': 'fr', 'Русский': 'ru', 'Hrvatski': 'hr'}
     posts = []
     for q in json.loads((seed / 'posts.json').read_text(encoding='utf-8')):
+        tag = q.get('card_tag') or q.get('tag') or ''
+        body_lang = q.get('body_lang') or tag_langs.get(tag, '')
+        if body_lang == q['lang']:
+            body_lang = ''
         posts.append({
-            'lang': q['lang'], 'slug': q['slug'], 'title': q['title'], 'tag': q.get('card_tag') or q.get('tag') or '',
+            'lang': q['lang'], 'slug': q['slug'], 'title': q['title'], 'tag': tag,
             'summary': q.get('excerpt') or '', 'cover_image': site_paths('"' + (q.get('img') or ''))[1:],
             'hero_image': site_paths('"' + (q.get('hero_img') or ''))[1:],
-            'body_lang': q.get('body_lang') or '',
+            'body_lang': body_lang,
             'html': clean_html(q.get('html') or ''),
             'meta_title': q.get('meta_title') or q['title'], 'meta_description': q.get('description') or '',
-            'order': int(q.get('sort') or 0), 'in_list': bool(q.get('in_list', True)),
+            'order': int(q.get('sort') or 0), 'in_list': bool(q.get('in_list', True)) and not body_lang,
         })
 
     # --- galeri ve videolar
