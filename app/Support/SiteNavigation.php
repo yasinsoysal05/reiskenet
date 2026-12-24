@@ -180,6 +180,7 @@ class SiteNavigation
         }
 
         $categories = self::products($lang)->keyBy('id');
+        \App\Models\Media::preloadImageUrls($categories->flatMap->activeProducts->pluck('cover_image_id')->filter());
         $auto = fn (\App\Models\ProductCategory $category) => $category->activeProducts->where('show_in_menu', true)
             ->map(fn ($product) => ['product' => $product, 'label' => $product->name()])->values()->all();
 

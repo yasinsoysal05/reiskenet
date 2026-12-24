@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Media;
 use App\Models\Menu;
 use App\Models\Meta;
 use App\Models\Page;
@@ -15,14 +14,14 @@ use App\Models\Redirect;
 use App\Models\Setting;
 use App\Models\Translation;
 use App\Models\User;
+use App\Support\Blocks\ProductHero;
 use App\Support\Locales;
+use App\Support\MediaLibrary;
 use App\Support\PageCache;
 use App\Support\TranslationKeys;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -70,6 +69,7 @@ class ReisSeeder extends Seeder
         // Tasarımdan gelen HTML bölümleri panelde düzenlenen alanlı bölümlere çevrilir (ayarlar ve çeviriler hazır olmalı).
         Artisan::call('blocks:convert-html', ['--no-backup' => true]);
         $this->command?->line(trim(Artisan::output()));
+        $this->blockImages();
         PageCache::flush();
     }
 
@@ -121,38 +121,21 @@ class ReisSeeder extends Seeder
 
     // ------------------------------------------------------------------ medya
 
-    /** Tasarımdaki görseli (public/site/...) medya kütüphanesine kopyalar; aynı dosya bir kez eklenir. */
+    /** Tasarımdaki görselin (public/site/...) kütüphane kimliği; kütüphanede yoksa kopyalanıp eklenir. */
     protected function media(?string $path, string $alt = ''): ?int
     {
-        $path = trim((string) $path);
-        if ($path === '') {
-            return null;
-        }
-        if (isset($this->media[$path])) {
-            return $this->media[$path];
-        }
-        $source = public_path(ltrim($path, '/'));
-        if (! is_file($source)) {
-            return null;
-        }
-        $relative = 'uploads/reis/'.basename($source);
-        if (! Storage::disk('public')->exists($relative)) {
-            Storage::disk('public')->put($relative, (string) file_get_contents($source));
-        }
-        $size = @getimagesize($source) ?: [null, null];
+        return $this->media[$path] ??= MediaLibrary::idFor($path, $alt, $this->userId);
+    }
 
-        $media = new Media;
-        $media->title = Str::headline(pathinfo($source, PATHINFO_FILENAME));
-        $media->alttext = $alt;
-        $media->image = 'public/'.$relative;
-        $media->width = $size[0];
-        $media->height = $size[1];
-        $media->size = filesize($source);
-        $media->mime = File::mimeType($source);
-        $media->user_id = $this->userId;
-        $media->save();
-
-        return $this->media[$path] = $media->id;
+    /** Ürün ve kategori bloklarındaki görselleri kütüphane kimliğine çevirir (HTML bölümleri alanlı bloklara çevrildikten sonra). */
+    protected function blockImages(): void
+    {
+        foreach ([Product::class, ProductCategory::class] as $model) {
+            $model::query()->each(function ($item) {
+                $item->blocks = MediaLibrary::convertBlocks($item->blocks ?? [], $this->userId);
+                $item->saveQuietly();
+            });
+        }
     }
 
     // ------------------------------------------------------------------ ürünler
@@ -168,7 +151,7 @@ class ReisSeeder extends Seeder
                 'menu_title' => $row['menu_title'] ?: null,
                 'slug' => $row['slug'],
                 'summary' => $row['summary'] ?: null,
-                'cover_image' => $row['cover_image'] ?: null,
+                'cover_image_id' => $this->media($row['cover_image'] ?? null, $row['title']),
                 'blocks' => [],
                 'meta_title' => $row['meta_title'] ?: null,
                 'meta_description' => $row['meta_description'] ?: null,
@@ -196,22 +179,11 @@ class ReisSeeder extends Seeder
                 'title' => $row['title'],
                 'short_title' => $row['short_title'] ?: null,
                 'slug' => $row['slug'],
-                'eyebrow' => $row['eyebrow'] ?: null,
-                'summary' => $row['summary'] ?: null,
                 'card_text' => $row['card_text'] ?: null,
                 'menu_note' => $row['menu_note'] ?: null,
-                'cover_image' => $row['cover_image'] ?: null,
+                'cover_image_id' => $this->media($row['cover_image'] ?? null, $row['cover_alt'] ?? ''),
                 'cover_alt' => $row['cover_alt'] ?: null,
                 'card_photo' => (bool) ($row['card_photo'] ?? false),
-                'gallery' => $row['gallery'],
-                'video_id' => $row['video_id'] ?: null,
-                'video_image' => $row['video_image'] ?: null,
-                'video_title' => $row['video_title'] ?: null,
-                'specs' => $row['specs'],
-                'badges' => $row['badges'],
-                'brochure' => $row['brochure'] ?: null,
-                'brochure_label' => $row['brochure_label'] ?: null,
-                'note' => $row['note'] ?: null,
                 'blocks' => [],
                 'meta_title' => $row['meta_title'] ?: null,
                 'meta_description' => $row['meta_description'] ?: null,
@@ -224,14 +196,14 @@ class ReisSeeder extends Seeder
             $product->language_connection_id = $this->products[Locales::base()][$row['group']]->id ?? $product->id;
             $product->saveQuietly();
             $this->products[$row['lang']][$row['group']] = $product;
-            $related[] = [$product, $row['related_urls'] ?? [], $row['blocks']];
+            $related[] = [$product, $row];
         }
 
-        // Benzer ürünler (adres → kimlik) ve bloklar: tüm ürünler oluştuktan sonra.
-        foreach ($related as [$product, $urls, $blocks]) {
+        // Bloklar tüm ürünler oluştuktan sonra: üst alan, sayfa bölümleri ve benzer ürünler (adres → kimlik).
+        foreach ($related as [$product, $row]) {
             $byUrl = collect($this->products[$product->language_code])->keyBy(fn (Product $p) => $p->url());
-            $product->related = collect($urls)->map(fn ($url) => $byUrl->get($url)?->id)->filter()->values()->all() ?: null;
-            $product->blocks = $this->blocks($blocks, $product->language_code);
+            $ids = collect($row['related_urls'] ?? [])->map(fn ($url) => $byUrl->get($url)?->id)->filter()->all();
+            $product->blocks = [ProductHero::block($row), ...ProductHero::withRelated($this->blocks($row['blocks'], $product->language_code), $ids)];
             $product->saveQuietly();
         }
         foreach ($this->categories as $lang => $categories) {

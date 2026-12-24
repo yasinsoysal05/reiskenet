@@ -90,7 +90,7 @@ class SiteController extends Controller
         $product->loadMissing('category');
         $meta = $this->meta($product, $product->title);
         $meta['og_type'] = 'product';
-        if ($first = $product->gallery[0]['image'] ?? null) {
+        if ($first = $product->hero()['gallery'][0]['image'] ?? null) {
             $meta['preload'] = Site::media($first);
         }
 
@@ -209,10 +209,7 @@ class SiteController extends Controller
             $description = (string) Site::localized('site_desc', '');
         }
 
-        $image = match (true) {
-            $item instanceof Product, $item instanceof ProductCategory => $item->cover_image ? Site::media($item->cover_image) : '',
-            default => Site::media($item->banner_image_id ?? null) ?: Site::media($item->cover_image_id ?? null),
-        };
+        $image = Site::media($item->banner_image_id ?? null) ?: Site::media($item->cover_image_id ?? null);
 
         return [
             'title' => $seoTitle,

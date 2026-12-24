@@ -70,7 +70,7 @@ class AdminBlockController extends Controller
         Locales::activate($lang);
         $model = $id ? $class::findOrFail($id) : (new $class)->forceFill(['language_code' => $lang]);
         $model->blocks = $blocks->sanitizeForModule($json, $module);
-        foreach (['title', 'summary', 'eyebrow'] as $field) {
+        foreach (['title', 'short_title', 'summary', 'eyebrow'] as $field) {
             if ($request->filled($field)) {
                 $model->setAttribute($field, $request->input($field));
             }

@@ -17,6 +17,7 @@
     $config = $service->editorConfig($module, $pageType ?? null) + [
         'required' => [
             'footer' => ['footer'],
+            'products' => [\App\Support\Blocks\ProductHero::TYPE],
         ][$module] ?? [],
         'itemId' => $itemId,
         // Yazı seçicisi yalnızca düzenlenen içeriğin dilindeki yazıları listeler.

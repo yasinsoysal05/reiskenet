@@ -54,6 +54,7 @@ class ReisBlocks
                     'title' => ['type' => 'text', 'label' => 'Başlık', 'width' => 'half'],
                     'text' => ['type' => 'textarea', 'label' => 'Açıklama', 'rows' => 2],
                     'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => 'product_categories', 'width' => 'half', 'help' => 'Ürün sayfasında kullanılırsa o ürün listeden çıkarılır (benzer ürünler).'],
+                    'products' => ['type' => 'multiselect', 'label' => 'Elle seçilen ürünler (isteğe bağlı)', 'options' => 'products', 'group' => 'items', 'help' => 'Seçim yapılırsa kategori yerine yalnızca bu ürünler, seçtiğiniz sırayla gösterilir.'],
                     'columns' => ['type' => 'select', 'label' => 'Sütun', 'options' => ['2' => '2', '3' => '3', '4' => '4'], 'default' => '3', 'width' => 'half'],
                     'link_label' => ['type' => 'text', 'label' => 'Sağ üst bağlantı metni', 'width' => 'half', 'placeholder' => 'ör. Kategoriyi aç'],
                     'link_url' => ['type' => 'link', 'label' => 'Bağlantı', 'width' => 'half'],

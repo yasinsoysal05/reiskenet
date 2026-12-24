@@ -1499,7 +1499,8 @@
           for (const job of queue) {
             try {
               const res = await upload(self.cfg.uploadUrl, job.file, () => {});
-              job.item[f.bulk] = res.url;
+              job.item[f.bulk] = res.id;
+              window.BEMedia.remember(res);
               done++;
             } catch (err) {
               failed++;
@@ -1524,7 +1525,7 @@
             if (f.max && arr.length + list.length > f.max) list = list.slice(0, Math.max(0, f.max - arr.length));
             list.forEach((m) => {
               const item = self.defaultsFor(f.fields);
-              item[f.bulk] = m.url;
+              item[f.bulk] = m.id;
               arr.push(item);
               place(makeItem(item, false), items.length);
             });

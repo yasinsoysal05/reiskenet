@@ -2,21 +2,24 @@
 
 namespace App\Models;
 
+use App\Services\BlockService;
+use App\Support\Blocks\ProductHero;
 use App\Support\Locales;
+use App\Support\Site;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 
 /**
- * Ürün. Üst bölüm (galeri, video, özet değerler, rozetler, butonlar) alanlardan; sayfanın geri kalanı
- * (genel bakış, donanımlar, teknik tablo, SSS…) blok editöründen gelir.
+ * Ürün. Kayıtta ad, adres, kategori, kart / menü bilgileri ve SEO durur; sayfanın tamamı blok editöründen gelir. Üst alan
+ * (galeri, video, özet, öne çıkan değerler, rozetler, broşür) "product-hero" bloğudur, bkz. hero().
  *
  * Adres: {dil öneki}/{ürün öneki}/{slug}; önek `paths` tablosunda `product` tipindedir ve "{category}"
  * yer tutucusu kategorinin adresiyle değişir (tr "urunler/{category}" → /urunler/cati-kenet-makineleri/r-pro-25…;
  * en "product" → /en/product/r-pro-25…).
  *
- * gallery: [{image, alt, width, height}] · specs: [{label, value, unit}] · badges: [{icon, label}] · related: [ürün id]
+ * cover_image_id: görsel kütüphanesi kaydı (medias.id).
  */
 class Product extends Model
 {
@@ -30,18 +33,8 @@ class Product extends Model
 
     protected $casts = [
         'blocks' => 'array',
-        'gallery' => 'array',
-        'specs' => 'array',
-        'badges' => 'array',
-        'related' => 'array',
         'show_in_menu' => 'boolean',
         'card_photo' => 'boolean',
-    ];
-
-    /** Rozet ikonları (tasarımdaki SVG sembolleri). */
-    public const BADGE_ICONS = [
-        'ce' => 'CE', 'badge' => 'Garanti / rozet', 'globe' => 'Dünya / AB', 'check' => 'Onay', 'truck' => 'Teslimat',
-        'gauge' => 'Hız / gösterge', 'gear' => 'Dişli', 'wrench' => 'Servis', 'hand' => 'El aleti', 'value' => 'Değer', 'clock' => 'Süre',
     ];
 
     public function category(): BelongsTo
@@ -99,20 +92,31 @@ class Product extends Model
     /** Kart / menü görseli: kapak, yoksa galerinin ilk görseli. */
     public function coverUrl(): string
     {
-        $cover = $this->cover_image ?: ($this->gallery[0]['image'] ?? '');
-
-        return \App\Support\Site::media($cover);
+        return Site::media($this->cover_image_id) ?: Site::media($this->hero()['gallery'][0]['image'] ?? '');
     }
 
-    /** "Benzer ürünler": elle seçilenler, yoksa aynı kategorideki diğer ürünler. */
+    /** Sayfanın üst alanının (product-hero bloğu) verisi; blok yoksa boş alanlar. */
+    public function hero(): array
+    {
+        return app(BlockService::class)->firstData($this->blocks, ProductHero::TYPE);
+    }
+
+    /** Üst alandaki özet; kart metni ve SEO açıklaması boşsa bunun yerine kullanılır. */
+    public function getSummaryAttribute(): string
+    {
+        return trim((string) $this->hero()['text']);
+    }
+
+    /** Ürünün adını içeren hazır mesajla WhatsApp bağlantısı. */
+    public function whatsapp(): string
+    {
+        return Site::whatsapp(__('Merhaba, :urun hakkında detaylı bilgi almak istiyorum.', ['urun' => $this->name()]));
+    }
+
+    /** "Benzer ürünler": aynı kategorideki diğer ürünler. */
     public function relatedProducts(int $limit = 3): Collection
     {
-        $ids = array_values(array_filter(array_map('intval', (array) $this->related)));
-        $query = self::query()->active()->where('language_code', $this->language_code)->where('id', '!=', $this->id)->with('category');
-        if ($ids) {
-            return $query->whereIn('id', $ids)->get()->sortBy(fn ($p) => array_search($p->id, $ids, true))->values()->take($limit);
-        }
-
-        return $query->where('product_category_id', $this->product_category_id)->orderBy('order')->limit($limit)->get();
+        return self::query()->active()->where('language_code', $this->language_code)->where('id', '!=', $this->id)->with('category')
+            ->where('product_category_id', $this->product_category_id)->orderBy('order')->limit($limit)->get();
     }
 }

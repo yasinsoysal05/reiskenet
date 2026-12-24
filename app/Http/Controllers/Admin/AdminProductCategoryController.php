@@ -85,13 +85,13 @@ class AdminProductCategoryController extends Controller
             'menu_title' => 'nullable|string|max:160',
             'slug' => ['required', 'string', 'max:190', Rule::unique('product_categories', 'slug')->where('language_code', $lang)->ignore($category->id)],
             'summary' => 'nullable|string|max:1000',
-            'cover_image' => 'nullable|string|max:255',
+            'cover_image_id' => 'nullable|integer|exists:medias,id',
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:1000',
             'schema' => 'nullable|string',
             'status' => 'required|in:active,draft',
             'order' => 'nullable|integer|min:0',
-        ], [], ['title' => 'Kategori adı', 'slug' => 'Adres (slug)']);
+        ], [], ['title' => 'Kategori adı', 'slug' => 'Adres (slug)', 'cover_image_id' => 'Kapak görseli']);
 
         $category->fill(collect($data)->except('order')->all());
         $category->order = (int) ($data['order'] ?? $category->order ?? 0);

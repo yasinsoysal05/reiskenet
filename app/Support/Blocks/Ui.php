@@ -112,8 +112,8 @@ class Ui
             .' src="'.e($src).'">';
     }
 
-    /** @return array{0: int, 1: int}|null */
-    protected static function size(string $src): ?array
+    /** Dosyadan okunan [genişlik, yükseklik]. @return array{0: int, 1: int}|null */
+    public static function size(string $src): ?array
     {
         if (array_key_exists($src, self::$sizes)) {
             return self::$sizes[$src];

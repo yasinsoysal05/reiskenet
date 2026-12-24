@@ -5,13 +5,17 @@
 
     $lang = $ctx['lang'] ?? Locales::current();
     $category = $d['category'] ? ProductCategory::query()->where('language_code', $lang)->where('slug', $d['category'])->first() : null;
-    // Ürün sayfasında "Benzer ürünler": ürünün seçili benzerleri; seçim yoksa bloğun kategorisi, o da yoksa ürünün kategorisi.
-    $products = isset($ctx['product']) && ($ctx['product']->related || ! $category)
-        ? $ctx['product']->relatedProducts(max(count((array) $ctx['product']->related), (int) ($d['columns'] ?: 3)))
-        : Product::query()->active()->where('language_code', $lang)
-            ->when($category, fn ($q) => $q->where('product_category_id', $category->id))
-            ->when(isset($ctx['product']), fn ($q) => $q->where('id', '!=', $ctx['product']->id))
-            ->with('category')->orderBy('order')->orderBy('id')->get();
+    $picked = array_values(array_filter(array_map('intval', (array) $d['products'])));
+    $query = Product::query()->active()->where('language_code', $lang)
+        ->when(isset($ctx['product']), fn ($q) => $q->where('id', '!=', $ctx['product']->id))
+        ->with('category')->orderBy('order')->orderBy('id');
+    // Elle seçilenler; seçim yoksa bloğun kategorisi, ürün sayfasında o da yoksa ürünün kendi kategorisi.
+    $products = match (true) {
+        $picked !== [] => $query->whereIn('id', $picked)->get()->sortBy(fn ($p) => array_search($p->id, $picked, true))->values(),
+        isset($ctx['product']) && ! $category => $ctx['product']->relatedProducts((int) ($d['columns'] ?: 3)),
+        default => $query->when($category, fn ($q) => $q->where('product_category_id', $category->id))->get(),
+    };
+    \App\Models\Media::preloadImageUrls($products->pluck('cover_image_id')->filter());
     $row = $d['link_label'] !== '' && $d['link_url'] !== '';
     $cols = in_array((string) $d['columns'], ['2', '4'], true) ? ' products--'.$d['columns'] : '';
 @endphp
