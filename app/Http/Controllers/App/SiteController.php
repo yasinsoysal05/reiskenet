@@ -106,15 +106,20 @@ class SiteController extends Controller
 
     public function post(Post $post)
     {
-        $all = Post::query()->live($post->language_code)->with('postslug')->get()->values();
-        $index = $all->search(fn (Post $p) => $p->id === $post->id);
+        // Aynı dilde yazılmış yazılar, liste sırasıyla (Türkçe blogdaki Fransızca yazının komşuları da Fransızcadır).
+        $all = Post::query()->live($post->language_code)->with('postslug')->get()
+            ->filter(fn (Post $p) => $p->otherLanguage() === $post->otherLanguage())->values();
+        $position = fn (Post $p) => $all->search(fn (Post $q) => $q->id === $p->id);
+        $index = $position($post);
         $index = $index === false ? -1 : $index;
 
-        // Önceki / sonraki: sıradaki komşular (listede gizlenenler dahil). İlgili yazılar: aynı etiketli yazılar, bu yazıdan sonrakilerden başlayarak (en çok 3).
-        $prev = $index > 0 ? $all[$index - 1] : null;
-        $next = $index >= 0 && $index + 1 < $all->count() ? $all[$index + 1] : null;
-        $same = $all->filter(fn (Post $p) => $p->id !== $post->id && $p->tag === $post->tag)->values();
-        $k = $same->search(fn (Post $p) => $all->search(fn (Post $q) => $q->id === $p->id) > $index);
+        // Önceki / sonraki: aynı kategorideki (etiket) komşular; kategoride başka yazı yoksa aynı dildeki komşular.
+        // İlgili yazılar: aynı kategoridekiler, bu yazıdan sonrakilerden başlayarak (en çok 3).
+        $same = $all->filter(fn (Post $p) => $p->id !== $post->id && (string) $p->tag === (string) $post->tag)->values();
+        $neighbours = $index < 0 ? collect() : ($same->isNotEmpty() ? $same : $all->where('id', '!=', $post->id));
+        $prev = $neighbours->last(fn (Post $p) => $position($p) < $index);
+        $next = $neighbours->first(fn (Post $p) => $position($p) > $index);
+        $k = $same->search(fn (Post $p) => $position($p) > $index);
         $k = $k === false ? 0 : $k;
         $related = $same->slice($k)->concat($same->slice(0, $k))->take(3)->values();
 
