@@ -24,6 +24,7 @@ class TranslationKeys
             foreach (File::allFiles(resource_path('views/site')) as $file) {
                 $keys = array_merge($keys, self::extract($file->getContents()));
             }
+            $keys = array_merge($keys, array_column(Site::FOOTER, 1)); // footer yazılarının varsayılanları
             foreach (glob(lang_path('*.json')) ?: [] as $json) {
                 $keys = array_merge($keys, array_keys((array) json_decode((string) file_get_contents($json), true)));
             }

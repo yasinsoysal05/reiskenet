@@ -2,7 +2,7 @@
  * Reis CMS — blok editörü medya katmanı.
  *
  * - BEMedia.upload()        : dosya yükler (ilerleme bildirimi), kütüphane kaydı özetini döndürür
- * - BEMedia.lookup(url)     : alanda saklanan adresi kütüphane kaydıyla eşler (boyut, küçük resim, alt metin); toplu istek
+ * - BEMedia.lookup(değer)   : alanda saklanan kütüphane kimliğini ya da adresi kütüphane kaydıyla eşler (boyut, küçük resim, alt metin); toplu istek
  * - BEMedia.openPicker()    : medya seçici penceresi (arama, sonsuz kaydırma, sürükle-bırak yükleme, çoklu seçim, alt metin düzenleme)
  * - BEMedia.imageField()    : görsel alanı denetimi (büyük önizleme, çözünürlük uyarısı, alt metin, odak noktası, yapıştır / sürükle)
  *
@@ -31,10 +31,12 @@
   const mediaUrl = (v) => {
     v = String(v ?? '').trim();
     if (!v) return '';
+    if (isId(v)) return (BEMedia.cache.get(v) || {}).url || ''; // kütüphane kimliği
     if (/^(https?:)?\/\//.test(v) || v.startsWith('/') || v.startsWith('data:')) return v;
     if (v.startsWith('public/')) return '/storage/' + v.slice(7);
     return '/' + v;
   };
+  const isId = (v) => /^\d+$/.test(v);
   const parseRatio = (r) => {
     const m = String(r || '').match(/^(\d+(?:\.\d+)?)\s*[:/]\s*(\d+(?:\.\d+)?)$/);
     return m && +m[1] > 0 && +m[2] > 0 ? { w: +m[1], h: +m[2], value: +m[1] / +m[2], label: m[1] + ':' + m[2] } : null;
@@ -55,7 +57,7 @@
   // ════════════════════════════════════════════════════════════════
   const BEMedia = {
     cfg: {},
-    cache: new Map(), // adres → kütüphane özeti | null (kütüphanede yok)
+    cache: new Map(), // kimlik / adres → kütüphane özeti | null (kütüphanede yok)
     pending: new Map(),
     timer: null,
     listeners: [],
@@ -74,7 +76,9 @@
     },
 
     remember(summary) {
-      if (summary && summary.url) this.cache.set(summary.url, summary);
+      if (!summary || !summary.url) return;
+      this.cache.set(summary.url, summary);
+      this.cache.set(String(summary.id), summary);
     },
 
     /** Önbellekteki küçük resim adresi; bilinmiyorsa '' döner ve arka planda sorgular (hazır olunca onReady çağrılır). */
@@ -580,7 +584,7 @@
 
       // Ad, boyut, uyarılar
       const nameEl = $('.be-img-name');
-      nameEl.innerHTML = v ? `<a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(v)}">${esc(m ? (m.title || m.name) : fileName(v))}</a>` : '<span class="text-muted">Görsel seçilmedi</span>';
+      nameEl.innerHTML = v ? `<a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(v)}">${esc(m ? (m.title || m.name) : isId(v) ? `Görsel #${v}` : fileName(v))}</a>` : '<span class="text-muted">Görsel seçilmedi</span>';
       const d = dims();
       const bits = [d ? `${d.w}×${d.h}` : '', m ? fmtSize(m.size) : ''].filter(Boolean);
       $('.be-img-meta').textContent = v ? bits.join(' · ') : '';
@@ -589,6 +593,7 @@
       if (v && hasFocus && d && Math.abs(d.w / d.h - ratio.value) / ratio.value > 0.15) flags.push(`<span class="be-flag info"><i class="ti ti-crop"></i> ${esc(ratio.label)} kırpılır${fp ? '' : ' — odak noktasını ayarlayın'}</span>`);
       if (v && f.alt && !altValue().trim() && !(m && m.alt)) flags.push('<button type="button" class="be-flag soft" data-act="more"><i class="ti ti-accessible"></i> Alt metin yok</button>');
       if (v && !m && natural && !/^(https?:)?\/\//.test(v)) flags.push('<span class="be-flag soft" title="Bu dosya medya kütüphanesinde kayıtlı değil"><i class="ti ti-info-circle"></i> Kütüphanede yok</span>');
+      if (v && !m && isId(v) && BEMedia.cache.has(v)) flags.push('<span class="be-flag warn"><i class="ti ti-alert-triangle"></i> Görsel kütüphaneden silinmiş; yenisini seçin</span>');
       $('.be-img-flags').innerHTML = flags.join('');
 
       // Ayrıntılar
@@ -623,7 +628,7 @@
         if (mine !== token) return;
         m = found;
         paint();
-        if (!found) {
+        if (!found && !isId(v)) {
           const probe = new Image();
           probe.onload = () => { if (mine === token) { natural = { w: probe.naturalWidth, h: probe.naturalHeight }; paint(); } };
           probe.src = mediaUrl(v);
@@ -631,9 +636,10 @@
       });
     };
 
-    const set = (url, picked) => {
-      const changed = url !== value();
-      obj[key] = url;
+    // Kütüphane görseli kimliğiyle, elle girilen dış adres olduğu gibi saklanır.
+    const set = (next, picked) => {
+      const changed = String(next) !== value();
+      obj[key] = next;
       if (changed && f.focus) obj[f.focus] = '';
       if (picked) { BEMedia.remember(picked); }
       scope.changed(key);
@@ -648,14 +654,14 @@
       const bar = busy.querySelector('.be-progress span');
       bar.style.width = '4%';
       BEMedia.upload(file, (p) => (bar.style.width = Math.max(4, p * 100) + '%'))
-        .then((summary) => set(summary.url, summary))
+        .then((summary) => set(summary.id, summary))
         .catch((err) => BEMedia.notify(err.message, 'error'))
         .finally(() => { busy.hidden = true; w.classList.remove('is-busy'); });
     };
 
     const openPicker = () => BEMedia.openPicker({
       kind: 'image', current: value(), minWidth: f.min_width,
-      onPick: ([item]) => item && set(item.url, item),
+      onPick: ([item]) => item && set(item.id, item),
     });
 
     // Odak noktası: tıkla / sürükle
@@ -687,7 +693,7 @@
       if (a === 'pick') openPicker();
       else if (a === 'upload') fileInput.click();
       else if (a === 'clear') set('');
-      else if (a === 'url') { urlInput.hidden = !urlInput.hidden; if (!urlInput.hidden) { urlInput.value = value(); urlInput.focus(); } }
+      else if (a === 'url') { urlInput.hidden = !urlInput.hidden; if (!urlInput.hidden) { urlInput.value = mediaUrl(value()); urlInput.focus(); } }
       else if (a === 'more') {
         more.hidden = !more.hidden;
         w.querySelector('[data-act="more"][aria-expanded]').setAttribute('aria-expanded', String(!more.hidden));
@@ -698,7 +704,10 @@
     stage.addEventListener('click', openPicker);
     stage.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } });
     fileInput.addEventListener('change', () => { doUpload(fileInput.files[0]); fileInput.value = ''; });
-    urlInput.addEventListener('input', debounce(() => set(urlInput.value.trim()), 450));
+    urlInput.addEventListener('input', debounce(() => {
+      const url = urlInput.value.trim();
+      BEMedia.lookup(url).then((found) => { if (urlInput.value.trim() === url) set(found ? found.id : url, found); });
+    }, 450));
 
     // Alt metin: bölüme özel (eş alan) ya da kütüphane düzeyinde
     const saveAlt = debounce(() => {

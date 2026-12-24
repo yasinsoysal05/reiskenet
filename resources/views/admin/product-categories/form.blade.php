@@ -61,7 +61,7 @@
                     </div>
                     <div class="col-12">
                         <label class="form-label">Kapak görseli</label>
-                        @include('admin.products._image-input', ['name' => 'cover_image', 'value' => $field('cover_image')])
+                        <x-admin.media.library-image name="cover_image_id" :value="$category->cover_image_id" />
                     </div>
                 </div>
             </div></div>
@@ -90,5 +90,4 @@
             <div class="d-flex justify-content-end"><button type="submit" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>Kaydet</button></div>
         </form>
     </div>
-    @include('admin.products._repeater-script')
 @endsection

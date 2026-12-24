@@ -40,7 +40,14 @@
                     <option value="active" @selected(request('status') === 'active')>{{ __('admin.Active') }}</option>
                     <option value="draft"  @selected(request('status') === 'draft')>{{ __('admin.Draft') }}</option>
                 </select>
-                @if(request('search') || request('status'))
+                @if($counts['other'] > 0 || $written !== 'own')
+                    <select name="written" class="form-select form-select-sm ya-filter-select" style="width:auto;max-width:none" aria-label="Yazı dili" onchange="this.form.submit()">
+                        <option value="">{{ \App\Support\Locales::adminName($lang) }} yazılar ({{ $counts['own'] }})</option>
+                        <option value="other" @selected($written === 'other')>Başka dilde yazılanlar ({{ $counts['other'] }})</option>
+                        <option value="all" @selected($written === 'all')>Tüm yazılar ({{ $counts['all'] }})</option>
+                    </select>
+                @endif
+                @if(request('search') || request('status') || $written !== 'own')
                     <a href="{{ route($rp.'.index') }}" class="btn btn-sm btn-outline-secondary ya-filter-clear">
                         <i class="ti ti-x"></i>
                     </a>
@@ -84,6 +91,9 @@
                                 @else
                                     <span class="ya-item-title d-block">{{ $post->title }}</span>
                                 @endcan
+                                @if($post->otherLanguage())
+                                    <span class="badge bg-label-info">{{ \App\Support\Locales::adminName($post->otherLanguage()) }}</span>
+                                @endif
                             </td>
 
                             {{-- author --}}

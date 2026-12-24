@@ -11,8 +11,9 @@ namespace App\Support\Blocks;
  * Alan tipleri: text, textarea, code (eş aralıklı kod / HTML alanı: dosya yükle-indir + belge denetimi), richtext, image, video, audio, file, link, select, multiselect, posts (yazı seçici: kimlik listesi), icon, number, toggle,
  * table (sütun + satır ızgarası: {columns: [{text, url}], rows: [{cells: [{text, style, url}]}]}),
  * list (metin listesi), repeater (alt alanlı tekrar eden öğeler), blocks (iç içe blok listesi; sitede BlockService::renderNested ile çizilir).
+ * image alanı görsel kütüphanesi kaydının kimliğini (medias.id) saklar; dosya yolu da geçerlidir (Site::media ikisini de çözer).
  * Ortak anahtarlar: label, default, help, placeholder, rows, width (full|half|third|quarter|twothirds),
- * options (select / multiselect; 4 ve daha az kısa seçenek düğme grubu olarak çizilir; "post_categories" gibi
+ * options (select / multiselect; 4 ve daha az kısa seçenek düğme grubu olarak çizilir; "post_categories", "products" gibi
  * bir anahtar verilirse seçenekler BlockService::resolveOptions ile veritabanından gelir), group (sekme, bkz. groups()),
  * show_if (['alan' => değer] — alan yalnızca koşul sağlanınca görünür), min/max/suffix (number).
  * Repeater/list: fields (alt alanlar), item_label + item_fallback (öğe başlığı), item_name (boş başlık yerine), item_badge (başlık yanındaki etiket),
@@ -68,6 +69,7 @@ class BlockDefinitions
             'content' => 'İçerik',
             'media' => 'Görseller',
             'items' => 'Öğeler',
+            'buttons' => 'Butonlar',
             'layout' => 'Düzen',
             'settings' => 'Ayarlar',
             'form' => 'Form',

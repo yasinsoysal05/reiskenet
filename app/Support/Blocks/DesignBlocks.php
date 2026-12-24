@@ -141,7 +141,7 @@ class DesignBlocks
 
     private static function block(string $name, string $icon, string $category, string $description, array $fields, array $o = []): array
     {
-        return ['name' => $name, 'icon' => 'ti '.$icon, 'description' => $description, 'category' => $category, 'modules' => self::MODULES, 'fields' => $fields] + $o;
+        return $o + ['name' => $name, 'icon' => 'ti '.$icon, 'description' => $description, 'category' => $category, 'modules' => self::MODULES, 'fields' => $fields];
     }
 
     // ------------------------------------------------------------------ bloklar
@@ -404,6 +404,25 @@ class DesignBlocks
     private static function productSections(): array
     {
         return [
+            'product-hero' => self::block('Ürün üst alanı', 'ti-box', 'product', 'Ürün sayfasının girişi: görseller, video, özet, öne çıkan değerler, rozetler ve butonlar. Ürün adı "Genel" sekmesinden gelir.', [
+                'eyebrow' => self::text('Üst başlık', ['placeholder' => 'Çatı kenet makinesi', 'help' => 'Ürün adının üstündeki küçük yazı. Ürün adı "Genel" sekmesindedir.']),
+                'text' => self::area('Özet', ['help' => 'Ürün adının altındaki giriş paragrafı.']),
+                'specs' => self::specs('Öne çıkan değerler'),
+                'badges' => self::items('Rozetler', 'Rozet', 'label', [
+                    'label' => self::text('Yazı', ['width' => 'half', 'placeholder' => 'CE Sertifikalı']),
+                    'icon' => self::icon(['width' => 'half', 'default' => 'check']),
+                ], ['inline' => true]),
+                'gallery' => self::items('Ürün görselleri', 'Görsel', 'alt', [
+                    ...BlockDefinitions::image('image', 'Görsel', ['alt' => 'alt']),
+                    'photo' => ['type' => 'toggle', 'label' => 'Fotoğraf (kutuyu tam doldurur)', 'default' => false, 'help' => 'Arka planı kesilmiş ürün görsellerinde kapalı bırakın.'],
+                ], ['group' => 'media', 'thumb' => 'image', 'bulk' => 'image', 'bulk_label' => 'Toplu yükle', 'help' => 'İlk görsel sayfada büyük açılır; sırayı sürükleyerek değiştirin.']),
+                'video' => self::text('Tanıtım videosu (YouTube)', ['group' => 'media', 'format' => 'video-url', 'width' => 'half', 'placeholder' => 'https://youtu.be/…']),
+                'video_title' => self::text('Video başlığı', ['group' => 'media', 'width' => 'half']),
+                ...BlockDefinitions::image('video_image', 'Video kapak görseli (boşsa YouTube kapağı)', ['group' => 'media', 'ratio' => '16:9']),
+                'brochure' => ['type' => 'file', 'label' => 'Broşür / katalog (PDF)', 'group' => 'buttons'],
+                'brochure_label' => self::text('Broşür butonunun yazısı', ['group' => 'buttons', 'width' => 'half', 'placeholder' => 'Katalog İndir']),
+                'note' => self::text('Butonların altındaki not', ['group' => 'buttons', 'help' => '"Bilgi Alın" ve WhatsApp butonları kendiliğinden gelir.']),
+            ], ['modules' => ['products'], 'unique' => true]),
             'overview' => self::block('Genel bakış', 'ti-eye', 'product', 'Tanıtım metni ve maddeler; yanda büyük rakamlar ya da görsel.', [
                 'eyebrow' => self::text('Üst başlık', ['width' => 'third']),
                 'title' => self::text('Başlık', ['width' => 'twothirds']),

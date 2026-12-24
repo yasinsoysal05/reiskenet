@@ -276,6 +276,7 @@ class BlockService
     {
         // Panel önizlemesinde her bölümün önüne işaret konur; editör tıklanan bölüme kayar.
         $markers = app()->bound('blocks.preview');
+        $this->preloadImages($blocks);
         $html = '';
         foreach ($blocks as $i => $block) {
             $part = $this->renderBlock($block, $context, $ctx + [
@@ -290,6 +291,20 @@ class BlockService
         }
 
         return $html;
+    }
+
+    /** Kütüphane kimliğiyle saklanan görsellerin yollarını tek sorguda hazırlar. */
+    protected function preloadImages(array $blocks): void
+    {
+        $ids = [];
+        $this->mapFields($blocks, function ($value, array $field) use (&$ids) {
+            if (($field['type'] ?? '') === 'image' && is_numeric($value)) {
+                $ids[] = (int) $value;
+            }
+
+            return $value;
+        });
+        \App\Models\Media::preloadImageUrls($ids);
     }
 
     /**
@@ -332,6 +347,14 @@ class BlockService
                     ->pluck('title', 'slug')
                     ->all();
             }
+            if (($field['options'] ?? null) === 'products') {
+                $fields[$name]['options'] = \App\Models\Product::query()
+                    ->where('language_code', \App\Support\Locales::admin())
+                    ->orderBy('order')->orderBy('id')
+                    ->get(['id', 'title', 'short_title'])
+                    ->mapWithKeys(fn ($product) => [$product->id => $product->name()])
+                    ->all();
+            }
             if (($field['options'] ?? null) === 'post_categories') {
                 $fields[$name]['options'] = ['' => 'Tüm kategoriler'] + \App\Models\Category::query()
                     ->where('type', 'post_category')
@@ -349,44 +372,62 @@ class BlockService
     }
 
     /**
-     * Bölüm verisindeki kategori seçimlerini (options: post_categories) başka dile taşır:
-     * dil sürümü oluşturulurken Türkçe kategori adresleri İngilizce karşılıklarıyla değişir.
+     * Bölüm verisindeki kategori ve ürün seçimlerini başka dile taşır: dil sürümü oluşturulurken Türkçe kategori / ürünler
+     * o dildeki karşılıklarıyla değişir. Karşılığı olmayan ürün seçimden çıkar.
      */
     public function translateCategoryFields($blocks, string $from, string $to): array
     {
-        $map = function (array $data, array $fields) use (&$map, $from, $to): array {
+        return $this->mapFields(is_array($blocks) ? $blocks : [], fn ($value, array $field) => match ($field['options'] ?? null) {
+            'post_categories' => \App\Support\Locales::translateCategorySlug((string) $value, $from, $to),
+            'product_categories' => $this->translateProductCategory((string) $value, $from, $to),
+            'products' => \App\Models\Product::query()->whereIn('id', array_map('intval', (array) $value))->get()
+                ->sortBy(fn ($product) => array_search((string) $product->id, array_map('strval', (array) $value), true))
+                ->map(fn ($product) => $product->language_code === $to ? $product->id : \App\Support\Locales::versions($product)->get($to)?->id)
+                ->filter()->values()->all(),
+            default => $value,
+        });
+    }
+
+    private function translateProductCategory(string $slug, string $from, string $to): string
+    {
+        $category = $slug === '' ? null : \App\Models\ProductCategory::query()->where('language_code', $from)->where('slug', $slug)->first();
+
+        return $category ? (\App\Support\Locales::versions($category)->get($to)?->slug ?? $slug) : $slug;
+    }
+
+    /**
+     * Blok verisindeki her alanı (tekrar eden öğelerin alt alanları ve iç içe bloklar dahil) dönüştürür.
+     *
+     * @param  callable(mixed $value, array $field, array $data): mixed  $callback  $data: alanın bulunduğu blok / öğe
+     */
+    public function mapFields(array $blocks, callable $callback): array
+    {
+        $map = function (array $data, array $fields) use (&$map, $callback): array {
+            $out = $data;
             foreach ($fields as $name => $field) {
                 if (! isset($data[$name])) {
                     continue;
                 }
-                if (($field['options'] ?? null) === 'product_categories') {
-                $fields[$name]['options'] = ['' => 'Seçiniz'] + \App\Models\ProductCategory::query()
-                    ->where('language_code', \App\Support\Locales::admin())
-                    ->orderBy('order')
-                    ->pluck('title', 'slug')
-                    ->all();
-            }
-            if (($field['options'] ?? null) === 'post_categories') {
-                    $data[$name] = \App\Support\Locales::translateCategorySlug((string) $data[$name], $from, $to);
-                } elseif (($field['type'] ?? '') === 'blocks' && is_array($data[$name])) {
-                    $data[$name] = $this->translateCategoryFields($data[$name], $from, $to);
-                } elseif (($field['type'] ?? '') === 'repeater' && is_array($data[$name])) {
-                    foreach ($data[$name] as $i => $item) {
-                        $data[$name][$i] = is_array($item) ? $map($item, $field['fields'] ?? []) : $item;
-                    }
+                $type = $field['type'] ?? '';
+                if ($type === 'blocks' && is_array($data[$name])) {
+                    $out[$name] = $this->mapFields($data[$name], $callback);
+                } elseif ($type === 'repeater' && is_array($data[$name])) {
+                    $out[$name] = array_map(fn ($item) => is_array($item) ? $map($item, $field['fields'] ?? []) : $item, $data[$name]);
+                } else {
+                    $out[$name] = $callback($data[$name], $field, $data);
                 }
             }
 
-            return $data;
+            return $out;
         };
 
         return array_map(function ($block) use ($map) {
-            if (is_array($block) && isset($block['type'], $block['data']) && is_array($block['data'])) {
+            if (is_array($block) && isset($block['type']) && is_array($block['data'] ?? null)) {
                 $block['data'] = $map($block['data'], $this->getBlockDefinition($block['type'])['fields'] ?? []);
             }
 
             return $block;
-        }, is_array($blocks) ? $blocks : []);
+        }, $blocks);
     }
 
     /** Admin blok editörüne gönderilen yapılandırma. */

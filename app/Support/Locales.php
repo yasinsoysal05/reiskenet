@@ -22,7 +22,7 @@ use Illuminate\Support\Collection;
 class Locales
 {
     /** Panelde (Türkçe arayüz) bilinen dil adları; listede olmayan dil kendi adıyla gösterilir. */
-    public const ADMIN_NAMES = ['tr' => 'Türkçe', 'de' => 'Almanca', 'en' => 'İngilizce', 'fr' => 'Fransızca', 'ru' => 'Rusça', 'ar' => 'Arapça', 'es' => 'İspanyolca', 'it' => 'İtalyanca'];
+    public const ADMIN_NAMES = ['tr' => 'Türkçe', 'de' => 'Almanca', 'en' => 'İngilizce', 'fr' => 'Fransızca', 'ru' => 'Rusça', 'ar' => 'Arapça', 'es' => 'İspanyolca', 'it' => 'İtalyanca', 'hr' => 'Hırvatça'];
 
     /** @var array<string, array{code: string, prefix: string, title: string, locale: string, flag: string, base: bool}>|null */
     protected static ?array $rows = null;

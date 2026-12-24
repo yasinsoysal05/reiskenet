@@ -49,9 +49,18 @@ class AdminPostController extends Controller
     {
         $this->authorize('view', Post::class);
 
-        $posts = Post::query()
+        $base = Post::query()
             ->where('type', $this->kind())
-            ->where('language_code', $this->contentLanguage())
+            ->where('language_code', $this->contentLanguage());
+
+        // Başka dilde yazılmış yazılar listeye karışmaz; "Yazı dili" süzgecinden açılır.
+        $total = (clone $base)->count();
+        $other = (clone $base)->inOtherLanguage()->count();
+        $written = in_array($request->input('written'), ['other', 'all'], true) ? $request->input('written') : 'own';
+
+        $posts = $base
+            ->when($written === 'own', fn ($q) => $q->inOwnLanguage())
+            ->when($written === 'other', fn ($q) => $q->inOtherLanguage())
             ->when($request->input('search'), fn ($q, $term) => $q->where('title', 'like', '%'.$term.'%'))
                         ->when($request->input('status'), fn ($q, $status) => $q->where('status', $status))
             ->with(['postslug', 'user', 'meta'])
@@ -59,7 +68,13 @@ class AdminPostController extends Controller
             ->paginate(match ($request->input('per_page', '20')) { 'all' => 9999, '100' => 100, '50' => 50, default => 20 })
             ->withQueryString();
 
-        return view('admin.posts.list', ['posts' => $posts, 'kind' => $this->kind()]);
+        return view('admin.posts.list', [
+            'posts' => $posts,
+            'kind' => $this->kind(),
+            'lang' => $this->contentLanguage(),
+            'written' => $written,
+            'counts' => ['own' => $total - $other, 'other' => $other, 'all' => $total],
+        ]);
     }
 
     public function create()

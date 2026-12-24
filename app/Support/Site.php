@@ -21,12 +21,24 @@ class Site
     public const LOCALIZED = [
         'site_name' => ['Site adı (firma adı)', false, 'text'],
         'site_tagline' => ['Slogan', false, 'text'],
-        'site_desc' => ['Footer tanıtım metni', false, 'textarea'],
+        'site_desc' => ['Açıklama', false, 'textarea'],
         'site_address' => ['Adres', false, 'textarea'],
         'site_address_short' => ['Kısa adres (menü altı)', false, 'text'],
         'whatsapp_text' => ['WhatsApp hazır mesajı', false, 'text'],
         'privacy_url' => ['KVKK Aydınlatma Metni Sayfası', true, 'text'],
         'catalog_url' => ['Katalog sayfası (menüdeki "Ürün kataloğunu indir")', true, 'text'],
+    ];
+
+    /**
+     * Footer yazıları (Ayarlar › Footer). Her dil ayrı ayardır: "{ad}_{dil}" (temel dil dahil).
+     * Değer => [panel etiketi, varsayılan metin, alan tipi, en fazla karakter, açıklama].
+     */
+    public const FOOTER = [
+        'footer_about' => ['Tanıtım yazısı', '', 'textarea', 600, 'Logonun altındaki yazı. Varsayılanı Ayarlar › Genel\'deki site açıklamasıdır; burada yazılan yalnızca footer\'ı değiştirir.'],
+        'footer_products_title' => ['Ürünler sütununun başlığı', 'Ürünler', 'text', 80, ''],
+        'footer_corporate_title' => ['Kurumsal sütununun başlığı', 'Kurumsal', 'text', 80, ''],
+        'footer_mark' => ['Büyük arka plan yazısı', 'REİS KENET', 'text', 40, 'Footer\'ın altındaki büyük, soluk yazı. Uzun yazı sığmayabilir.'],
+        'footer_copyright' => ['Telif yazısı', 'Tüm hakları saklıdır.', 'text', 200, 'Başına "© yıl site adı." kendiliğinden eklenir.'],
     ];
 
     /** Sosyal medya hesapları (Ayarlar › Sosyal Medya); şablondaki ikon adı => görünen ad. */
@@ -40,13 +52,13 @@ class Site
 
 
     /**
-     * Ön yüzün dilindeki ayar değeri. Ek dillerde ("{ad}_en") boşsa Türkçe değer kullanılır:
+     * Ön yüzün (ya da verilen) dilindeki ayar değeri. Ek dillerde ("{ad}_en") boşsa Türkçe değer kullanılır:
      * metinler lang/en.json'daki karşılığıyla, adresler o dildeki sayfanın adresiyle.
      */
-    public static function localized(string $name, $default = null): string
+    public static function localized(string $name, $default = null, ?string $code = null): string
     {
         $base = (string) self::setting($name, $default);
-        $code = Locales::current();
+        $code ??= Locales::current();
         if (Locales::isBase($code)) {
             return $base;
         }
@@ -55,7 +67,24 @@ class Site
             return $own;
         }
 
-        return (self::LOCALIZED[$name][1] ?? false) ? Locales::translateUrl($base, Locales::base(), $code) : __($base);
+        return (self::LOCALIZED[$name][1] ?? false) ? Locales::translateUrl($base, Locales::base(), $code) : (string) __($base, [], $code);
+    }
+
+
+    /** Footer yazısı: panelde o dil için girilen metin, boşsa varsayılanı. */
+    public static function footer(string $name, ?string $code = null): string
+    {
+        $code ??= Locales::current();
+        $own = trim((string) self::setting($name.'_'.$code, ''));
+
+        return $own !== '' ? $own : self::footerDefault($name, $code);
+    }
+
+
+    /** Footer yazısının varsayılanı: sabit metnin o dildeki karşılığı (Dil Metinleri); tanıtım yazısında site açıklaması. */
+    public static function footerDefault(string $name, string $code): string
+    {
+        return $name === 'footer_about' ? self::localized('site_desc', null, $code) : (string) __(self::FOOTER[$name][1], [], $code);
     }
 
 

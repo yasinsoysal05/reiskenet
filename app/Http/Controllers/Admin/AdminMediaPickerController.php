@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 /**
  * Blok editöründeki medya seçicinin JSON uçları: kütüphane listesi / arama, alt metin ve başlık güncelleme,
- * alan değerlerinden (adres) medya bilgisi bulma.
+ * alan değerlerinden (kütüphane kimliği ya da adres) medya bilgisi bulma.
  */
 class AdminMediaPickerController extends Controller
 {
@@ -83,16 +83,17 @@ class AdminMediaPickerController extends Controller
         return response()->json(MediaProcessor::summary($media));
     }
 
-    /** Alanlarda saklanan adresleri ("/storage/uploads/…") kütüphane kayıtlarıyla eşler: { adres: özet }. */
+    /** Alanlarda saklanan kimlikleri ve adresleri ("/storage/uploads/…") kütüphane kayıtlarıyla eşler: { değer: özet }. */
     public function lookup(Request $request): JsonResponse
     {
         $urls = array_slice(array_filter((array) $request->input('urls', []), 'is_string'), 0, 200);
+        $ids = array_filter($urls, 'ctype_digit');
         $byPath = [];
-        foreach ($urls as $url) {
+        foreach (array_diff($urls, $ids) as $url) {
             $byPath['public/'.MediaProcessor::relative($url)][] = $url;
         }
 
-        $out = [];
+        $out = $ids ? Media::query()->whereIn('id', $ids)->get()->mapWithKeys(fn (Media $media) => [$media->id => MediaProcessor::summary($media)])->all() : [];
         if ($byPath) {
             Media::query()->whereIn('image', array_keys($byPath))->get()->each(function (Media $media) use ($byPath, &$out) {
                 foreach ($byPath[$media->image] ?? [] as $url) {
@@ -101,6 +102,6 @@ class AdminMediaPickerController extends Controller
             });
         }
 
-        return response()->json($out ?: new \stdClass);
+        return response()->json((object) $out);
     }
 }

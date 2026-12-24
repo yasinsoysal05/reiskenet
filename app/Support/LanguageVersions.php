@@ -129,7 +129,6 @@ class LanguageVersions
         );
         if ($source instanceof Product) {
             $copy->product_category_id = $source->category ? $this->counterpartId($source->category, $lang) : null;
-            $copy->related = null;
         }
         $base = $source->slug;
         $slug = $base;

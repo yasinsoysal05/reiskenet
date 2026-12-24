@@ -8,6 +8,8 @@ use App\Models\Setting;
 use App\Models\Language;
 use App\Models\Redirect;
 use App\Models\SocialMedia;
+use App\Support\Locales;
+use App\Support\Site;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Setting\StoreSettingRedirectRequest;
 use App\Http\Requests\Setting\UpdateSettingGeneralRequest;
@@ -65,6 +67,43 @@ class AdminSettingController extends Controller
         }
 
         return $rules;
+    }
+
+    public function editFooter()
+    {
+        $this->authorize('view', Setting::class);
+
+        return view('admin.settings.footer', $this->settingsPageData('Footer', 'Sitenin en altındaki başlıklar ve yazılar; her dil için ayrı.'));
+    }
+
+    public function updateFooter(Request $request)
+    {
+        $this->authorize('update', Setting::class);
+
+        $rules = $labels = [];
+        foreach (Locales::all() as $code) {
+            foreach (Site::FOOTER as $name => [$label, , , $max]) {
+                $rules[$name.'_'.$code] = 'nullable|string|max:'.$max;
+                $labels[$name.'_'.$code] = $label.' ('.Locales::adminName($code).')';
+            }
+        }
+        $data = $request->validate($rules, [], $labels);
+
+        foreach (Locales::all() as $code) {
+            foreach (array_keys(Site::FOOTER) as $name) {
+                if (! array_key_exists($name.'_'.$code, $data)) {
+                    continue;
+                }
+                $value = trim(str_replace("\r\n", "\n", (string) $data[$name.'_'.$code]));
+                // Değiştirilmemiş metin saklanmaz: varsayılan (Dil Metinleri / site açıklaması) değişince footer da değişsin.
+                if ($value === Site::footerDefault($name, $code)) {
+                    $value = '';
+                }
+                Setting::query()->updateOrCreate(['option_name' => $name.'_'.$code], ['option_value' => $value]);
+            }
+        }
+
+        return redirect()->route('settings.footer.edit')->with('success', 'Footer yazıları kaydedildi.');
     }
 
     public function editSeo()
@@ -306,6 +345,7 @@ class AdminSettingController extends Controller
     {
         $pages = [
             ['route' => 'settings.general.edit', 'title' => 'Genel', 'description' => 'Site adı, iletişim, logo, indeksleme.'],
+            ['route' => 'settings.footer.edit', 'title' => 'Footer', 'description' => 'Footer başlıkları ve yazıları, her dil için.'],
             ['route' => 'settings.seo.edit', 'title' => 'SEO', 'description' => 'Varsayilan meta etiketleri.'],
             ['route' => 'languages.index', 'title' => 'Diller', 'description' => 'Site dilleri ve adres önekleri.'],
             ['route' => 'translations.index', 'title' => 'Dil Metinleri', 'description' => 'Sitenin sabit arayüz metinlerinin çevirileri.'],
