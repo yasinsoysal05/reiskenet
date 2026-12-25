@@ -36,7 +36,7 @@ Arayüz metinleri Türkçe yazılır `__('...')`; çevirileri **Ayarlar › Dil 
 
 **Blog yazısının dili:** `posts.language_code` yazının hangi dilin blogunda durduğudur; metin başka dildeyse `body_lang` girilir (`Post::inOwnLanguage()` / `inOtherLanguage()`). Panel listesi varsayılan olarak yalnızca kendi dilinde yazılanları gösterir, diğerleri "Yazı dili" süzgecindedir.
 
-**Yalnızca blogu olan diller:** fr, ru, hr (`blog-languages.json`) ana sayfasız, yalnızca `post_list` sayfasıyla açıktır. `Locales::hasHome()` yanlışsa menü, ürün ve iletişim bağlantıları `Locales::fallback()` diline (İngilizce) gider, `/fr` blog listesine 302 olur. `ForeignPosts` başka dilin blogundaki yazıyı kendi diline taşır, aynı metnin kopyalarını 301 ile birleştirir, çevirileri `language_connection_id` ile bağlar (seed ve `2026_12_25_100000` migration'ı).
+**Yalnızca blogu olan diller:** fr, ru, hr (`blog-languages.json`) ana sayfasız, yalnızca `post_list` sayfasıyla açıktır. `Locales::hasHome()` yanlışsa menü, ürün ve iletişim bağlantıları `Locales::fallback()` diline (İngilizce) gider, `/fr` blog listesine 302 olur. `ForeignPosts` başka dilin blogundaki yazıyı kendi diline taşır, aynı metnin kopyalarını 301 ile birleştirir, çevirileri `language_connection_id` ile bağlar (seed ve `2026_12_25_100000` / `130000` migration'ları); panelden kapatılmış dili açmaz, yazılarını yerinde bırakır.
 
 **Eski siteden gelenler:** PDF'ler `public/site/dokuman` altında, eski adresleri `old-files.json`; tasarımdan sonra yayımlanan yazılar `old-posts.json` (`OldSitePosts`). İkisini de seed ve migration'lar ekler; tasarım paketinden üretilmezler.
 
