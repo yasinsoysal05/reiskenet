@@ -79,7 +79,7 @@
                 <li class="nav-item dropdown me-2 me-xl-1">
                     <a class="nav-link dropdown-toggle hide-arrow d-flex align-items-center gap-2 px-2 rounded {{ $contentIsBase ? '' : 'bg-label-warning' }}"
                         href="javascript:void(0);" data-bs-toggle="dropdown" title="Düzenlenen içeriğin dili">
-                        <img src="{{ asset('images/langs/'.$contentLocale.'.svg') }}" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover">
+                        <x-admin.flag :code="$contentLocale" />
                         <span class="small fw-semibold"><span class="d-none d-md-inline">{{ \App\Support\Locales::adminName($contentLocale) }} içerik</span><span class="d-md-none">{{ strtoupper($contentLocale) }}</span></span>
                         <i class="ti ti-chevron-down ti-xs"></i>
                     </a>
@@ -90,7 +90,7 @@
                                 <form method="POST" action="{{ route('admin.content-language', $code) }}">
                                     @csrf
                                     <button type="submit" class="dropdown-item d-flex align-items-center gap-2 {{ $code === $contentLocale ? 'active' : '' }}">
-                                        <img src="{{ asset('images/langs/'.$code.'.svg') }}" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover">
+                                        <x-admin.flag :code="$code" />
                                         <span>{{ \App\Support\Locales::adminName($code) }}</span>
                                         <small class="ms-auto {{ $code === $contentLocale ? '' : 'text-muted' }}">{{ \App\Support\Locales::home($code) }}</small>
                                     </button>

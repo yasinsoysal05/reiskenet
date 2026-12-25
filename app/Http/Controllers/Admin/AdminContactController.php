@@ -120,8 +120,8 @@ class AdminContactController extends Controller
           $cleanData($contact->url ?? ''),
           $cleanData($contact->message),
           $cleanData($contact->ip ?? ''),
-          $contact->created_at->format('d/m/Y H:i'),
-          $contact->created_at->toDateTimeString(),
+          $contact->created_at->setTimezone(\App\Support\Site::TIMEZONE)->format('d/m/Y H:i'),
+          $contact->created_at->setTimezone(\App\Support\Site::TIMEZONE)->toDateTimeString(),
         ];
         fputcsv($file, $row, ',', '"');
       }

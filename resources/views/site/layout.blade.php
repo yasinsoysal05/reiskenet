@@ -57,6 +57,7 @@
 @unless ($home)<link rel="stylesheet" href="/site/css/inner.css?v={{ @filemtime(public_path('site/css/inner.css')) }}">@endunless
 <link rel="stylesheet" href="/site/css/menu.css?v={{ @filemtime(public_path('site/css/menu.css')) }}">
 <link rel="stylesheet" href="/site/css/footer.css?v={{ @filemtime(public_path('site/css/footer.css')) }}">
+<link rel="stylesheet" href="/site/css/fixes.css?v={{ @filemtime(public_path('site/css/fixes.css')) }}">
 <script>document.documentElement.classList.add('js')</script>
 @if (! empty($meta['schema']))
 <script type="application/ld+json">

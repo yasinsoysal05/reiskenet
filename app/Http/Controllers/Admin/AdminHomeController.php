@@ -251,21 +251,22 @@ class AdminHomeController extends Controller
         foreach ($modules as $module) {
             $model = Module::getModel($module->type);
             $items = $model->where('status', 'active')->get();
-            $sitemapItems = $sitemapItems->merge($items);
+            // 404 sayfası içerik değildir: adresi zaten 404 verir.
+            $sitemapItems = $sitemapItems->concat($items->reject(fn ($item) => $item instanceof Page && $item->type === 'not_found'));
         }
         foreach ($sitemapItems as $sitemapItem) {
 
             $client = new Client();
             $statusCode = 200;
             try {
-                $res = $client->get(url($sitemapItem->link()));
+                $res = $client->get(url(\App\Support\Locales::url($sitemapItem)));
                 $statusCode =  $res->getStatusCode();
             } catch (Throwable $th) {
                 $statusCode = $th->getCode();
             }
             $page = new Allpages;
             $page->title = $sitemapItem->title;
-            $page->url = url($sitemapItem->link());
+            $page->url = url(\App\Support\Locales::url($sitemapItem));
             $page->status_code =  $statusCode;
             $page->save();
         }

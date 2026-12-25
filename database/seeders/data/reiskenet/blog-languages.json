@@ -113,7 +113,7 @@
    "hr": "+385 xx xxx xxxx"
   },
   ":count ürün": {
-   "fr": ":count produits",
+   "fr": ":count produit|:count produits",
    "ru": "Товаров: :count",
    "hr": "Proizvoda: :count"
   },

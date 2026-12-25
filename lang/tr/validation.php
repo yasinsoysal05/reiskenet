@@ -122,6 +122,14 @@ return [
         ],
     ],
 
-    'attributes' => [],
+    'attributes' => [
+        'email' => 'E-posta',
+        'password' => 'Şifre',
+        'user_name' => 'Kullanıcı adı',
+        'title' => 'Başlık',
+        'role' => 'Rol',
+        'url' => 'Eski adres',
+        'redirect_url' => 'Yeni adres',
+    ],
 
 ];

@@ -1,7 +1,7 @@
 {
  ":count ürün": {
-  "en": ":count products",
-  "de": ":count Produkte"
+  "en": ":count product|:count products",
+  "de": ":count Produkt|:count Produkte"
  },
  ":link'ni okudum; verilerimin talebimi yanıtlamak amacıyla işlenmesini kabul ediyorum.": {
   "en": "I have read the :link and agree to my data being processed to respond to my request.",

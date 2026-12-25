@@ -19,7 +19,7 @@
           @forelse ($subscribers as $subscriber)
             <tr>
               <td><a href="mailto:{{ $subscriber->email }}">{{ $subscriber->email }}</a></td>
-              <td class="text-muted small">{{ optional($subscriber->created_at)->format('d.m.Y H:i') }}</td>
+              <td class="text-muted small">{{ $subscriber->created_at?->setTimezone(\App\Support\Site::TIMEZONE)->format('d.m.Y H:i') }}</td>
               <td class="text-end">
                 <form method="POST" action="{{ route('subscribers.destroy', $subscriber) }}" class="d-inline" onsubmit="return confirm('Abone silinsin mi?')">
                   @csrf @method('DELETE')

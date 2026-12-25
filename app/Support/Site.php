@@ -14,6 +14,9 @@ use Illuminate\Support\Str;
  */
 class Site
 {
+    /** Panelde ve bildirimlerde gösterilen saat dilimi (veritabanında saatler UTC'dir). */
+    public const TIMEZONE = 'Europe/Istanbul';
+
     /**
      * Dile göre değişen ayarlar (Ayarlar › Genel'de her ek dil için ayrı alan: "{ad}_{dil}").
      * Değer => [panel etiketi, adres mi, alan tipi].

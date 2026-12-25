@@ -1,0 +1,7 @@
+/* Tasarımın yerleşim düzeltmeleri (tasarım dosyası değildir; site.css / inner.css'in üzerine yüklenir). */
+/* Uzun birimli büyük sayılar ("9 m/min") dar telefonda sayfayı yana taşırıyordu. */
+.overview>*,.bignums>div{min-width:0}
+.bignums p{hyphens:auto;overflow-wrap:anywhere}
+@media(max-width:400px){.bignums>div{padding-inline:16px}}
+/* Google Çeviri eklentisinin kopyalanan metinle bıraktığı görünmez kutu */
+#gtx-trans{display:none}
