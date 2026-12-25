@@ -21,7 +21,7 @@ use Illuminate\Support\Str;
  * gider. Yazı o dilde zaten varsa kopya Çöp Kutusu'na alınır. Sitede olmayan diller (fr, ru, hr) yalnızca blogla açılır: ana sayfaları
  * yoktur, menüde ve butonlarda İngilizce sayfalar kullanılır (Locales::fallback()).
  *
- * Seed'de ve 2026_12_25_100000 migration'ında çalışır; yeniden çalıştırmak zararsızdır. Veri: seeders/data/reiskenet/blog-languages.json.
+ * Seed'de, 2026_12_25_100000 ve 2026_12_25_130000 migration'larında çalışır; yeniden çalıştırmak zararsızdır. Veri: seeders/data/reiskenet/blog-languages.json.
  */
 class ForeignPosts
 {
@@ -30,6 +30,9 @@ class ForeignPosts
     public int $moved = 0;
 
     public int $merged = 0;
+
+    /** @var array<string, int> açılamadığı için yazıları taşınmayan diller (kod => yazı sayısı) */
+    public array $skipped = [];
 
     public function __construct()
     {
@@ -43,8 +46,10 @@ class ForeignPosts
             $posts = Post::query()->where('type', PostKind::NEWS)->inOtherLanguage()->with('postslug')->orderBy('order')->orderBy('id')->get()
                 ->filter(fn (Post $post) => $post->postslug)->sortBy(fn (Post $post) => Locales::isBase($post->language_code) ? 0 : 1);
             foreach ($posts as $post) {
-                if (Locales::exists($post->body_lang) || $this->addLanguage($post->body_lang)) {
+                if ($this->ready($post->body_lang) || $this->addLanguage($post->body_lang)) {
                     $this->move($post, $post->body_lang);
+                } else {
+                    $this->skipped[$post->body_lang] = ($this->skipped[$post->body_lang] ?? 0) + 1;
                 }
             }
             $this->connect();
@@ -90,18 +95,37 @@ class ForeignPosts
 
     // ------------------------------------------------------------------ yalnızca bloglu dil
 
+    /** Dil açık ve blogu var mı? */
+    private function ready(string $code): bool
+    {
+        return Locales::exists($code) && $this->hasPage($code, 'post_list');
+    }
+
+    private function hasPage(string $code, ?string $type = null): bool
+    {
+        return Page::query()->where('language_code', $code)->where('status', 'active')->when($type, fn ($query) => $query->where('type', $type))->exists();
+    }
+
+    /**
+     * Dil yoksa eklenir. Panelde içeriksiz duran (ör. eklenip kapatılmış) dil de blogla açılır; yayında sayfası olan kapalı dil açılmaz,
+     * yoksa kapatılan sayfalar da yayına girerdi.
+     */
     private function addLanguage(string $code): bool
     {
         $info = collect($this->data['languages'])->firstWhere('code', $code);
-        // Panelden kapatılmış dil açılmaz; bilinmeyen dil panelden eklenir.
-        if (! $info || Language::query()->where('language_code', $code)->orWhere('prefix', $code)->exists()) {
+        $language = Language::query()->where('language_code', $code)->first();
+        if (! $info || (! $language && Language::query()->where('prefix', $code)->exists()) || ($language && ! $language->is_active && $this->hasPage($code))) {
             return false;
         }
 
-        (new Language)->forceFill([
-            'language_code' => $code, 'prefix' => $code, 'title' => $info['title'], 'locale' => $info['locale'], 'flag' => $code,
-            'base' => false, 'is_active' => true, 'order' => (int) Language::max('order') + 1,
-        ])->save();
+        if ($language) {
+            $language->forceFill(['is_active' => true])->save();
+        } else {
+            (new Language)->forceFill([
+                'language_code' => $code, 'prefix' => $code, 'title' => $info['title'], 'locale' => $info['locale'], 'flag' => $code,
+                'base' => false, 'is_active' => true, 'order' => (int) Language::max('order') + 1,
+            ])->save();
+        }
         foreach (Path::query()->where('language_code', 'en')->get() as $path) {
             Path::query()->firstOrCreate(['type' => $path->type, 'language_code' => $code], ['label' => $path->label, 'path_type_id' => $path->path_type_id]);
         }
@@ -116,7 +140,8 @@ class ForeignPosts
         $this->flush();
 
         $user = (int) (DB::table('users')->orderBy('id')->value('id') ?? 1);
-        foreach ($info['menu'] as $i => [$title, $url]) {
+        $menu = Menu::query()->where('language_code', $code)->where('location', 'primary')->exists() ? [] : $info['menu'];
+        foreach ($menu as $i => [$title, $url]) {
             (new Menu)->forceFill([
                 'language_code' => $code, 'location' => 'primary', 'title' => $title, 'type' => 'link', 'url' => $url,
                 'position' => $i + 1, 'parent_id' => 0, 'route_id' => 0, 'user_id' => $user,
@@ -131,9 +156,13 @@ class ForeignPosts
     private function addListPage(string $code, array $text, int $user): void
     {
         $source = Page::query()->where('type', 'post_list')->where('language_code', 'en')->first();
-        if (! $source || Page::query()->where('type', 'post_list')->where('language_code', $code)->exists()) {
+        if (! $source || $this->hasPage($code, 'post_list')) {
             return;
         }
+        // Dil çubuğundan açılmış taslak blog sayfası (İngilizce kopya) varsa yerini hazır sayfa alır; taslak Çöp Kutusu'na gider.
+        $draft = Page::query()->where('type', 'post_list')->where('language_code', $code)->with('pageslug')->first();
+        $url = $draft?->pageslug?->url ?: (Path::lookup('post_list', $code)?->label ?: 'blog');
+        $draft?->delete();
         if (! $source->language_connection_id) {
             $source->forceFill(['language_connection_id' => $source->id])->saveQuietly();
         }
@@ -158,7 +187,7 @@ class ForeignPosts
         $meta = new Meta;
         $meta->forceFill(['title' => $text['meta_title'], 'description' => $text['meta_description'], 'keywords' => '', 'user_id' => $user])->save();
         $slug = new Pageslug;
-        $slug->forceFill(['url' => Path::lookup('post_list', $code)?->label ?: 'blog', 'type' => 'page', 'lang' => $code])->save();
+        $slug->forceFill(['url' => $url, 'type' => 'page', 'lang' => $code])->save();
         $page = $source->replicate(['pageslug_id', 'meta_id', 'schema', 'created_at', 'updated_at', 'deleted_at']);
         $page->forceFill([
             'language_code' => $code, 'title' => $title, 'blocks' => $blocks, 'schema' => null, 'status' => 'active', 'meta_id' => $meta->id,
