@@ -31,6 +31,9 @@ class AdminMenuController extends Controller
     public function index(Request $request)
     {
         $this->authorize('view', Menu::class);
+        if (in_array($request->input('konum'), Menu::FOOTER_LOCATIONS, true)) {
+            return redirect()->route('settings.footer.edit'); // footer menüleri footer düzenleyicisinde
+        }
         $language = Locales::admin();
         $location = $this->location($request);
 

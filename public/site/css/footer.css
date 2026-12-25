@@ -1,0 +1,27 @@
+/* Panelden düzenlenen footer (Ayarlar › Footer). Tasarım dosyası değildir; site.css'in üzerine yüklenir.
+   Değişkenler yalnızca panelde değiştirilince yazılır, yoksa tasarımın değerleri geçerlidir. */
+.footer__main[style]{gap:var(--f-gap,40px)}
+@media(min-width:1021px){.footer__main[style]{grid-template-columns:var(--f-cols)}}
+@media(max-width:1020px){.footer__col--empty{display:none}.footer__main[data-cols="1"]{grid-template-columns:1fr}}
+.footer__main>*{min-width:0}
+.footer img{max-width:100%}
+/* Bir sütunda birden çok içerik */
+.footer__main>div>nav:not(:first-child),.footer__main>div>:not(:first-child):is(h2){margin-top:28px}
+.footer__main>div>.social:not(:first-child){margin-top:16px}
+.footer__main>div>h2+.social:not(:first-child){margin-top:0}
+.footer__main p+p{margin-top:.8em}
+.footer .footer__main .social li+li{margin-top:0}
+.footer__main .social{flex-wrap:wrap}
+/* Hizalama */
+.footer__col--center{text-align:center}.footer__col--right{text-align:right}
+.footer__col--center img,.footer__col--center p{margin-inline:auto}
+.footer__col--right img,.footer__col--right p{margin-left:auto}
+.footer__col--center .social{justify-content:center}.footer__col--right .social{justify-content:flex-end}
+/* Renkler */
+.footer[style*="--f-background"]{background:var(--f-background)}
+.footer[style*="--f-heading"] h2{color:var(--f-heading)}
+.footer[style*="--f-text"] :is(p,.footer__bar){color:var(--f-text)}
+.footer[style*="--f-text"],.footer[style*="--f-text"] .footer__bar{border-top-color:color-mix(in srgb,var(--f-text) 25%,transparent)}
+.footer[style*="--f-text"] .footer__mark{-webkit-text-stroke-color:color-mix(in srgb,var(--f-text) 20%,transparent)}
+.footer[style*="--f-link"] li a:not(:hover):not(:focus-visible){color:var(--f-link)}
+.footer[style*="--f-link"] .social a:not(:hover):not(:focus-visible){border-color:color-mix(in srgb,var(--f-link) 30%,transparent)}

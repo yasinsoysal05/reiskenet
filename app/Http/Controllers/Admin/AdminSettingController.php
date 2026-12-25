@@ -8,6 +8,7 @@ use App\Models\Setting;
 use App\Models\Language;
 use App\Models\Redirect;
 use App\Models\SocialMedia;
+use App\Support\FooterLayout;
 use App\Support\Locales;
 use App\Support\Site;
 use App\Http\Controllers\Controller;
@@ -69,41 +70,92 @@ class AdminSettingController extends Controller
         return $rules;
     }
 
-    public function editFooter()
+    /** Footer düzenleyicisinin dili: adresteki ?dil=, yoksa üst bardaki içerik dili. */
+    private function footerLanguage(Request $request): string
+    {
+        $code = $request->input('dil');
+
+        return is_string($code) && Locales::exists($code) ? $code : Locales::admin();
+    }
+
+    public function editFooter(Request $request)
     {
         $this->authorize('view', Setting::class);
 
-        return view('admin.settings.footer', $this->settingsPageData('Footer', 'Sitenin en altındaki başlıklar ve yazılar; her dil için ayrı.'));
+        $language = $this->footerLanguage($request);
+        $saved = FooterLayout::saved($language);
+        // "… düzenini kopyala": başka dilin düzeni uyarlanıp editöre yüklenir, Kaydet'e basılana kadar sitede değişmez.
+        $from = $request->query('kopya');
+        $from = is_string($from) && Locales::exists($from) && $from !== $language ? $from : null;
+
+        $records = fn (string $type, $items) => $items->map(fn ($item) => [
+            'type' => $type, 'item_id' => $item->id, 'name' => $type === 'product' ? $item->name() : $item->menuTitle(),
+            'url' => $item->url(), 'draft' => $item->status !== 'active',
+        ])->values();
+
+        $names = FooterLayout::menuNames($language);
+
+        return view('admin.settings.footer', $this->settingsPageData('Footer', '') + [
+            'language' => $language,
+            'isSaved' => $saved !== null,
+            'copiedFrom' => $from,
+            'editor' => [
+                'layout' => $from ? FooterLayout::translated($from, $language) : ($saved ?? FooterLayout::default($language)),
+                'dirty' => $from !== null,
+                'widgets' => FooterLayout::WIDGETS,
+                'colors' => FooterLayout::COLORS,
+                'productLists' => FooterLayout::PRODUCT_LISTS,
+                'contactItems' => FooterLayout::CONTACT_ITEMS,
+                'maxColumns' => FooterLayout::MAX_COLUMNS,
+                'logo' => Site::logoLight(),
+                'categories' => $records('product_category', \App\Models\ProductCategory::query()->lang($language)->orderBy('order')->orderBy('id')->get()),
+                'products' => $records('product', \App\Models\Product::query()->lang($language)->with('category')->orderBy('order')->orderBy('id')->get()),
+                'links' => collect(\App\Support\AdminLinkOptions::all($language))
+                    ->reject(fn ($link) => in_array($link['group'], ['Ürün', 'Ürün kategorisi'], true)) // bunlar kayda bağlı eklenir
+                    ->map(fn ($link) => ['label' => $names[$link['url']] ?? $link['label']] + $link)->values(),
+                'preview' => route('settings.footer.preview', ['dil' => $language]),
+            ],
+        ]);
+    }
+
+    /** Kaydedilmemiş düzenin önizlemesi (editördeki çerçevede gösterilir). */
+    public function previewFooter(Request $request)
+    {
+        $this->authorize('view', Setting::class);
+
+        $panel = app()->getLocale();
+        app()->setLocale($this->footerLanguage($request));
+        try {
+            return response(view('admin.settings.footer-preview', [
+                'footer' => FooterLayout::render(FooterLayout::normalize((array) $request->input('layout', []))),
+            ])->render());
+        } finally {
+            app()->setLocale($panel);
+        }
     }
 
     public function updateFooter(Request $request)
     {
         $this->authorize('update', Setting::class);
 
-        $rules = $labels = [];
-        foreach (Locales::all() as $code) {
-            foreach (Site::FOOTER as $name => [$label, , , $max]) {
-                $rules[$name.'_'.$code] = 'nullable|string|max:'.$max;
-                $labels[$name.'_'.$code] = $label.' ('.Locales::adminName($code).')';
-            }
+        $language = $this->footerLanguage($request);
+        $layout = json_decode((string) $request->input('layout'), true);
+        if (! is_array($layout) || ! isset($layout['columns'])) {
+            return back()->with('error', 'Footer okunamadı, lütfen tekrar deneyin.');
         }
-        $data = $request->validate($rules, [], $labels);
+        FooterLayout::save($language, $layout);
 
-        foreach (Locales::all() as $code) {
-            foreach (array_keys(Site::FOOTER) as $name) {
-                if (! array_key_exists($name.'_'.$code, $data)) {
-                    continue;
-                }
-                $value = trim(str_replace("\r\n", "\n", (string) $data[$name.'_'.$code]));
-                // Değiştirilmemiş metin saklanmaz: varsayılan (Dil Metinleri / site açıklaması) değişince footer da değişsin.
-                if ($value === Site::footerDefault($name, $code)) {
-                    $value = '';
-                }
-                Setting::query()->updateOrCreate(['option_name' => $name.'_'.$code], ['option_value' => $value]);
-            }
-        }
+        return redirect()->route('settings.footer.edit', ['dil' => $language])->with('success', Locales::adminName($language).' footer kaydedildi.');
+    }
 
-        return redirect()->route('settings.footer.edit')->with('success', 'Footer yazıları kaydedildi.');
+    public function resetFooter(Request $request)
+    {
+        $this->authorize('update', Setting::class);
+
+        $language = $this->footerLanguage($request);
+        FooterLayout::reset($language);
+
+        return redirect()->route('settings.footer.edit', ['dil' => $language])->with('success', Locales::adminName($language).' footer varsayılana döndü.');
     }
 
     public function editSeo()
@@ -345,7 +397,7 @@ class AdminSettingController extends Controller
     {
         $pages = [
             ['route' => 'settings.general.edit', 'title' => 'Genel', 'description' => 'Site adı, iletişim, logo, indeksleme.'],
-            ['route' => 'settings.footer.edit', 'title' => 'Footer', 'description' => 'Footer başlıkları ve yazıları, her dil için.'],
+            ['route' => 'settings.footer.edit', 'title' => 'Footer', 'description' => 'Sütunlar, menüler, logo, yazılar ve renkler; her dil için.'],
             ['route' => 'settings.seo.edit', 'title' => 'SEO', 'description' => 'Varsayilan meta etiketleri.'],
             ['route' => 'languages.index', 'title' => 'Diller', 'description' => 'Site dilleri ve adres önekleri.'],
             ['route' => 'translations.index', 'title' => 'Dil Metinleri', 'description' => 'Sitenin sabit arayüz metinlerinin çevirileri.'],

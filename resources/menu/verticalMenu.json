@@ -69,7 +69,7 @@
             "menuHeader": "Site Düzeni"
         },
         {
-            "name": "Menüler (üst, alt, yasal)",
+            "name": "Menüler",
             "icon": "menu-icon tf-icons ti ti-menu-2",
             "url": "/admin/menus",
             "slug": "menus"

@@ -30,15 +30,15 @@ class Site
     ];
 
     /**
-     * Footer yazıları (Ayarlar › Footer). Her dil ayrı ayardır: "{ad}_{dil}" (temel dil dahil).
-     * Değer => [panel etiketi, varsayılan metin, alan tipi, en fazla karakter, açıklama].
+     * Kaydedilmemiş footer'ın yazıları (FooterLayout::default): ayar adı "{ad}_{dil}" => varsayılan metin.
+     * Footer Ayarlar › Footer'da düzenlenir; bu ayarlar düzenleyiciden önce girilmiş metinleri korur.
      */
     public const FOOTER = [
-        'footer_about' => ['Tanıtım yazısı', '', 'textarea', 600, 'Logonun altındaki yazı. Varsayılanı Ayarlar › Genel\'deki site açıklamasıdır; burada yazılan yalnızca footer\'ı değiştirir.'],
-        'footer_products_title' => ['Ürünler sütununun başlığı', 'Ürünler', 'text', 80, ''],
-        'footer_corporate_title' => ['Kurumsal sütununun başlığı', 'Kurumsal', 'text', 80, ''],
-        'footer_mark' => ['Büyük arka plan yazısı', 'REİS KENET', 'text', 40, 'Footer\'ın altındaki büyük, soluk yazı. Uzun yazı sığmayabilir.'],
-        'footer_copyright' => ['Telif yazısı', 'Tüm hakları saklıdır.', 'text', 200, 'Başına "© yıl site adı." kendiliğinden eklenir.'],
+        'footer_about' => '', // site açıklaması
+        'footer_products_title' => 'Ürünler',
+        'footer_corporate_title' => 'Kurumsal',
+        'footer_mark' => 'REİS KENET',
+        'footer_copyright' => 'Tüm hakları saklıdır.',
     ];
 
     /** Sosyal medya hesapları (Ayarlar › Sosyal Medya); şablondaki ikon adı => görünen ad. */
@@ -71,7 +71,7 @@ class Site
     }
 
 
-    /** Footer yazısı: panelde o dil için girilen metin, boşsa varsayılanı. */
+    /** Kaydedilmemiş footer'ın yazısı: o dil için girilmiş ayar, boşsa varsayılanı. */
     public static function footer(string $name, ?string $code = null): string
     {
         $code ??= Locales::current();
@@ -84,7 +84,7 @@ class Site
     /** Footer yazısının varsayılanı: sabit metnin o dildeki karşılığı (Dil Metinleri); tanıtım yazısında site açıklaması. */
     public static function footerDefault(string $name, string $code): string
     {
-        return $name === 'footer_about' ? self::localized('site_desc', null, $code) : (string) __(self::FOOTER[$name][1], [], $code);
+        return $name === 'footer_about' ? self::localized('site_desc', null, $code) : (string) __(self::FOOTER[$name], [], $code);
     }
 
 
@@ -115,6 +115,9 @@ class Site
         return Str::startsWith($value, '/') ? $value : '/'.$value;
     }
 
+
+    /** @var array<string, string>|null Medya kütüphanesindeki alt metinler: dosya => metin. */
+    protected static ?array $altMemo = null;
 
     /**
      * Görselin alt metni: önce bölümde yazılan, yoksa medya kütüphanesindeki (görsel her yerde aynı alt metinle gelir).

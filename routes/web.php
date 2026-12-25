@@ -126,6 +126,8 @@ Route::prefix('admin')
         Route::put('settings/general', [AdminSettingController::class, 'updateGeneral'])->name('settings.general.update');
         Route::get('settings/footer', [AdminSettingController::class, 'editFooter'])->name('settings.footer.edit');
         Route::put('settings/footer', [AdminSettingController::class, 'updateFooter'])->name('settings.footer.update');
+        Route::delete('settings/footer', [AdminSettingController::class, 'resetFooter'])->name('settings.footer.reset');
+        Route::post('settings/footer/preview', [AdminSettingController::class, 'previewFooter'])->name('settings.footer.preview');
         Route::get('settings/seo', [AdminSettingController::class, 'editSeo'])->name('settings.seo.edit');
         Route::put('settings/seo', [AdminSettingController::class, 'updateSeo'])->name('settings.seo.update');
         Route::get('settings/social-medias', [AdminSettingController::class, 'editSocialMedias'])->name('settings.socialmedias.edit');
