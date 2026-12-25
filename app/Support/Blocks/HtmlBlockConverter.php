@@ -2,6 +2,7 @@
 
 namespace App\Support\Blocks;
 
+use App\Support\ImageVariants;
 use App\Services\BlockService;
 use App\Support\Locales;
 use App\Support\Site;
@@ -67,7 +68,12 @@ class HtmlBlockConverter
             $new['hidden'] = true;
         }
 
-        $difference = $this->difference($root, HtmlNode::parse($this->service->renderBlock($new)));
+        ImageVariants::$responsive = false;
+        try {
+            $difference = $this->difference($root, HtmlNode::parse($this->service->renderBlock($new)));
+        } finally {
+            ImageVariants::$responsive = true;
+        }
         if ($difference !== null) {
             $this->reason = $type.': '.$difference;
 

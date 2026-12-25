@@ -172,6 +172,28 @@ class Locales
             ->all();
     }
 
+    /** Dilin yayında ana sayfası var mı? Yalnızca blogu olan dillerde (Fransızca, Rusça…) yoktur. */
+    public static function hasHome(?string $code = null): bool
+    {
+        return in_array($code ?? self::current(), self::published(), true);
+    }
+
+    /** Yalnızca blogu olan dilde menü, ürün ve iletişim bağlantılarının gittiği dil (İngilizce, yoksa temel dil); diğerlerinde kendisi. */
+    public static function fallback(?string $code = null): string
+    {
+        $code ??= self::current();
+
+        return self::hasHome($code) ? $code : (self::hasHome('en') ? 'en' : self::base());
+    }
+
+    /** Site haritası olan diller: ana sayfası ya da blog listesi yayında olanlar. */
+    public static function withContent(): array
+    {
+        $codes = Page::query()->whereIn('type', ['home', 'post_list'])->where('status', 'active')->pluck('language_code')->unique()->all();
+
+        return array_values(array_filter(self::all(), fn ($code) => in_array($code, $codes, true)));
+    }
+
     /** Panelde düzenlenen içerik dili (üst bardaki "İçerik dili" seçici). */
     public static function admin(): string
     {
@@ -210,14 +232,16 @@ class Locales
     /**
      * Ön yüzdeki dil seçici ve hreflang için: dil kodu => adres (yalnızca sitesi yayında olan diller).
      * Karşılığı yayında olmayan dillerde o dilin ana sayfası verilir ve exact=false olur (hreflang'e yazılmaz).
+     * Ana sayfası olmayan dil (yalnızca blog) sadece içeriğin o dilde karşılığı varsa listelenir.
      *
      * @return array<string, array{url: string, exact: bool}>
      */
     public static function alternates(?Model $item = null): array
     {
         $current = self::current();
-        $codes = array_values(array_filter(self::all(), fn ($code) => $code === $current || in_array($code, self::published(), true)));
         $versions = $item && ($item->language_connection_id ?? null) ? self::versions($item) : collect();
+        $codes = array_values(array_filter(self::all(), fn ($code) => $code === $current || self::hasHome($code)
+            || ($versions->has($code) && ($versions[$code]->status ?? 'active') === 'active')));
 
         $out = [];
         foreach ($codes as $code) {

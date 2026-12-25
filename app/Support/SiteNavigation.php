@@ -146,13 +146,13 @@ class SiteNavigation
     protected static array $products = [];
 
     /**
-     * Yayındaki ürün kategorileri ve ürünleri (sıralı), şu anki dilde.
+     * Yayındaki ürün kategorileri ve ürünleri (sıralı), şu anki dilde (yalnızca bloglu dilde İngilizceleri).
      *
      * @return \Illuminate\Support\Collection<int, \App\Models\ProductCategory>
      */
     public static function products(?string $lang = null): \Illuminate\Support\Collection
     {
-        $lang ??= Locales::current();
+        $lang ??= Locales::fallback();
 
         return static::$products[$lang] ??= \App\Models\ProductCategory::query()
             ->where('language_code', $lang)->where('status', 'active')
@@ -171,7 +171,7 @@ class SiteNavigation
      */
     public static function megaMenu(): array
     {
-        $lang = Locales::current();
+        $lang = Locales::fallback();
         if (isset(static::$mega[$lang])) {
             return static::$mega[$lang];
         }
@@ -213,7 +213,7 @@ class SiteNavigation
         $lang ??= Locales::current();
         $page = \App\Models\Page::query()->where('language_code', $lang)->where('type', 'product_list')->where('status', 'active')->first();
 
-        return $page ? Locales::url($page) : '';
+        return $page ? Locales::url($page) : (Locales::fallback($lang) !== $lang ? self::productsUrl(Locales::fallback($lang)) : '');
     }
 
     /** Test ve komutlar için hafızayı sıfırlar. */

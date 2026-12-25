@@ -36,6 +36,8 @@ Arayüz metinleri Türkçe yazılır `__('...')`; çevirileri **Ayarlar › Dil 
 
 **Blog yazısının dili:** `posts.language_code` yazının hangi dilin blogunda durduğudur; metin başka dildeyse `body_lang` girilir (`Post::inOwnLanguage()` / `inOtherLanguage()`). Panel listesi varsayılan olarak yalnızca kendi dilinde yazılanları gösterir, diğerleri "Yazı dili" süzgecindedir.
 
+**Yalnızca blogu olan diller:** fr, ru, hr (`blog-languages.json`) ana sayfasız, yalnızca `post_list` sayfasıyla açıktır. `Locales::hasHome()` yanlışsa menü, ürün ve iletişim bağlantıları `Locales::fallback()` diline (İngilizce) gider, `/fr` blog listesine 302 olur. `ForeignPosts` başka dilin blogundaki yazıyı kendi diline taşır, aynı metnin kopyalarını 301 ile birleştirir, çevirileri `language_connection_id` ile bağlar (seed ve `2026_12_25_100000` migration'ı).
+
 **Ürünler modülü:** `product_categories` + `products` (`App\Models\{ProductCategory,Product}`), panel `AdminProductCategoryController`, `AdminProductController` (liste, oluştur, düzenle, çoğalt, sil; yetki `AdminProductPolicy`). Ürün formunda yalnızca kayıt bilgileri vardır: ad, kısa ad, adres, kategori, sıra / durum, kart ve menü bilgileri (`cover_image_id`, kart metni, menü notu `245 kg · 9 m/dk` → kartlarda çip), SEO. Sayfada görünen her şey blok editöründedir; üst alan (görseller, YouTube videosu, özet, öne çıkan değerler, rozetler, broşür, not) sabit `product-hero` bloğudur (`Product::hero()`, `$product->summary` bu bloktan okunur), benzer ürünler `product-cards` bloğunda seçilir. Ürün sayfası şablonu `site/pages/product` yalnızca blokları ve mobil alt çubuğu çizer.
 **Görseller kütüphane kimliğiyle saklanır:** ürün / kategori görselleri ve blok editöründe seçilen her görsel `medias.id`'dir (`Site::media()` kimliği de yolu da çözer; elle girilen dış adres yol olarak kalır). Yolu kimliğe `App\Support\MediaLibrary` çevirir; formda tek görsel alanı `<x-admin.media.library-image>`.
 
@@ -51,6 +53,12 @@ Arayüz metinleri Türkçe yazılır `__('...')`; çevirileri **Ayarlar › Dil 
 **Sayfa tipleri** (`AdminPageController::TYPES`): `home`, `standard`, `product_list`, `post_list`, `not_found`. Özel tipler dil başına birer tanedir.
 
 **Diğer:** `App\Support\Site` (ayarlar, iletişim, WhatsApp, logolar, dil başına ayarlar `Site::LOCALIZED`), `SiteNavigation` (menüler, ürün menüsü), `PageCache` (ziyaretçi sayfa önbelleği, yalnızca production), `ImageVariants` (`/storage/v/{genişlik}/…` WebP sürümleri), `MediaProcessor` (yüklemede küçültme / küçük resim), site haritası `/sitemap.xml` + `/sitemap-{dil}.xml`. Silinen içerik **Çöp Kutusu**'na gider.
+
+**Yapılandırılmış veri (schema.org):** `App\Support\StructuredData` kayıttan üretir (firma, konum yolu, ürün, kategori, blog, SSS); şablona ya da kayda sabit JSON yazılmaz. Paneldeki `schema` alanı ektir: aynı tipte düğüm üretilenin yerine geçer, VideoObject düğümleri burada durur (videosu sayfada yoksa basılmaz). Yazının `datePublished` değeri `posts.published_at`'tir; tasarımla gelen yazılarda boştur (gerçek tarih bilinmiyor), panelde tarih değiştirilince dolar.
+
+**Görsel boyutları:** şablonda `<img>` için `ImageVariants::attributes($src, $sizes)` ya da `Ui::img(..., ['sizes' => ...])` `srcset` basar (`uploads` ve `site/img`; sürümler ilk istekte ya da `images:variants` ile üretilir). `src`'si JS ile değişen (ürün galerisinin ana görseli) ve aynı dosyayı video posteri olarak da kullanan görsele `srcset` verilmez. Galeri penceresi özgün görseli `js/gallery-full.js` ile açar. `HtmlBlockConverter` karşılaştırırken `srcset`'i kapatır.
+
+**Tek alan adı:** `RedirectToCanonicalHost` www'li / www'suz adresi `APP_URL`'dekine 301 yönlendirir.
 
 **Adres değişimi:** sayfa, ürün, kategori ya da yazının adresi panelden değişince eski adres `Redirect::moved()` ile 301 olur; yeni içerik açılırken o adresteki eski yönlendirme `Redirect::release()` ile kalkar. **404 / 403 / 419 / 429:** dilin kendi 404 sayfası yoksa Türkçe sayfa o dilin metinleriyle (`lang/{dil}.json`) çizilir; diğerleri `site/pages/error`.
 

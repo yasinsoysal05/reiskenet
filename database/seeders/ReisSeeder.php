@@ -16,8 +16,10 @@ use App\Models\Translation;
 use App\Models\User;
 use App\Support\Blocks\ProductHero;
 use App\Support\Locales;
+use App\Support\ForeignPosts;
 use App\Support\MediaLibrary;
 use App\Support\PageCache;
+use App\Support\StructuredData;
 use App\Support\TranslationKeys;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
@@ -70,6 +72,7 @@ class ReisSeeder extends Seeder
         Artisan::call('blocks:convert-html', ['--no-backup' => true]);
         $this->command?->line(trim(Artisan::output()));
         $this->blockImages();
+        (new ForeignPosts)->run(); // yabancı dildeki yazılar kendi dillerinin bloguna
         PageCache::flush();
     }
 
@@ -155,7 +158,7 @@ class ReisSeeder extends Seeder
                 'blocks' => [],
                 'meta_title' => $row['meta_title'] ?: null,
                 'meta_description' => $row['meta_description'] ?: null,
-                'schema' => $row['schema'] ?: null,
+                'schema' => StructuredData::withoutGenerated($row['schema']),
                 'status' => 'active',
                 'order' => (int) $row['order'],
                 'user_id' => $this->userId,
@@ -187,7 +190,7 @@ class ReisSeeder extends Seeder
                 'blocks' => [],
                 'meta_title' => $row['meta_title'] ?: null,
                 'meta_description' => $row['meta_description'] ?: null,
-                'schema' => $row['schema'] ?: null,
+                'schema' => StructuredData::withoutGenerated($row['schema']),
                 'status' => 'active',
                 'show_in_menu' => true,
                 'order' => (int) $row['order'],
@@ -269,7 +272,7 @@ class ReisSeeder extends Seeder
                 'title' => $row['title'],
                 'type' => $type,
                 'blocks' => $this->blocks($row['blocks'], $row['lang']),
-                'schema' => $row['schema'] ?: null,
+                'schema' => StructuredData::withoutGenerated($row['schema']),
                 'status' => 'active',
                 'show_in_menu' => 0,
                 'order' => ++$order,

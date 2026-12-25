@@ -10,7 +10,7 @@
 </div>
 <div class="mdls">
 @foreach ($items as $i => $m)
-<article class="mdl{{ $i === 0 ? ' is-active' : '' }}">{!! Ui::img($m['image'] ?? '', $m['image_alt'] ?? '', ['class' => 'm-img']) !!}
+<article class="mdl{{ $i === 0 ? ' is-active' : '' }}">{!! Ui::img($m['image'] ?? '', $m['image_alt'] ?? '', ['class' => 'm-img', 'sizes' => '(min-width: 1000px) 563px, 221px']) !!}
 @if ($m['kicker'] ?? '')<p class="mdl__k">{{ $m['kicker'] }}</p>@endif<h3>{{ $m['title'] }}</h3>
 @if ($m['text'] ?? '')<p>{!! Ui::text($m['text']) !!}</p>@endif
 @if ($specs = Ui::items($m['specs'] ?? [], 'label', 'value'))<dl class="spec">@foreach ($specs as $s)<div><dt>{{ $s['label'] ?? '' }}</dt><dd>{{ $s['value'] ?? '' }}@if ($s['unit'] ?? '')<small>{{ $s['unit'] }}</small>@endif</dd></div>@endforeach</dl>@endif

@@ -1,7 +1,7 @@
 @php use App\Support\Blocks\Ui; @endphp
 @php $specs = Ui::items($d['specs'], 'label', 'value'); $n = count($specs); @endphp
 <section {!! Ui::section($d, $block, 'page-head '.($d['background_image'] ? 'page-head--cine' : 'page-head--simple'.($d['image'] ? ' has-media' : '')), false) !!}>
-@if ($d['background_image'])<div aria-hidden="true" class="ph__bg">{!! Ui::img($d['background_image'], '', ['high' => true]) !!}</div>@endif
+@if ($d['background_image'])<div aria-hidden="true" class="ph__bg">{!! Ui::img($d['background_image'], '', ['high' => true, 'sizes' => '100vw']) !!}</div>@endif
 @if ($d['ghost'])<span aria-hidden="true" class="ph__ghost">{{ $d['ghost'] }}</span>@endif
 <div class="container">
 @include('site.partials.breadcrumb')

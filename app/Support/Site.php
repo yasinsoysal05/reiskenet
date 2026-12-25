@@ -280,7 +280,7 @@ class Site
         return $value === '' || preg_match('/<(script|style|link|meta|noscript|!--)/i', $value) ? $value : "<{$tag}>\n{$value}\n</{$tag}>";
     }
 
-    /** Dilin yayındaki iletişim sayfası; yoksa boş. */
+    /** Dilin yayındaki iletişim sayfası (yalnızca bloglu dilde İngilizcesi); yoksa boş. */
     public static function contactUrl(?string $lang = null): string
     {
         static $urls = [];
@@ -290,8 +290,16 @@ class Site
             $page = \App\Models\Page::query()->where('language_code', $lang)->where('status', 'active')
                 ->whereHas('pageslug', fn ($q) => $q->whereIn('url', ['iletisim', 'contact', 'kontakt']))->first();
 
-            return $page ? Locales::url($page) : '';
+            return $page ? Locales::url($page) : (Locales::fallback($lang) !== $lang ? self::contactUrl(Locales::fallback($lang)) : '');
         })();
+    }
+
+    /** Dilin yayındaki blog listesi; yoksa boş. */
+    public static function blogUrl(?string $lang = null): string
+    {
+        $page = \App\Models\Page::query()->where('type', 'post_list')->where('language_code', $lang ?? Locales::current())->where('status', 'active')->first();
+
+        return $page ? Locales::url($page) : '';
     }
 
     /** "Bilgi alın" bağlantısı: sayfada bilgi formu varsa ona iner, yoksa iletişim sayfasına gider. */

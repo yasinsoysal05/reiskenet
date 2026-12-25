@@ -7,13 +7,13 @@ use Illuminate\Console\Command;
 use Symfony\Component\Finder\Finder;
 
 /**
- * Bütün ağır görseller (≥ 60 KB jpg / png / webp) için küçültülmüş WebP sürümlerini önceden üretir; böylece hiçbir ziyaretçi
+ * Sitedeki görseller (≥ 12 KB jpg / png / webp; yüklenenler ve tasarımın site/img klasörü) için küçültülmüş WebP sürümlerini önceden üretir; böylece hiçbir ziyaretçi
  * "sürüm hazır değil" durumuna (özgün büyük dosyaya yönlendirilme) denk gelmez. Yeni dosyalar önce; kesilebilir, yeniden çalıştırılabilir.
  * Sunucuda düşük öncelikle çalıştırın: `nice -n 19 php artisan images:variants`.
  */
 class BuildImageVariants extends Command
 {
-    protected $signature = 'images:variants {--genislik=640,1000 : Üretilecek genişlikler (virgülle)} {--sure=0 : En çok kaç dakika çalışsın (0 = sınırsız)} {--bekle=20 : Dosyalar arası bekleme (ms)} {--sinir=0 : En çok kaç dosya (0 = hepsi)} {--klasor=uploads : Taranacak klasör (storage/app/public altında, `uploads/…`)}';
+    protected $signature = 'images:variants {--genislik=160,320,480,640,800,1000,1600 : Üretilecek genişlikler (virgülle)} {--sure=0 : En çok kaç dakika çalışsın (0 = sınırsız)} {--bekle=20 : Dosyalar arası bekleme (ms)} {--sinir=0 : En çok kaç dosya (0 = hepsi)} {--klasor=uploads : Taranacak yükleme klasörü (`uploads/…`); varsayılanda site/img de taranır}';
 
     protected $description = 'Ağır görseller için küçültülmüş WebP sürümlerini önceden üretir';
 
@@ -26,10 +26,9 @@ class BuildImageVariants extends Command
 
         $folder = trim((string) $this->option('klasor'), '/');
         abort_unless($folder === 'uploads' || str_starts_with($folder, 'uploads/'), 1, 'Klasör uploads/ altında olmalı.');
-        $root = storage_path('app/public/'.$folder);
-        $base = storage_path('app/public/');
+        $roots = array_filter([ImageVariants::source($folder), $folder === 'uploads' ? ImageVariants::source('site/img') : null], 'is_dir');
         $files = [];
-        foreach ((new Finder)->files()->in($root)->name('/\.(jpe?g|png|webp)$/i')->exclude('thumbs')->size('>= 60K') as $file) {
+        foreach ((new Finder)->files()->in($roots)->name('/\.(jpe?g|png|webp)$/i')->exclude('thumbs')->size('>= 12K') as $file) {
             $files[$file->getMTime().'|'.$file->getPathname()] = $file->getPathname();
         }
         krsort($files); // en yeni dosyalar önce
@@ -44,8 +43,12 @@ class BuildImageVariants extends Command
             if ($limit && ($made + $failed) >= $limit) {
                 break;
             }
-            $relative = ltrim(substr($path, strlen($base)), '/');
+            $relative = ltrim(str_replace([storage_path('app/public'), public_path()], '', $path), '/');
+            [$original] = ImageVariants::info($relative);
             foreach ($widths as $width) {
+                if ($original > 0 && $width > $original * .9) {
+                    continue; // şablonlar özgünden büyük sürüm istemez
+                }
                 if (is_file(ImageVariants::path($width, $relative))) {
                     $skipped++;
 

@@ -20,6 +20,7 @@ class Post extends Model
 
   protected $casts = [
     'blocks' => 'array',
+    'published_at' => 'datetime',
   ];
 
   public function user()

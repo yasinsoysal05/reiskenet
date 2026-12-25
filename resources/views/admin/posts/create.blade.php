@@ -81,7 +81,7 @@
                                     </div>
                                     {{-- Kartlarda görünen tarih --}}
                                     <div class="form-group col-md-6">
-                                        <label class="form-label" for="published_at">Yayın tarihi</label>
+                                        <label class="form-label" for="published_at">Yayın tarihi <small class="text-muted">(Google'a bildirilir)</small></label>
                                         <input id="published_at" type="datetime-local" name="published_at" class="form-control"
                                             value="{{ old('published_at', isset($post) && $post->created_at ? $post->created_at->format('Y-m-d\\TH:i') : now()->format('Y-m-d\\TH:i')) }}">
                                     </div>

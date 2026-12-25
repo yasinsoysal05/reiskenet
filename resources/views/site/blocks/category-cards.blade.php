@@ -13,7 +13,7 @@
 @if ($chips = Ui::lines($c['chips'] ?? []))<ul class="cchips">@foreach ($chips as $chip)<li>{{ $chip }}</li>@endforeach</ul>@endif
 @if (($c['link_label'] ?? '') && ($c['url'] ?? ''))<a class="go" {!! Ui::href($c['url']) !!}><span>{{ $c['link_label'] }}</span><i>{!! Ui::icon('arrow') !!}</i></a>@endif
 </div>
-@if ($c['image'] ?? '')<div class="cat__img">{!! Ui::img($c['image'], $c['image_alt'] ?? '') !!}</div>@endif
+@if ($c['image'] ?? '')<div class="cat__img">{!! Ui::img($c['image'], $c['image_alt'] ?? '', ['sizes' => $i === 0 ? '(min-width: 700px) 560px, 304px' : '221px']) !!}</div>@endif
 </article>
 @endforeach
 </div>
