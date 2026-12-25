@@ -31,7 +31,7 @@ class ForeignPosts
 
     public int $merged = 0;
 
-    /** @var array<string, int> açılamadığı için yazıları taşınmayan diller (kod => yazı sayısı) */
+    /** @var array<string, int> kapalı olduğu için yazıları taşınmayan diller (kod => yazı sayısı) */
     public array $skipped = [];
 
     public function __construct()
@@ -106,21 +106,16 @@ class ForeignPosts
         return Page::query()->where('language_code', $code)->where('status', 'active')->when($type, fn ($query) => $query->where('type', $type))->exists();
     }
 
-    /**
-     * Dil yoksa eklenir. Panelde içeriksiz duran (ör. eklenip kapatılmış) dil de blogla açılır; yayında sayfası olan kapalı dil açılmaz,
-     * yoksa kapatılan sayfalar da yayına girerdi.
-     */
+    /** Dil yoksa eklenir, açık ama içeriksizse blogu eklenir. Panelden kapatılmış dil açılmaz: yazıları bulundukları blogda kalır. */
     private function addLanguage(string $code): bool
     {
         $info = collect($this->data['languages'])->firstWhere('code', $code);
         $language = Language::query()->where('language_code', $code)->first();
-        if (! $info || (! $language && Language::query()->where('prefix', $code)->exists()) || ($language && ! $language->is_active && $this->hasPage($code))) {
+        if (! $info || ($language && ! $language->is_active) || (! $language && Language::query()->where('prefix', $code)->exists())) {
             return false;
         }
 
-        if ($language) {
-            $language->forceFill(['is_active' => true])->save();
-        } else {
+        if (! $language) {
             (new Language)->forceFill([
                 'language_code' => $code, 'prefix' => $code, 'title' => $info['title'], 'locale' => $info['locale'], 'flag' => $code,
                 'base' => false, 'is_active' => true, 'order' => (int) Language::max('order') + 1,

@@ -6,8 +6,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Yabancı dildeki yazılar yeniden denenir: 2026_12_25_100000, panelde kapalı duran bir dilin (ör. Fransızca) yazılarını taşımadan
- * bırakıyordu. Taşınacak yazı yoksa bir şey yapmaz.
+ * Yabancı dildeki yazılar yeniden denenir: 2026_12_25_100000, panelde açık duran ama blogu olmayan dilin blog sayfasını eklemiyordu.
+ * Panelden kapatılmış dil açılmaz, yazıları olduğu yerde kalır.
  */
 return new class extends Migration
 {
@@ -20,7 +20,7 @@ return new class extends Migration
         PageCache::flush();
         echo "  {$foreign->moved} yazı kendi diline taşındı, {$foreign->merged} kopya yönlendirildi.".PHP_EOL;
         foreach ($foreign->skipped as $lang => $count) {
-            echo "  {$count} yazı taşınmadı: \"{$lang}\" dili kapalı ve yayında sayfaları var ya da tanımlı değil.".PHP_EOL;
+            echo "  {$count} yazı taşınmadı: \"{$lang}\" dili kapalı ya da tanımlı değil.".PHP_EOL;
         }
     }
 
