@@ -18,6 +18,7 @@ use App\Support\Blocks\ProductHero;
 use App\Support\Locales;
 use App\Support\ForeignPosts;
 use App\Support\MediaLibrary;
+use App\Support\OldSitePosts;
 use App\Support\PageCache;
 use App\Support\StructuredData;
 use App\Support\TranslationKeys;
@@ -73,6 +74,7 @@ class ReisSeeder extends Seeder
         $this->command?->line(trim(Artisan::output()));
         $this->blockImages();
         (new ForeignPosts)->run(); // yabancı dildeki yazılar kendi dillerinin bloguna
+        OldSitePosts::run(); // eski sitede sonradan yayımlanan yazılar
         PageCache::flush();
     }
 
