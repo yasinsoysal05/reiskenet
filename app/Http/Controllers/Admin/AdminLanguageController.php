@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Language;
 use App\Models\Page;
 use App\Models\Path;
+use App\Models\Post;
+use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\Setting;
 use App\Support\Locales;
 use App\Support\PageCache;
@@ -96,8 +99,10 @@ class AdminLanguageController extends Controller
         if ($language->base) {
             return back()->with('error', 'Temel dil silinemez.');
         }
-        if (Page::query()->where('language_code', $language->language_code)->exists()) {
-            return back()->with('error', 'Bu dilde sayfalar var. Dili silmek yerine "Kapalı" yapın ya da önce o dildeki içerikleri silin.');
+        $hasContent = collect([Page::class, Post::class, Product::class, ProductCategory::class])
+            ->contains(fn (string $model) => $model::query()->where('language_code', $language->language_code)->exists());
+        if ($hasContent) {
+            return back()->with('error', 'Bu dilde içerik (sayfa, ürün ya da yazı) var. Dili silmek yerine "Kapalı" yapın ya da önce o dildeki içerikleri silin.');
         }
         Path::query()->where('language_code', $language->language_code)->delete();
         $language->delete();
@@ -123,9 +128,9 @@ class AdminLanguageController extends Controller
 
         $data['is_active'] = $request->boolean('is_active');
         $data['order'] = (int) ($data['order'] ?? 0);
-        $data['locale'] = $data['locale'] ?: (($data['language_code'] ?? $language?->language_code).'_'.strtoupper((string) ($data['language_code'] ?? $language?->language_code)));
+        $data['locale'] = ($data['locale'] ?? '') ?: (($data['language_code'] ?? $language?->language_code).'_'.strtoupper((string) ($data['language_code'] ?? $language?->language_code)));
         if (! $language) {
-            $data['flag'] = $data['flag'] ?: $data['language_code'];
+            $data['flag'] = ($data['flag'] ?? '') ?: $data['language_code'];
         }
 
         return array_filter($data, fn ($v) => $v !== null);

@@ -31,7 +31,7 @@ class AdminBlockController extends Controller
     public function upload(Request $request): JsonResponse
     {
         $request->validate([
-            'file' => 'required|file|max:51200|mimes:jpg,jpeg,png,webp,gif,svg,mp4,webm,pdf,mp3,m4a,ogg,wav',
+            'file' => 'required|file|max:51200|mimes:'.implode(',', MediaProcessor::UPLOAD_TYPES),
         ], [], ['file' => 'Dosya']);
 
         $file = $request->file('file');

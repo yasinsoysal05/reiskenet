@@ -18,7 +18,7 @@
     $alternates = $alternates ?? Locales::alternates();
     $base = rtrim(config('app.url'), '/');
     $abs = fn ($url) => $url === '' ? '' : (preg_match('#^https?://#', $url) ? $url : $base.'/'.ltrim($url, '/'));
-    $noindex = ! empty($meta['noindex']) || config('app.noindex') || ! Site::setting('site_indexing', true);
+    $noindex = ! empty($meta['noindex']) || ! \App\Helpers\SeoHelper::isIndexingEnabled();
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $lang }}">
@@ -34,6 +34,7 @@
 @if ($alt['exact'])<link rel="alternate" hreflang="{{ $code }}" href="{{ $abs($alt['url']) }}">@endif
 @endforeach
 @if (($alternates[Locales::base()]['exact'] ?? false))<link rel="alternate" hreflang="x-default" href="{{ $abs($alternates[Locales::base()]['url']) }}">@endif
+@if (! empty($meta['keywords']))<meta name="keywords" content="{{ $meta['keywords'] }}">@endif
 <link rel="icon" type="image/png" sizes="64x64" href="/site/logo/favicon-64.png">
 <link rel="apple-touch-icon" href="/site/logo/favicon-180.png">
 <meta property="og:type" content="{{ $meta['og_type'] ?? 'website' }}">
@@ -62,8 +63,8 @@
 {!! $meta['schema'] !!}
 </script>
 @endif
-{!! Site::setting('import_css') !!}
-{!! Site::setting('site_gtag') !!}
+{!! Site::customCode('import_css', 'style') !!}
+{!! Site::googleTag() !!}
 </head>
 <body @if (! empty($bodyClass)) class="{{ $bodyClass }}" @endif>
 <a class="skip" href="#icerik">{{ __('İçeriğe geç') }}</a>
@@ -111,7 +112,7 @@
     <div class="container mnav__foot">
       @if ($contact['phone'])<a href="{{ $contact['phone_href'] }}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{ $contact['phone'] }}</a>@endif
       @if ($contact['email'])<a href="mailto:{{ $contact['email'] }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{{ $contact['email'] }}</a>@endif
-      @if ($contact['address_short'])<a href="{{ Site::localized('contact_url') ?: '#iletisim' }}"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ $contact['address_short'] }}</a>@endif
+      @if ($contact['address_short'])<a href="{{ Site::contactHref($blocks ?? []) }}"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ $contact['address_short'] }}</a>@endif
       @include('site.partials.social', ['variant' => 'm'])
     </div>
   </div>
@@ -144,6 +145,6 @@
 @unless ($home)<script src="/site/js/inner.js?v={{ @filemtime(public_path('site/js/inner.js')) }}"></script>@endunless
 @foreach (array_unique($scripts ?? []) as $js)<script src="/site/js/{{ $js }}.js?v={{ @filemtime(public_path('site/js/'.$js.'.js')) }}"></script>@endforeach
 @stack('scripts')
-{!! Site::setting('import_javascript') !!}
+{!! Site::customCode('import_javascript', 'script') !!}
 </body>
 </html>

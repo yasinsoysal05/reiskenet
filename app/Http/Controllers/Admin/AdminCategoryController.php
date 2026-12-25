@@ -292,6 +292,8 @@ class AdminCategoryController extends Controller
 
   public function createVersion(Request $request, Category $category): \Illuminate\Http\JsonResponse
   {
+    $this->authorize('update', $category);
+
     try {
       $description = $request->input('description', 'Otomatik yedek');
       
@@ -330,6 +332,8 @@ class AdminCategoryController extends Controller
 
   public function restoreVersion(Request $request, Category $category): \Illuminate\Http\JsonResponse
   {
+    $this->authorize('update', $category);
+
     try {
       $versionId = $request->input('version_id');
       $version = CategoryVersion::findOrFail($versionId);
@@ -363,6 +367,8 @@ class AdminCategoryController extends Controller
 
   public function getVersions(Category $category): \Illuminate\Http\JsonResponse
   {
+    $this->authorize('update', $category);
+
     try {
       $versions = $category->versions()->orderBy('created_at', 'desc')->get();
       
@@ -390,6 +396,8 @@ class AdminCategoryController extends Controller
    */
   public function deleteVersion(Request $request, Category $category): \Illuminate\Http\JsonResponse
   {
+    $this->authorize('update', $category);
+
     try {
       $version = $category->versions()->find($request->input('version_id'));
 
@@ -414,6 +422,8 @@ class AdminCategoryController extends Controller
 
   public function compareVersions(Request $request, Category $category): \Illuminate\Http\JsonResponse
   {
+    $this->authorize('update', $category);
+
     try {
       $version1 = $category->versions()->find($request->input('version1_id'));
       $version2 = $category->versions()->find($request->input('version2_id'));

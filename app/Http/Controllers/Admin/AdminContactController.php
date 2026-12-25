@@ -28,6 +28,7 @@ class AdminContactController extends Controller
 
   public function show(Contact $contact)
   {
+    $this->authorize('view', $contact);
     if ($contact->read_at === null) {
       $contact->forceFill(['read_at' => now()])->saveQuietly(); // ilk açılışta okundu işaretlenir
     }
@@ -84,9 +85,9 @@ class AdminContactController extends Controller
         $data = str_replace(["\r\n", "\r", "\n"], ' ', $data);
         $data = preg_replace('/\s+/', ' ', $data);
         $data = trim($data);
-        $data = str_replace('"', '""', $data);
 
-        return $data;
+        // "=", "@" gibi başlayan değerleri Excel formül sayar; ziyaretçinin yazdığı metin formül olarak çalışmasın (telefon hariç).
+        return preg_match('/^[=+\-@]/', $data) && ! preg_match('/^\+?[\d\s().\/-]+$/', $data) ? "'".$data : $data;
       };
 
       $headerRow = [

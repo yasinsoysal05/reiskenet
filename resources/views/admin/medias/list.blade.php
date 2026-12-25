@@ -4,6 +4,7 @@
 @section('title', __('admin.Media'))
 
 @section('page-style')
+    <link rel="stylesheet" href="{{ asset('assets/css/block-editor.css') }}?v={{ @filemtime(public_path('assets/css/block-editor.css')) }}">
     <link rel="stylesheet" href="{{ asset('assets/css/be-media.css') }}?v={{ @filemtime(public_path('assets/css/be-media.css')) }}">
     <link rel="stylesheet" href="{{ asset('assets/css/admin-medias.css') }}?v={{ @filemtime(public_path('assets/css/admin-medias.css')) }}">
 @endsection

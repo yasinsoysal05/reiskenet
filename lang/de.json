@@ -1,1 +1,14 @@
-{}
+{
+    "Sayfa bulunamadı": "Seite nicht gefunden",
+    "Hata 404": "Fehler 404",
+    "Aradığınız sayfa taşınmış ya da kaldırılmış olabilir.": "Die gesuchte Seite wurde möglicherweise verschoben oder entfernt.",
+    "Ana sayfaya dön": "Zur Startseite",
+    "Ürünleri inceleyin": "Produkte ansehen",
+    "Erişim izniniz yok": "Zugriff verweigert",
+    "Bu sayfayı görüntülemek için yetkiniz bulunmuyor.": "Sie sind nicht berechtigt, diese Seite anzuzeigen.",
+    "Oturum süresi doldu": "Sitzung abgelaufen",
+    "Güvenliğiniz için oturum süresi doldu. Sayfayı yenileyip tekrar deneyin.": "Ihre Sitzung ist aus Sicherheitsgründen abgelaufen. Bitte laden Sie die Seite neu und versuchen Sie es erneut.",
+    "Çok fazla istek": "Zu viele Anfragen",
+    "Kısa sürede çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.": "In kurzer Zeit wurden zu viele Anfragen gesendet. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
+    "Hata :code": "Fehler :code"
+}

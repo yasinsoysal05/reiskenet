@@ -63,9 +63,13 @@ class AdminTranslationController extends Controller
         $codes = Locales::all();
         $rows = (array) $request->input('rows', []);
 
-        DB::transaction(function () use ($rows, $codes) {
+        // Form, anahtarın sonundaki boşluğu kırpar ("Görsel "): gerçek anahtar listeden bulunur.
+        $spaced = collect(TranslationKeys::all())->filter(fn ($key) => $key !== trim($key))->keyBy(fn ($key) => trim($key));
+
+        DB::transaction(function () use ($rows, $codes, $spaced) {
             foreach ($rows as $row) {
                 $key = (string) ($row['key'] ?? '');
+                $key = $spaced[$key] ?? $key;
                 if ($key === '' || mb_strlen($key) > 500) {
                     continue;
                 }
@@ -77,7 +81,7 @@ class AdminTranslationController extends Controller
                     if ($value === '') {
                         Translation::query()->where('key', $key)->where('language_code', $code)->delete();
                     } else {
-                        Translation::query()->updateOrCreate(['key' => $key, 'language_code' => $code], ['value' => $value, 'group' => 'site']);
+                        Translation::query()->updateOrCreate(['key' => $key, 'language_code' => $code], ['value' => DatabaseTranslationLoader::withTrailingSpace($key, $value), 'group' => 'site']);
                     }
                 }
             }

@@ -52,7 +52,7 @@ class AdminPageController extends Controller
 
     $known = $all->pluck('id')->flip();
     $byParent = $all->groupBy(fn (Page $p) => $p->parent_id && isset($known[$p->parent_id]) ? $p->parent_id : 0);
-    $prefix = Locales::isBase($lang) ? '' : '/'.$lang;
+    $prefix = rtrim(Locales::home($lang), '/'); // "", "/en", "/ger"
     $otherLangs = array_values(array_filter(Locales::all(), fn ($code) => $code !== $lang));
 
     $build = function ($parentId, string $parentPath, int $depth) use (&$build, $byParent, $versions, $prefix, $otherLangs): array {
@@ -251,6 +251,7 @@ class AdminPageController extends Controller
     $page->pageslug_id = $this->createSlugFor('Pageslug', $page, $page->singleVariable, $request->input('permalink'));
     $page->saveQuietly();
     static::assignToSlug('Pageslug', $page->pageslug_id, $page->id);
+    Redirect::release(Locales::url($page));
 
     return redirect()->to(route('pages.index').'#p'.$page->id)->with('success', __('admin.PageCreated'));
   }
@@ -272,7 +273,7 @@ class AdminPageController extends Controller
     $page->type = $request->input('template', $page->type);
     $this->fill($page, $request, $blocks);
     $page->meta_id = $this->saveMetaFor($page, $request);
-    if ($page->type !== 'home') {
+    if (! in_array($page->type, ['home', 'not_found'], true)) {
       $this->changeSlugFor('Pageslug', $page, $page->singleVariable, $page->pageslug_id, $request->input('permalink'));
     }
     $page->save();
@@ -311,8 +312,7 @@ class AdminPageController extends Controller
       if ($new === null || $new === $old) {
         continue;
       }
-      Redirect::query()->where('url', $new)->delete(); // eski bir yönlendirme yeni adresi geri çevirmesin (döngü olmasın)
-      Redirect::query()->updateOrCreate(['url' => $old], ['redirect_url' => $new]);
+      Redirect::moved($old, $new);
       $count++;
     }
 
@@ -404,11 +404,11 @@ class AdminPageController extends Controller
   protected function presetBlocks(string $type, BlockService $blocks, bool $inSection = false): array
   {
     $types = match ($type) {
-      'post_list' => ['blog-list'],
-      'product_list' => ['html', 'product-cards', 'contact-form'],
-      'home' => ['html', 'product-cards', 'blog-latest', 'contact-form'],
-      'not_found' => ['html'],
-      default => ['html', 'rich-text'],
+      'post_list' => ['page-header', 'blog-list'],
+      'product_list' => ['page-header', 'product-cards', 'contact-form'],
+      'home' => ['home-hero', 'product-cards', 'blog-latest', 'contact-form'],
+      'not_found' => ['page-header'],
+      default => ['page-header', 'rich-text'],
     };
 
     return array_map(fn ($t) => is_array($t) ? $blocks->createBlock($t[0], $t[1]) : $blocks->createBlock($t), $types);
@@ -416,6 +416,8 @@ class AdminPageController extends Controller
 
   public function createVersion(Request $request, Page $page): \Illuminate\Http\JsonResponse
   {
+    $this->authorize('update', $page);
+
     try {
       $description = $request->input('description', 'Otomatik yedek');
       
@@ -454,6 +456,8 @@ class AdminPageController extends Controller
 
   public function getVersions(Page $page): \Illuminate\Http\JsonResponse
   {
+    $this->authorize('update', $page);
+
     try {
       $versions = $page->versions()->orderBy('created_at', 'desc')->get();
 
@@ -471,6 +475,8 @@ class AdminPageController extends Controller
 
   public function restoreVersion(Request $request, Page $page): \Illuminate\Http\JsonResponse
   {
+    $this->authorize('update', $page);
+
     try {
       $versionId = $request->input('version_id');
 
@@ -495,6 +501,8 @@ class AdminPageController extends Controller
 
   public function deleteVersion(Request $request, Page $page): \Illuminate\Http\JsonResponse
   {
+    $this->authorize('update', $page);
+
     try {
       $versionId = $request->input('version_id');
       $version = $page->versions()->find($versionId);
@@ -530,6 +538,8 @@ class AdminPageController extends Controller
 
   public function compareVersions(Request $request, Page $page): \Illuminate\Http\JsonResponse
   {
+    $this->authorize('update', $page);
+
     try {
       $version1Id = $request->input('version1_id');
       $version2Id = $request->input('version2_id');

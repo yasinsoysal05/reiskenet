@@ -8,6 +8,7 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Support\LanguageVersions;
 use App\Support\Locales;
 use App\Support\Site;
 use Illuminate\Database\Eloquent\Model;
@@ -124,12 +125,10 @@ class SiteController extends Controller
         $related = $same->slice($k)->concat($same->slice(0, $k))->take(3)->values();
 
         $list = Page::query()->where('type', 'post_list')->where('language_code', $post->language_code)->where('status', 'active')->first();
-        $contact = Page::query()->where('language_code', $post->language_code)->where('status', 'active')
-            ->whereHas('pageslug', fn ($q) => $q->whereIn('url', ['iletisim', 'contact', 'kontakt']))->first();
 
         $meta = $this->meta($post, $post->title);
         $meta['og_type'] = 'article';
-        $meta['og_image'] = $meta['og_image'] ?: $post->heroUrl();
+        $meta['og_image'] = $meta['og_image'] ?: $post->heroUrl() ?: Site::media(Site::setting('site_default_meta_image'));
 
         return response()->view('site.pages.post', [
             'post' => $post,
@@ -137,7 +136,7 @@ class SiteController extends Controller
             'next' => $next,
             'related' => $related,
             'listUrl' => $list ? Locales::url($list) : null,
-            'contactUrl' => $contact ? Locales::url($contact) : '',
+            'contactUrl' => Site::contactUrl($post->language_code),
             'meta' => $meta,
             'alternates' => Locales::alternates($post),
         ]);
@@ -153,11 +152,21 @@ class SiteController extends Controller
         if (! $page) {
             abort(404);
         }
-        $meta = $this->meta($page, $page->title);
+        $blocks = $page->blocks;
+        $title = $page->title;
+        if ($page->language_code !== $lang) {
+            // Dilin kendi 404 sayfası yoksa temel dilinki çizilir: hazır metinler o dilde (Dil Metinleri), bağlantılar o dilin sayfalarına.
+            $blocks = app(LanguageVersions::class)->translateLinks($blocks ?? [], $page->language_code, $lang);
+            $title = __($title);
+        }
+        $meta = $this->meta($page, $title);
         $meta['canonical'] = '';
+        if ($page->language_code !== $lang) {
+            $meta = ['title' => $title.' | '.Site::name(), 'description' => '', 'keywords' => '', 'schema' => ''] + $meta;
+        }
 
         return response()->view('site.pages.page', [
-            'blocks' => $page->blocks,
+            'blocks' => $blocks,
             'ctx' => ['page' => $page, 'lang' => $lang],
             'meta' => $meta + ['noindex' => true],
             'alternates' => [],
@@ -197,12 +206,19 @@ class SiteController extends Controller
         $siteName = Site::name();
         $seoTitle = '';
         $description = '';
+        $keywords = '';
         if (isset($item->meta_id) && $item->meta_id && ($row = Meta::find($item->meta_id))) {
             $seoTitle = trim((string) $row->title);
             $description = trim((string) $row->description);
+            $keywords = trim((string) $row->keywords);
         } elseif ($item instanceof Product || $item instanceof ProductCategory) {
             $seoTitle = trim((string) $item->meta_title);
             $description = trim((string) $item->meta_description);
+        }
+        // Ayarlar › SEO varsayılanları tek dildedir: temel dilde kullanılır, diğer dillerde o dilin site açıklaması geçerlidir.
+        $default = fn (string $name) => Locales::isBase($item->language_code) ? trim((string) Site::setting('site_default_meta_'.$name, '')) : '';
+        if ($seoTitle === '' && ($isHome || ! $title)) {
+            $seoTitle = $default('title');
         }
         if ($seoTitle === '') {
             $seoTitle = $isHome || ! $title ? $siteName : $title.' | '.$siteName;
@@ -211,14 +227,16 @@ class SiteController extends Controller
             $description = trim(strip_tags((string) ($item->summary ?? '')));
         }
         if ($description === '') {
-            $description = (string) Site::localized('site_desc', '');
+            $description = $default('description') ?: (string) Site::localized('site_desc', '');
         }
 
-        $image = Site::media($item->banner_image_id ?? null) ?: Site::media($item->cover_image_id ?? null);
+        $image = Site::media($item->banner_image_id ?? null) ?: Site::media($item->cover_image_id ?? null)
+            ?: ($item instanceof Post ? '' : Site::media(Site::setting('site_default_meta_image')));
 
         return [
             'title' => $seoTitle,
             'description' => \Illuminate\Support\Str::limit($description, 300, ''),
+            'keywords' => $keywords ?: $default('keywords'),
             'og_image' => $image,
             'canonical' => $isHome ? Locales::home($item->language_code) : Locales::url($item),
             'schema' => trim((string) ($item->schema ?? '')),

@@ -39,4 +39,14 @@ class AdminMediaPolicy
     {
         return true;
     }
+
+    public function update(User $user, Media $media)
+    {
+        return $user->id === $media->user_id;
+    }
+
+    public function delete(User $user, Media $media)
+    {
+        return $user->id === $media->user_id;
+    }
 }

@@ -42,11 +42,21 @@ class DatabaseTranslationLoader extends FileLoader
                     ->whereNotNull('value')
                     ->where('value', '!=', '')
                     ->pluck('value', 'key')
+                    ->map(fn ($value, $key) => self::withTrailingSpace((string) $key, (string) $value))
                     ->all();
             } catch (\Throwable) {
                 return [];
             }
         });
+    }
+
+    /**
+     * "Görsel ", "Videoyu oynat: " gibi anahtarların sonundaki boşluk metnin parçasıdır (ardından sayı / ad gelir). Panel formu
+     * boşlukları kırptığı için karşılıkta eksikse burada tamamlanır ("Image3" değil "Image 3").
+     */
+    public static function withTrailingSpace(string $key, string $value): string
+    {
+        return str_ends_with($key, ' ') && ! str_ends_with($value, ' ') ? $value.' ' : $value;
     }
 
     public static function cacheKey(string $locale): string

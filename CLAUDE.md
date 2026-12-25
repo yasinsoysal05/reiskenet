@@ -52,6 +52,10 @@ Arayüz metinleri Türkçe yazılır `__('...')`; çevirileri **Ayarlar › Dil 
 
 **Diğer:** `App\Support\Site` (ayarlar, iletişim, WhatsApp, logolar, dil başına ayarlar `Site::LOCALIZED`), `SiteNavigation` (menüler, ürün menüsü), `PageCache` (ziyaretçi sayfa önbelleği, yalnızca production), `ImageVariants` (`/storage/v/{genişlik}/…` WebP sürümleri), `MediaProcessor` (yüklemede küçültme / küçük resim), site haritası `/sitemap.xml` + `/sitemap-{dil}.xml`. Silinen içerik **Çöp Kutusu**'na gider.
 
+**Adres değişimi:** sayfa, ürün, kategori ya da yazının adresi panelden değişince eski adres `Redirect::moved()` ile 301 olur; yeni içerik açılırken o adresteki eski yönlendirme `Redirect::release()` ile kalkar. **404 / 403 / 419 / 429:** dilin kendi 404 sayfası yoksa Türkçe sayfa o dilin metinleriyle (`lang/{dil}.json`) çizilir; diğerleri `site/pages/error`.
+
+**Yetkiler** (`app/Policies`): editör yalnızca kendi kayıtlarını düzenler / siler; ayarları yönetici (admin) ve site sahibi kaydeder; yönetici site sahibinin hesabına dokunamaz, kimse kendi rolünü değiştiremez. Panele yeni uç eklerken `$this->authorize(...)` çağırın.
+
 ## Komutlar
 
 - `php artisan blocks:convert-html [--dry-run]` — kalan HTML bölümlerini alanlı bloklara çevirir (eski içerik `storage/app/backups`).

@@ -34,6 +34,18 @@ class Contact extends Model
         'read_at' => 'datetime',
     ];
 
+    protected static function booted(): void
+    {
+        // Başvuru silinince ekleri de silinir (kişisel veri diskte kalmasın).
+        static::deleted(function (self $contact) {
+            foreach ($contact->attachments() as $file) {
+                if (str_starts_with($file['path'], 'form-uploads/')) {
+                    \Illuminate\Support\Facades\Storage::disk('local')->delete($file['path']);
+                }
+            }
+        });
+    }
+
     /** Panelde henüz açılmamış başvurular. */
     public function scopeUnread($query)
     {
