@@ -67,10 +67,7 @@ class RobotsController extends Controller
             return $this->plainResponse($lines);
         }
 
-        $lines[] = 'User-agent: *';
-        $lines[] = 'Allow: /';
-        $lines = array_merge($lines, $this->publicDisallowRules());
-        $lines[] = '';
+        $lines = $this->publicRules(['*']);
 
         if (SeoHelper::isSitemapEnabled()) {
             $lines[] = 'Sitemap: '.url('/sitemap.xml');
@@ -88,19 +85,19 @@ class RobotsController extends Controller
         }
 
         $lines[] = '# AI Crawlers (GEO)';
-        $lines = array_merge($lines, $this->allowAllRules(self::AI_CRAWLERS));
+        $lines = array_merge($lines, $this->publicRules(self::AI_CRAWLERS));
 
         $lines[] = '# Search Engines';
-        $lines = array_merge($lines, $this->allowAllRules(self::SEARCH_ENGINES));
+        $lines = array_merge($lines, $this->publicRules(self::SEARCH_ENGINES));
 
         $lines[] = '# Data Crawlers';
-        $lines = array_merge($lines, $this->allowAllRules(self::DATA_CRAWLERS));
+        $lines = array_merge($lines, $this->publicRules(self::DATA_CRAWLERS));
 
         return $this->plainResponse($lines);
     }
 
     /**
-     * Paths disallowed for generic crawlers (not admin/account for named bots below).
+     * Taranmaması gereken adresler (panel, hesap, arama).
      *
      * @return list<string>
      */
@@ -125,19 +122,14 @@ class RobotsController extends Controller
     }
 
     /**
+     * Adı yazılı botlar "User-agent: *" bölümünü okumaz; aynı kurallar onlara da yazılır (yoksa Googlebot /admin'i tarar).
+     *
      * @param  list<string>  $agents
      * @return list<string>
      */
-    private function allowAllRules(array $agents): array
+    private function publicRules(array $agents): array
     {
-        $lines = [];
-        foreach ($agents as $agent) {
-            $lines[] = 'User-agent: '.$agent;
-            $lines[] = 'Allow: /';
-            $lines[] = '';
-        }
-
-        return $lines;
+        return [...array_map(fn ($agent) => 'User-agent: '.$agent, $agents), 'Allow: /', ...$this->publicDisallowRules(), ''];
     }
 
     /**

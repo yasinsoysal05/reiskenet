@@ -139,11 +139,3 @@
         <!-- / Content -->
     </div>
 @endsection
-<script>
-    const buttonT = document.querySelector('.CreatePageTest')
-    buttonT.addEventListener('click', async () => {
-        const resp = await fetch('/write-files?rmjs=true')
-        const res = await resp.text()
-        alert('Temizlendi')
-    })
-</script>

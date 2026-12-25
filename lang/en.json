@@ -10,5 +10,7 @@
     "Güvenliğiniz için oturum süresi doldu. Sayfayı yenileyip tekrar deneyin.": "Your session has expired for your security. Please refresh the page and try again.",
     "Çok fazla istek": "Too many requests",
     "Kısa sürede çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.": "Too many requests were sent in a short time. Please wait a moment and try again.",
-    "Hata :code": "Error :code"
+    "Hata :code": "Error :code",
+    "Ek 1": "Attachment 1",
+    "Ek 2": "Attachment 2"
 }

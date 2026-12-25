@@ -42,7 +42,7 @@ class AdminSubscribeController extends Controller
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, ['E-posta', 'Kayıt tarihi'], ';');
             foreach ($rows as $row) {
-                fputcsv($out, [$row->email, optional($row->created_at)->format('d.m.Y H:i')], ';');
+                fputcsv($out, [$row->email, $row->created_at?->setTimezone(\App\Support\Site::TIMEZONE)->format('d.m.Y H:i')], ';');
             }
             fclose($out);
         }, 'bulten-aboneleri-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);

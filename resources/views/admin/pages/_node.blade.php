@@ -74,7 +74,7 @@
             @endif
         </div>
 
-        <div class="pg-updated" title="{{ $n['updated']?->format('d.m.Y H:i') }}{{ $n['author'] ? ' · '.$n['author'] : '' }}">
+        <div class="pg-updated" title="{{ $n['updated']?->setTimezone(\App\Support\Site::TIMEZONE)->format('d.m.Y H:i') }}{{ $n['author'] ? ' · '.$n['author'] : '' }}">
             {{ $n['updated']?->locale('tr')->diffForHumans(null, true, true) }}
         </div>
 

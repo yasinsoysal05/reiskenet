@@ -7,6 +7,7 @@ use App\Models\Contact;
 use App\Notifications\NewContact;
 use App\Services\AdminNotifier;
 use App\Support\Locales;
+use App\Support\Site;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
@@ -54,7 +55,7 @@ class FormController extends Controller
         $data = $request->validate($rules, [], [
             'ad' => __('Ad Soyad'), 'telefon' => __('Telefon'), 'eposta' => __('E-posta'), 'mesaj' => __('Mesaj'),
             'kvkk' => __('KVKK Aydınlatma Metni'), 'firma' => __('Firma adı'), 'sehir' => __('Şehir'), 'seri' => __('Makine seri no'),
-            'ek1' => 'Ek 1', 'ek2' => 'Ek 2',
+            'ek1' => __('Ek 1'), 'ek2' => __('Ek 2'),
         ]);
 
         // "urun" bilgi formunda çoklu (urun[]), serviste tek değerdir.
@@ -92,7 +93,7 @@ class FormController extends Controller
             'city' => $data['sehir'] ?? null,
             'serial' => $data['seri'] ?? null,
             'files' => $files ?: null,
-            'kvkk' => 'Onaylandı ('.now()->format('d.m.Y H:i').')',
+            'kvkk' => 'Onaylandı ('.now(Site::TIMEZONE)->format('d.m.Y H:i').')',
             'language' => Locales::isBase($lang) ? null : Locales::adminName($lang),
             'referrer' => $request->headers->get('referer'),
         ], fn ($v) => $v !== null && $v !== '' && $v !== []);
