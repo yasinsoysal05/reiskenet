@@ -16,12 +16,13 @@ class Menu extends Model
     public const LOCATIONS = [
         'primary' => 'Ana menü (hamburger menü; ürünler sayfasına giden öğenin altına mega menüdeki kategoriler eklenir)',
         'mega' => 'Mega menü (görselli ürün paneli)',
-        'footer' => 'Footer — Kurumsal sütunu',
-        'legal' => 'Footer — alt satır (KVKK, Çerez Politikası…)',
     ];
 
+    /** Footer'ın eski menüleri: panelde Ayarlar › Footer'dan düzenlenir; kaydedilmemiş footer'ın varsayılan bağlantılarıdır (FooterLayout). */
+    public const FOOTER_LOCATIONS = ['footer', 'legal'];
+
     /** Konumlarda izin verilen en büyük seviye (1 = yalnızca ana öğeler, 2 = açılır alt öğeler). */
-    public const DEPTH = ['primary' => 1, 'mega' => 2, 'footer' => 1, 'legal' => 1];
+    public const DEPTH = ['primary' => 1, 'mega' => 2];
 
     /** Bir kayda bağlı öğe tipleri: ad, adres ve görsel `item_id` kaydından gelir (diğer öğeler `link`). */
     public const ITEM_TYPES = ['product' => Product::class, 'product_category' => ProductCategory::class];

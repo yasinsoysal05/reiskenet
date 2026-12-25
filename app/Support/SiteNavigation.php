@@ -6,12 +6,12 @@ use App\Models\Menu;
 use Illuminate\Support\Str;
 
 /**
- * Menüler (Admin > Düzenler > Menüler) ve footer içeriği (Admin > Düzenler > Alt Bant).
+ * Menüler (Admin > Düzenler > Menüler). Footer ayrı düzenlenir: FooterLayout (Ayarlar › Footer).
  *
- * Menü konumları (Menu::LOCATIONS): ana menü (hamburger), footer "Kurumsal" sütunu ve footer alt satırı.
+ * Menü konumları (Menu::LOCATIONS): ana menü (hamburger) ve mega menü.
  * Menü öğesi bir ürüne / kategoriye bağlıysa ad ve adres kayıttan gelir; kayıt taslaksa ya da silindiyse öğe gizlenir.
  * Görselli ürün paneli (mega menü): megaMenu() — panelde seçilen kategoriler ve ürünler, seçim yoksa otomatik liste.
- * Footer "Ürünler" sütunu ve form ürün listesi Ürünler modülünden otomatik gelir: products().
+ * Footer'daki ürün listeleri ve form ürün listesi Ürünler modülünden otomatik gelir: products().
  */
 class SiteNavigation
 {
@@ -20,9 +20,6 @@ class SiteNavigation
 
     /** @var array<string, true>|null Yayında olmayan (taslak) sayfaların adresleri ("/sss", "/de/…"); menü ve footer bağlantıları bunları göstermez. */
     protected static ?array $unpublished = null;
-
-    /** Panel önizlemesinde kaydedilmemiş footer blokları. */
-
 
     /**
      * Bir konumun menüsü: ana öğeler ve (varsa) alt öğeleri.

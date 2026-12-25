@@ -55,6 +55,7 @@
 <link rel="stylesheet" href="/site/css/site.css?v={{ @filemtime(public_path('site/css/site.css')) }}">
 @unless ($home)<link rel="stylesheet" href="/site/css/inner.css?v={{ @filemtime(public_path('site/css/inner.css')) }}">@endunless
 <link rel="stylesheet" href="/site/css/menu.css?v={{ @filemtime(public_path('site/css/menu.css')) }}">
+<link rel="stylesheet" href="/site/css/footer.css?v={{ @filemtime(public_path('site/css/footer.css')) }}">
 <script>document.documentElement.classList.add('js')</script>
 @if (! empty($meta['schema']))
 <script type="application/ld+json">
@@ -123,30 +124,7 @@
 @yield('after_main')
 @stack('after_main')
 
-<footer class="footer">
-  <div class="container footer__main">
-    <div>
-      <img src="{{ Site::logoLight() }}" alt="{{ Site::name() }}" width="640" height="227" loading="lazy">
-      @if ($about = Site::footer('footer_about'))<p>{{ $about }}</p>@endif
-    </div>
-    @if ($categories->isNotEmpty())
-    <nav aria-label="{{ Site::footer('footer_products_title') }}"><h2>{{ Site::footer('footer_products_title') }}</h2><ul>
-      @foreach ($categories as $c => $cat)
-        <li><a href="{{ $cat->url() }}">{{ $cat->menuTitle() }}</a></li>
-        @if ($c === 0)@foreach ($cat->activeProducts as $product)<li><a href="{{ $product->url() }}">{{ $product->name() }}</a></li>@endforeach @endif
-      @endforeach
-    </ul></nav>
-    @endif
-    @if (count($corporate = SiteNavigation::menu('footer')))
-    <nav aria-label="{{ Site::footer('footer_corporate_title') }}"><h2>{{ Site::footer('footer_corporate_title') }}</h2><ul>
-      @foreach ($corporate as $item)<li><a href="{{ $item['url'] }}">{{ $item['label'] }}</a></li>@endforeach
-    </ul></nav>
-    @endif
-  </div>
-  <div class="container"><div class="footer__mark" aria-hidden="true">{{ Site::footer('footer_mark') }}</div></div>
-  <div class="container footer__bar"><span>© {{ date('Y') }} {{ Site::name() }}. {{ Site::footer('footer_copyright') }}@foreach (SiteNavigation::menu('legal') as $item) · <a href="{{ $item['url'] }}">{{ $item['label'] }}</a>@endforeach</span>
-    @include('site.partials.social', ['variant' => 'f'])</div>
-</footer>
+@include('site.partials.footer', ['footer' => \App\Support\FooterLayout::render()])
 @if ($wa = Site::whatsapp())
 <a class="wa-fab" href="{{ $wa }}" target="_blank" rel="noopener" aria-label="{{ __('WhatsApp ile yazın') }}"><svg class="icon" aria-hidden="true" style="width:28px;height:28px;stroke:#04120A"><use href="#i-wa"/></svg></a>
 @endif

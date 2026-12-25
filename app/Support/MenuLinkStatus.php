@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Menu;
 use App\Models\Page;
 use App\Models\Redirect;
 
@@ -60,7 +61,9 @@ class MenuLinkStatus
             return [];
         }
 
-        return \App\Models\Menu::query()->where('language_code', $page->language_code)->orderBy('location')->orderBy('position')->get(['title', 'url'])
+        return Menu::query()->where('language_code', $page->language_code)
+            ->whereNotIn('location', Menu::FOOTER_LOCATIONS)->orderBy('location')->orderBy('position')->get(['title', 'url'])
+            ->toBase()->merge(array_map(fn ($link) => (object) $link, FooterLayout::plainLinks(FooterLayout::get($page->language_code))))
             ->filter(function ($menu) use ($path) {
                 $url = SiteNavigation::url($menu->url);
 
