@@ -11,6 +11,7 @@ use App\Models\ProductCategory;
 use App\Support\LanguageVersions;
 use App\Support\Locales;
 use App\Support\Site;
+use App\Support\StructuredData;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 
@@ -43,6 +44,9 @@ class SiteController extends Controller
 
         if ($path === Locales::home($lang) || $path === '/') {
             $home = Page::query()->where('type', 'home')->where('language_code', $lang)->first();
+            if (! $home && ($blog = Site::blogUrl($lang))) {
+                return redirect($blog); // yalnızca blogu olan dil
+            }
             if (! $home) {
                 return $this->notFound($lang);
             }
@@ -124,8 +128,6 @@ class SiteController extends Controller
         $k = $k === false ? 0 : $k;
         $related = $same->slice($k)->concat($same->slice(0, $k))->take(3)->values();
 
-        $list = Page::query()->where('type', 'post_list')->where('language_code', $post->language_code)->where('status', 'active')->first();
-
         $meta = $this->meta($post, $post->title);
         $meta['og_type'] = 'article';
         $meta['og_image'] = $meta['og_image'] ?: $post->heroUrl() ?: Site::media(Site::setting('site_default_meta_image'));
@@ -135,7 +137,7 @@ class SiteController extends Controller
             'prev' => $prev,
             'next' => $next,
             'related' => $related,
-            'listUrl' => $list ? Locales::url($list) : null,
+            'listUrl' => Site::blogUrl($post->language_code) ?: null,
             'contactUrl' => Site::contactUrl($post->language_code),
             'meta' => $meta,
             'alternates' => Locales::alternates($post),
@@ -233,13 +235,14 @@ class SiteController extends Controller
         $image = Site::media($item->banner_image_id ?? null) ?: Site::media($item->cover_image_id ?? null)
             ?: ($item instanceof Post ? '' : Site::media(Site::setting('site_default_meta_image')));
 
-        return [
+        $meta = [
             'title' => $seoTitle,
             'description' => \Illuminate\Support\Str::limit($description, 300, ''),
             'keywords' => $keywords ?: $default('keywords'),
             'og_image' => $image,
             'canonical' => $isHome ? Locales::home($item->language_code) : Locales::url($item),
-            'schema' => trim((string) ($item->schema ?? '')),
         ];
+
+        return $meta + ['schema' => StructuredData::json($item, $meta)];
     }
 }

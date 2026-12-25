@@ -14,7 +14,7 @@ use App\Support\PostKind;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * /sitemap.xml: dil başına site haritalarının listesi (yalnızca ana sayfası yayında olan diller).
+ * /sitemap.xml: dil başına site haritalarının listesi (ana sayfası ya da blogu yayında olan diller).
  * /sitemap-{dil}.xml: o dildeki yayında içerikler; diğer dildeki yayında karşılıkları hreflang olarak eklenir.
  */
 class SitemapController extends Controller
@@ -26,7 +26,7 @@ class SitemapController extends Controller
         $entries = array_map(fn ($lang) => [
             'loc' => url('/sitemap-'.$lang.'.xml'),
             'lastmod' => now()->toAtomString(),
-        ], Locales::published());
+        ], Locales::withContent());
 
         return response()->view('sitemap.index', ['entries' => $entries])
             ->header('Content-Type', 'text/xml');
@@ -34,7 +34,7 @@ class SitemapController extends Controller
 
     public function index($lang)
     {
-        abort_unless(SeoHelper::isSitemapEnabled() && in_array($lang, Locales::published(), true), 404);
+        abort_unless(SeoHelper::isSitemapEnabled() && in_array($lang, Locales::withContent(), true), 404);
 
         // Üretimi pahalıdır (binlerce içerik); içerik değişince PageCache sürümü yenilenir, en geç 1 saat sonra da kendiliğinden.
         $key = 'sitemap:'.$lang.':'.md5(request()->getSchemeAndHttpHost()).':'.PageCache::version();
@@ -47,7 +47,7 @@ class SitemapController extends Controller
     protected function items(string $lang)
     {
         $relations = [Page::class => ['pageslug'], Post::class => ['postslug', 'category.categoryslug'], Category::class => ['categoryslug'], \App\Models\Product::class => ['category']];
-        $published = Locales::published();
+        $published = Locales::withContent();
 
         // link() üst zincirini gezer: sayfa / kategori üstleri bellekten bağlanır.
         $pages = Page::query()->with('pageslug')->get()->keyBy('id');
@@ -99,6 +99,9 @@ class SitemapController extends Controller
             $alternates = [];
             foreach ($versions[$item::class][$item->language_connection_id] ?? [] as $version) {
                 $alternates[$version->language_code] = url(Locales::url($version));
+            }
+            if (count($alternates) > 1 && isset($alternates[Locales::base()])) {
+                $alternates['x-default'] = $alternates[Locales::base()];
             }
             $item->sitemap_alternates = count($alternates) > 1 ? $alternates : [];
         }

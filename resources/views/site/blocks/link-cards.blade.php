@@ -10,7 +10,7 @@
     $style = implode(';', array_filter([$delay, $image ? '' : 'background:var(--tint)']));
 @endphp
 <a class="card reveal" {!! Ui::href($c['url'] ?? '') !!} @if ($style) style="{{ $style }}" @endif>
-@if ($image)<div class="media media--pad" style="aspect-ratio:4/3">{!! Ui::img($image, $c['image_alt'] ?? '', ['class' => 'nat']) !!}</div>@endif
+@if ($image)<div class="media media--pad" style="aspect-ratio:4/3">{!! Ui::img($image, $c['image_alt'] ?? '', ['class' => 'nat', 'sizes' => '(min-width: 1000px) 400px, (min-width: 700px) 50vw, 100vw']) !!}</div>@endif
 <div class="card__body" @if (! $image) style="align-content:center;gap:18px" @endif>
 @if (! $image && Ui::icon($c['icon'] ?? ''))<svg aria-hidden="true" class="icon" style="width:36px;height:36px;stroke-width:1.3;color:var(--acc-t)"><use href="#i-{{ $c['icon'] }}"></use></svg>@endif
 @if ($c['count'] ?? '')<span class="row__count">{{ $c['count'] }}</span>@endif

@@ -10,7 +10,7 @@
 <div class="shead reveal"><div>@if ($d['eyebrow'])<p class="eyebrow">{{ $d['eyebrow'] }}</p>@endif<h2 class="split" id="h-blog">{{ $d['title'] }}</h2></div>@if ($d['link_label'] && $d['link_url'])<a class="btn btn--ghost btn--sm" href="{{ $d['link_url'] }}">{{ $d['link_label'] }}<svg aria-hidden="true" class="icon arrow"><use href="#i-arrow"></use></svg></a>@endif</div>
 <div class="blog" style="margin-top:0">
 @foreach ($posts as $i => $post)
-<article class="post spot reveal" @if ($i) style="--d:.{{ $i }}s" @endif><div class="post__im"><img alt="" decoding="async" loading="lazy" src="{{ $post->coverUrl() }}"></div><div class="post__b"><small>{{ \App\Support\Site::name() }} · {{ __('Blog') }}</small><h3><a href="{{ $post->url() }}">{{ $post->title }}</a></h3></div></article>
+<article class="post spot reveal" @if ($i) style="--d:.{{ $i }}s" @endif><div class="post__im"><img alt="" decoding="async" loading="lazy" src="{{ $post->coverUrl() }}"{!! \App\Support\ImageVariants::attributes($post->coverUrl(), '(min-width: 1000px) 400px, (min-width: 700px) 50vw, 100vw') !!}></div><div class="post__b"><small>{{ \App\Support\Site::name() }} · {{ __('Blog') }}</small><h3><a href="{{ $post->url() }}">{{ $post->title }}</a></h3></div></article>
 @endforeach
 </div>
 </div>

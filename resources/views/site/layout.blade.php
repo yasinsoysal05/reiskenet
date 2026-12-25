@@ -101,7 +101,7 @@
         </div>@if ($productsUrl)<a class="mnav__all" href="{{ $productsUrl }}">{{ __('Tüm ürünler') }}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>@endif</div>
         @foreach ($mega as $c => ['category' => $cat, 'label' => $label, 'products' => $items])
         <div class="mnav__grid mpane @if ($c === 0) is-on @endif" role="tabpanel" data-cat="{{ $cat->slug }}" @if ($c > 0) hidden @endif>
-          @foreach ($items as $p => ['product' => $product, 'label' => $name])<a class="mp" style="--i:{{ $p }}" href="{{ $product->url() }}"><span class="mp__img"><img src="{{ $product->coverUrl() }}" alt="" loading="lazy"></span><span class="mp__t">{{ $name }}@if ($product->menu_note)<small>{{ $product->menu_note }}</small>@endif</span></a>@endforeach
+          @foreach ($items as $p => ['product' => $product, 'label' => $name])<a class="mp" style="--i:{{ $p }}" href="{{ $product->url() }}"><span class="mp__img"><img src="{{ $product->coverUrl() }}"{!! \App\Support\ImageVariants::attributes($product->coverUrl(), '150px') !!} alt="" loading="lazy"></span><span class="mp__t">{{ $name }}@if ($product->menu_note)<small>{{ $product->menu_note }}</small>@endif</span></a>@endforeach
           <a class="mp mp--cat" style="--i:{{ $cat->activeProducts->count() }}" href="{{ $cat->url() }}"><span class="mp__img"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="mp__t">{{ __('Kategoriyi aç') }}<small>{{ $label }}</small></span></a>
         </div>
         @endforeach

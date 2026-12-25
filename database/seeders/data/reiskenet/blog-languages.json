@@ -1,0 +1,764 @@
+{
+ "languages": [
+  {
+   "code": "fr",
+   "title": "Français",
+   "locale": "fr_FR",
+   "settings": {
+    "site_name": "REİS Kenet",
+    "site_tagline": "Machines et équipements pour toitures à joint debout",
+    "site_desc": "Depuis plus de 18 ans, nous fabriquons des machines à joint debout, des dérouleurs et des outils manuels pour toitures à joint debout.",
+    "site_address": "Konaklar Mah. Selvili Sk. No:1/2 4. Levent / Istanbul",
+    "site_address_short": "4. Levent / Istanbul",
+    "whatsapp_text": "Bonjour, je souhaite obtenir des informations détaillées sur vos produits.",
+    "privacy_url": "/en/privacy-notice",
+    "catalog_url": "/en/catalogue"
+   },
+   "page": {
+    "eyebrow": "Guides",
+    "text": "Guides sur les toitures à joint debout, les profileuses et les outils manuels.",
+    "meta_title": "Blog – Guides sur les toitures à joint debout | REİS Kenet",
+    "meta_description": "Articles du blog REİS Kenet sur les toitures à joint debout, les profileuses, les outils manuels et les dérouleurs."
+   },
+   "menu": [
+    [
+     "Produits",
+     "/en/products"
+    ],
+    [
+     "Blog",
+     "/fr/blog"
+    ],
+    [
+     "Contact",
+     "/en/contact"
+    ]
+   ]
+  },
+  {
+   "code": "ru",
+   "title": "Русский",
+   "locale": "ru_RU",
+   "settings": {
+    "site_name": "REİS Kenet",
+    "site_tagline": "Станки и оборудование для фальцевой кровли",
+    "site_desc": "Более 18 лет мы производим фальцепрокатные станки, разматыватели и ручной инструмент для фальцевой кровли.",
+    "site_address": "Konaklar Mah. Selvili Sk. No:1/2 4. Levent / Istanbul",
+    "site_address_short": "4. Levent / Istanbul",
+    "whatsapp_text": "Здравствуйте! Хочу получить подробную информацию о вашей продукции.",
+    "privacy_url": "/en/privacy-notice",
+    "catalog_url": "/en/catalogue"
+   },
+   "page": {
+    "eyebrow": "Руководства",
+    "text": "Статьи о фальцевой кровле, фальцепрокатных станках и ручном инструменте.",
+    "meta_title": "Блог – статьи о фальцевой кровле | REİS Kenet",
+    "meta_description": "Статьи блога REİS Kenet о фальцевой кровле, фальцепрокатных станках, ручном инструменте и разматывателях."
+   },
+   "menu": [
+    [
+     "Продукция",
+     "/en/products"
+    ],
+    [
+     "Блог",
+     "/ru/blog"
+    ],
+    [
+     "Контакты",
+     "/en/contact"
+    ]
+   ]
+  },
+  {
+   "code": "hr",
+   "title": "Hrvatski",
+   "locale": "hr_HR",
+   "settings": {
+    "site_name": "REİS Kenet",
+    "site_tagline": "Strojevi i oprema za krovove sa stojećim falcom",
+    "site_desc": "Više od 18 godina proizvodimo strojeve za stojeći falc, odmotače i ručne alate za limene krovove.",
+    "site_address": "Konaklar Mah. Selvili Sk. No:1/2 4. Levent / Istanbul",
+    "site_address_short": "4. Levent / Istanbul",
+    "whatsapp_text": "Pozdrav, želim dobiti detaljne informacije o vašim proizvodima.",
+    "privacy_url": "/en/privacy-notice",
+    "catalog_url": "/en/catalogue"
+   },
+   "page": {
+    "eyebrow": "Vodiči",
+    "text": "Vodiči o krovovima sa stojećim falcom, strojevima za profiliranje i ručnim alatima.",
+    "meta_title": "Blog – vodiči o krovovima sa stojećim falcom | REİS Kenet",
+    "meta_description": "Članci bloga REİS Kenet o krovovima sa stojećim falcom, strojevima za profiliranje, ručnim alatima i odmotačima."
+   },
+   "menu": [
+    [
+     "Proizvodi",
+     "/en/products"
+    ],
+    [
+     "Blog",
+     "/hr/blog"
+    ],
+    [
+     "Kontakt",
+     "/en/contact"
+    ]
+   ]
+  }
+ ],
+ "strings": {
+  "05xx xxx xx xx": {
+   "fr": "+33 x xx xx xx xx",
+   "ru": "+7 xxx xxx xx xx",
+   "hr": "+385 xx xxx xxxx"
+  },
+  ":count ürün": {
+   "fr": ":count produits",
+   "ru": "Товаров: :count",
+   "hr": "Proizvoda: :count"
+  },
+  ":link'ni okudum; verilerimin talebimi yanıtlamak amacıyla işlenmesini kabul ediyorum.": {
+   "fr": "J’ai lu le document « :link » et j’accepte que mes données soient traitées afin de répondre à ma demande.",
+   "ru": "Я прочитал(а) документ «:link» и согласен(на) на обработку моих данных для ответа на мой запрос.",
+   "hr": "Pročitao/la sam dokument „:link“ i pristajem na obradu svojih podataka radi odgovora na moj upit."
+  },
+  ":n dk okuma": {
+   "fr": ":n min de lecture",
+   "ru": ":n мин чтения",
+   "hr": ":n min čitanja"
+  },
+  ":urun görselleri": {
+   "fr": "Images : :urun",
+   "ru": "Изображения: :urun",
+   "hr": "Slike: :urun"
+  },
+  "Ad Soyad": {
+   "fr": "Nom et prénom",
+   "ru": "Имя и фамилия",
+   "hr": "Ime i prezime"
+  },
+  "Adınız Soyadınız": {
+   "fr": "Vos nom et prénom",
+   "ru": "Ваши имя и фамилия",
+   "hr": "Vaše ime i prezime"
+  },
+  "Ana Sayfa": {
+   "fr": "Accueil",
+   "ru": "Главная",
+   "hr": "Početna"
+  },
+  "Ana menü": {
+   "fr": "Menu principal",
+   "ru": "Главное меню",
+   "hr": "Glavni izbornik"
+  },
+  "Ana sayfa": {
+   "fr": "Accueil",
+   "ru": "Главная",
+   "hr": "Početna"
+  },
+  "Aşağı kaydır": {
+   "fr": "Faire défiler",
+   "ru": "Прокрутить вниз",
+   "hr": "Pomaknite prema dolje"
+  },
+  "Belgeler ve garanti": {
+   "fr": "Certificats et garantie",
+   "ru": "Сертификаты и гарантия",
+   "hr": "Certifikati i jamstvo"
+  },
+  "Bilgi Alın": {
+   "fr": "Nous contacter",
+   "ru": "Связаться с нами",
+   "hr": "Kontaktirajte nas"
+  },
+  "Bilgi alın": {
+   "fr": "Demander des informations",
+   "ru": "Запросить информацию",
+   "hr": "Zatražite informacije"
+  },
+  "Bilgi formu": {
+   "fr": "Formulaire de demande",
+   "ru": "Форма запроса",
+   "hr": "Obrazac za upit"
+  },
+  "Blog": {
+   "fr": "Blog",
+   "ru": "Блог",
+   "hr": "Blog"
+  },
+  "Bulunduğunuz şehir": {
+   "fr": "Votre ville",
+   "ru": "Ваш город",
+   "hr": "Vaš grad"
+  },
+  "Devam etmek için onay vermelisiniz.": {
+   "fr": "Vous devez donner votre accord pour continuer.",
+   "ru": "Чтобы продолжить, необходимо дать согласие.",
+   "hr": "Za nastavak morate dati pristanak."
+  },
+  "Dil seçimi": {
+   "fr": "Choix de la langue",
+   "ru": "Выбор языка",
+   "hr": "Odabir jezika"
+  },
+  "Dosya seç": {
+   "fr": "Choisir un fichier",
+   "ru": "Выбрать файл",
+   "hr": "Odaberi datoteku"
+  },
+  "Dosya seçilmedi": {
+   "fr": "Aucun fichier choisi",
+   "ru": "Файл не выбран",
+   "hr": "Nijedna datoteka nije odabrana"
+  },
+  "E-posta": {
+   "fr": "E-mail",
+   "ru": "Эл. почта",
+   "hr": "E-pošta"
+  },
+  "Ek 1 (.pdf, .jpg, .png · en fazla 3 MB)": {
+   "fr": "Pièce jointe 1 (.pdf, .jpg, .png · 3 Mo max.)",
+   "ru": "Вложение 1 (.pdf, .jpg, .png · до 3 МБ)",
+   "hr": "Prilog 1 (.pdf, .jpg, .png · najviše 3 MB)"
+  },
+  "Ek 2 (.pdf, .jpg, .png · en fazla 3 MB)": {
+   "fr": "Pièce jointe 2 (.pdf, .jpg, .png · 3 Mo max.)",
+   "ru": "Вложение 2 (.pdf, .jpg, .png · до 3 МБ)",
+   "hr": "Prilog 2 (.pdf, .jpg, .png · najviše 3 MB)"
+  },
+  "Firma adı": {
+   "fr": "Nom de l’entreprise",
+   "ru": "Название компании",
+   "hr": "Naziv tvrtke"
+  },
+  "Firma adınız": {
+   "fr": "Le nom de votre entreprise",
+   "ru": "Название вашей компании",
+   "hr": "Naziv vaše tvrtke"
+  },
+  "Firma bilgisi": {
+   "fr": "Informations sur l’entreprise",
+   "ru": "Сведения о компании",
+   "hr": "Podaci o tvrtki"
+  },
+  "Galeri türü": {
+   "fr": "Type de galerie",
+   "ru": "Тип галереи",
+   "hr": "Vrsta galerije"
+  },
+  "Geçerli bir e-posta adresi yazın.": {
+   "fr": "Veuillez saisir une adresse e-mail valide.",
+   "ru": "Введите действительный адрес эл. почты.",
+   "hr": "Unesite valjanu adresu e-pošte."
+  },
+  "Gönder": {
+   "fr": "Envoyer",
+   "ru": "Отправить",
+   "hr": "Pošalji"
+  },
+  "Gönderilemedi, lütfen tekrar deneyin.": {
+   "fr": "L’envoi a échoué, veuillez réessayer.",
+   "ru": "Не удалось отправить, попробуйте ещё раз.",
+   "hr": "Slanje nije uspjelo, pokušajte ponovno."
+  },
+  "Görsel ": {
+   "fr": "Image ",
+   "ru": "Изображение ",
+   "hr": "Slika "
+  },
+  "Görsel büyütme": {
+   "fr": "Agrandissement de l’image",
+   "ru": "Увеличение изображения",
+   "hr": "Uvećani prikaz slike"
+  },
+  "Görseli büyüt": {
+   "fr": "Agrandir l’image",
+   "ru": "Увеличить изображение",
+   "hr": "Uvećaj sliku"
+  },
+  "Görseli büyüt: ": {
+   "fr": "Agrandir l’image : ",
+   "ru": "Увеличить изображение: ",
+   "hr": "Uvećaj sliku: "
+  },
+  "Harita: :yer": {
+   "fr": "Carte : :yer",
+   "ru": "Карта: :yer",
+   "hr": "Karta: :yer"
+  },
+  "Hızlı iletişim": {
+   "fr": "Contact rapide",
+   "ru": "Быстрая связь",
+   "hr": "Brzi kontakt"
+  },
+  "KEŞFET": {
+   "fr": "DÉCOUVRIR",
+   "ru": "СМОТРЕТЬ",
+   "hr": "ISTRAŽI"
+  },
+  "KVKK Aydınlatma Metni": {
+   "fr": "Politique de confidentialité",
+   "ru": "Политика конфиденциальности",
+   "hr": "Obavijest o privatnosti"
+  },
+  "Kapat": {
+   "fr": "Fermer",
+   "ru": "Закрыть",
+   "hr": "Zatvori"
+  },
+  "Katalog İndir": {
+   "fr": "Télécharger le catalogue",
+   "ru": "Скачать каталог",
+   "hr": "Preuzmi katalog"
+  },
+  "Kategoriyi aç": {
+   "fr": "Ouvrir la catégorie",
+   "ru": "Открыть категорию",
+   "hr": "Otvori kategoriju"
+  },
+  "Kenet çatı makinesi mi arıyorsunuz?": {
+   "fr": "Vous cherchez une machine à joint debout ?",
+   "ru": "Ищете фальцепрокатный станок?",
+   "hr": "Tražite stroj za stojeći falc?"
+  },
+  "Kurumsal": {
+   "fr": "Entreprise",
+   "ru": "Компания",
+   "hr": "Tvrtka"
+  },
+  "Küçük resimler": {
+   "fr": "Miniatures",
+   "ru": "Миниатюры",
+   "hr": "Minijature"
+  },
+  "Lütfen adınızı yazın.": {
+   "fr": "Veuillez saisir votre nom.",
+   "ru": "Введите ваше имя.",
+   "hr": "Unesite svoje ime."
+  },
+  "Lütfen mesajınızı yazın.": {
+   "fr": "Veuillez saisir votre message.",
+   "ru": "Введите ваше сообщение.",
+   "hr": "Unesite svoju poruku."
+  },
+  "Lütfen telefon numaranızı yazın.": {
+   "fr": "Veuillez saisir votre numéro de téléphone.",
+   "ru": "Введите ваш номер телефона.",
+   "hr": "Unesite svoj broj telefona."
+  },
+  "Makine seri no": {
+   "fr": "N° de série de la machine",
+   "ru": "Серийный номер станка",
+   "hr": "Serijski broj stroja"
+  },
+  "Makine üzerindeki seri numarası": {
+   "fr": "Numéro de série indiqué sur la machine",
+   "ru": "Серийный номер, указанный на станке",
+   "hr": "Serijski broj naveden na stroju"
+  },
+  "Malzemenizi ve tava boyunuzu anlatın, size uygun modeli aynı gün bildirelim.": {
+   "fr": "Indiquez-nous votre matériau et la longueur des bacs, nous vous recommandons le modèle adapté le jour même.",
+   "ru": "Сообщите материал и длину картин, и мы в тот же день порекомендуем подходящую модель.",
+   "hr": "Navedite materijal i duljinu panela, a mi ćemo vam isti dan preporučiti odgovarajući model."
+  },
+  "Menüyü aç": {
+   "fr": "Ouvrir le menu",
+   "ru": "Открыть меню",
+   "hr": "Otvori izbornik"
+  },
+  "Mesaj": {
+   "fr": "Message",
+   "ru": "Сообщение",
+   "hr": "Poruka"
+  },
+  "Mesajınız": {
+   "fr": "Votre message",
+   "ru": "Ваше сообщение",
+   "hr": "Vaša poruka"
+  },
+  "Oku": {
+   "fr": "Lire",
+   "ru": "Читать",
+   "hr": "Pročitaj"
+  },
+  "PDF · tüm modeller": {
+   "fr": "PDF · tous les modèles",
+   "ru": "PDF · все модели",
+   "hr": "PDF · svi modeli"
+  },
+  "Projeniz için doğru makineyi birlikte seçelim": {
+   "fr": "Choisissons ensemble la bonne machine pour votre projet",
+   "ru": "Подберём подходящий станок для вашего проекта вместе",
+   "hr": "Odaberimo zajedno pravi stroj za vaš projekt"
+  },
+  "R-Pro serisi için fiyat ve teslim süresini aynı gün bildirelim.": {
+   "fr": "Nous vous communiquons le prix et le délai de livraison de la série R-Pro le jour même.",
+   "ru": "Сообщим цену и срок поставки серии R-Pro в тот же день.",
+   "hr": "Cijenu i rok isporuke za seriju R-Pro javljamo isti dan."
+  },
+  "REİS KENET": {
+   "fr": "REİS KENET",
+   "ru": "REİS KENET",
+   "hr": "REİS KENET"
+  },
+  "REİS R-Pro çatı kenet makinesi fotoğrafı ": {
+   "fr": "Photo de la machine à joint debout REİS R-Pro ",
+   "ru": "Фото фальцепрокатного станка REİS R-Pro ",
+   "hr": "Fotografija stroja za stojeći falc REİS R-Pro "
+  },
+  "Rakamlarla REİS": {
+   "fr": "REİS en chiffres",
+   "ru": "REİS в цифрах",
+   "hr": "REİS u brojkama"
+  },
+  "Sayfa ": {
+   "fr": "Page ",
+   "ru": "Страница ",
+   "hr": "Stranica "
+  },
+  "Sayfa içi gezinme": {
+   "fr": "Navigation dans la page",
+   "ru": "Навигация по странице",
+   "hr": "Navigacija po stranici"
+  },
+  "Sayfalama": {
+   "fr": "Pagination",
+   "ru": "Постраничная навигация",
+   "hr": "Straničenje"
+  },
+  "Servis talep formu": {
+   "fr": "Formulaire de demande de service",
+   "ru": "Форма заявки на сервис",
+   "hr": "Obrazac za servis"
+  },
+  "Seçiniz": {
+   "fr": "Veuillez choisir",
+   "ru": "Выберите",
+   "hr": "Odaberite"
+  },
+  "Sonraki": {
+   "fr": "Suivant",
+   "ru": "Далее",
+   "hr": "Sljedeće"
+  },
+  "Sonraki görsel": {
+   "fr": "Image suivante",
+   "ru": "Следующее изображение",
+   "hr": "Sljedeća slika"
+  },
+  "Sonraki yazı": {
+   "fr": "Article suivant",
+   "ru": "Следующая статья",
+   "hr": "Sljedeći članak"
+  },
+  "Sonraki yorum": {
+   "fr": "Avis suivant",
+   "ru": "Следующий отзыв",
+   "hr": "Sljedeća recenzija"
+  },
+  "Sosyal medya": {
+   "fr": "Réseaux sociaux",
+   "ru": "Социальные сети",
+   "hr": "Društvene mreže"
+  },
+  "Telefon": {
+   "fr": "Téléphone",
+   "ru": "Телефон",
+   "hr": "Telefon"
+  },
+  "Teşekkürler, talebiniz alındı. En kısa sürede sizi arayacağız.": {
+   "fr": "Merci, votre demande a bien été reçue. Nous vous appellerons dans les plus brefs délais.",
+   "ru": "Спасибо, ваш запрос получен. Мы свяжемся с вами в ближайшее время.",
+   "hr": "Hvala, vaš je upit zaprimljen. Javit ćemo vam se u najkraćem roku."
+  },
+  "Tüm hakları saklıdır.": {
+   "fr": "Tous droits réservés.",
+   "ru": "Все права защищены.",
+   "hr": "Sva prava pridržana."
+  },
+  "Tüm ürünler": {
+   "fr": "Tous les produits",
+   "ru": "Все товары",
+   "hr": "Svi proizvodi"
+  },
+  "Video oynatıcı": {
+   "fr": "Lecteur vidéo",
+   "ru": "Видеоплеер",
+   "hr": "Videoplayer"
+  },
+  "Video: ": {
+   "fr": "Vidéo : ",
+   "ru": "Видео: ",
+   "hr": "Video: "
+  },
+  "Videoyu oynat: ": {
+   "fr": "Lire la vidéo : ",
+   "ru": "Воспроизвести видео: ",
+   "hr": "Pokreni video: "
+  },
+  "Videoyu İzle": {
+   "fr": "Voir la vidéo",
+   "ru": "Смотреть видео",
+   "hr": "Pogledaj video"
+  },
+  "WhatsApp ile yazın": {
+   "fr": "Écrire sur WhatsApp",
+   "ru": "Написать в WhatsApp",
+   "hr": "Pišite nam na WhatsApp"
+  },
+  "WhatsApp'tan Sor": {
+   "fr": "Demander sur WhatsApp",
+   "ru": "Спросить в WhatsApp",
+   "hr": "Pitajte na WhatsAppu"
+  },
+  "WhatsApp'tan yazın": {
+   "fr": "Écrire sur WhatsApp",
+   "ru": "Написать в WhatsApp",
+   "hr": "Pišite nam na WhatsApp"
+  },
+  "Yazılar": {
+   "fr": "Articles",
+   "ru": "Статьи",
+   "hr": "Članci"
+  },
+  "Yazıyı oku": {
+   "fr": "Lire l’article",
+   "ru": "Читать статью",
+   "hr": "Pročitaj članak"
+  },
+  "ornek@firma.com": {
+   "fr": "exemple@entreprise.com",
+   "ru": "primer@kompaniya.com",
+   "hr": "primjer@tvrtka.com"
+  },
+  "Önceki": {
+   "fr": "Précédent",
+   "ru": "Назад",
+   "hr": "Prethodno"
+  },
+  "Önceki görsel": {
+   "fr": "Image précédente",
+   "ru": "Предыдущее изображение",
+   "hr": "Prethodna slika"
+  },
+  "Önceki yazı": {
+   "fr": "Article précédent",
+   "ru": "Предыдущая статья",
+   "hr": "Prethodni članak"
+  },
+  "Önceki yorum": {
+   "fr": "Avis précédent",
+   "ru": "Предыдущий отзыв",
+   "hr": "Prethodna recenzija"
+  },
+  "Öne çıkan yazı": {
+   "fr": "Article à la une",
+   "ru": "Избранная статья",
+   "hr": "Istaknuti članak"
+  },
+  "Ürün": {
+   "fr": "Produit",
+   "ru": "Товар",
+   "hr": "Proizvod"
+  },
+  "Ürün kataloğunu indir": {
+   "fr": "Télécharger le catalogue des produits",
+   "ru": "Скачать каталог продукции",
+   "hr": "Preuzmi katalog proizvoda"
+  },
+  "Ürünler": {
+   "fr": "Produits",
+   "ru": "Продукция",
+   "hr": "Proizvodi"
+  },
+  "Ürünleri incele": {
+   "fr": "Voir les produits",
+   "ru": "Смотреть продукцию",
+   "hr": "Pogledaj proizvode"
+  },
+  "Ürünleri inceleyin": {
+   "fr": "Découvrir les produits",
+   "ru": "Ознакомиться с продукцией",
+   "hr": "Istražite proizvode"
+  },
+  "İNCELE": {
+   "fr": "VOIR",
+   "ru": "СМОТРЕТЬ",
+   "hr": "POGLEDAJ"
+  },
+  "İZLE": {
+   "fr": "REGARDER",
+   "ru": "СМОТРЕТЬ",
+   "hr": "GLEDAJ"
+  },
+  "İlgilendiğiniz ürün": {
+   "fr": "Produit souhaité",
+   "ru": "Интересующий товар",
+   "hr": "Proizvod koji vas zanima"
+  },
+  "İlgili yazılar": {
+   "fr": "Articles associés",
+   "ru": "Похожие статьи",
+   "hr": "Povezani članci"
+  },
+  "İncele": {
+   "fr": "Détails",
+   "ru": "Подробнее",
+   "hr": "Detalji"
+  },
+  "İsim Soyisim": {
+   "fr": "Nom et prénom",
+   "ru": "Имя и фамилия",
+   "hr": "Ime i prezime"
+  },
+  "İçeriğe geç": {
+   "fr": "Aller au contenu",
+   "ru": "Перейти к содержанию",
+   "hr": "Prijeđi na sadržaj"
+  },
+  "İçindekiler": {
+   "fr": "Sommaire",
+   "ru": "Содержание",
+   "hr": "Sadržaj"
+  },
+  "İşlenebilen sac kalınlıkları": {
+   "fr": "Épaisseurs de tôle admises",
+   "ru": "Допустимая толщина листа",
+   "hr": "Dopuštene debljine lima"
+  },
+  "Şehir": {
+   "fr": "Ville",
+   "ru": "Город",
+   "hr": "Grad"
+  },
+  "Ana sayfaya dön": {
+   "fr": "Retour à l’accueil",
+   "ru": "Вернуться на главную",
+   "hr": "Natrag na početnu"
+  },
+  "Aradığınız sayfa taşınmış ya da kaldırılmış olabilir.": {
+   "fr": "La page que vous cherchez a peut-être été déplacée ou supprimée.",
+   "ru": "Возможно, страница, которую вы ищете, перемещена или удалена.",
+   "hr": "Stranica koju tražite možda je premještena ili uklonjena."
+  },
+  "Bu sayfayı görüntülemek için yetkiniz bulunmuyor.": {
+   "fr": "Vous n’êtes pas autorisé à consulter cette page.",
+   "ru": "У вас нет прав для просмотра этой страницы.",
+   "hr": "Nemate ovlasti za pregled ove stranice."
+  },
+  "Erişim izniniz yok": {
+   "fr": "Accès refusé",
+   "ru": "Доступ запрещён",
+   "hr": "Pristup odbijen"
+  },
+  "Güvenliğiniz için oturum süresi doldu. Sayfayı yenileyip tekrar deneyin.": {
+   "fr": "Votre session a expiré pour votre sécurité. Actualisez la page et réessayez.",
+   "ru": "В целях безопасности сеанс завершён. Обновите страницу и попробуйте ещё раз.",
+   "hr": "Radi vaše sigurnosti sesija je istekla. Osvježite stranicu i pokušajte ponovno."
+  },
+  "Hata 404": {
+   "fr": "Erreur 404",
+   "ru": "Ошибка 404",
+   "hr": "Greška 404"
+  },
+  "Hata :code": {
+   "fr": "Erreur :code",
+   "ru": "Ошибка :code",
+   "hr": "Greška :code"
+  },
+  "Kısa sürede çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.": {
+   "fr": "Trop de requêtes ont été envoyées en peu de temps. Veuillez patienter un instant et réessayer.",
+   "ru": "Слишком много запросов за короткое время. Подождите немного и попробуйте ещё раз.",
+   "hr": "U kratkom je vremenu poslano previše zahtjeva. Pričekajte trenutak i pokušajte ponovno."
+  },
+  "Oturum süresi doldu": {
+   "fr": "Session expirée",
+   "ru": "Сеанс истёк",
+   "hr": "Sesija je istekla"
+  },
+  "Sayfa bulunamadı": {
+   "fr": "Page introuvable",
+   "ru": "Страница не найдена",
+   "hr": "Stranica nije pronađena"
+  },
+  "Çok fazla istek": {
+   "fr": "Trop de requêtes",
+   "ru": "Слишком много запросов",
+   "hr": "Previše zahtjeva"
+  }
+ },
+ "translations": [
+  [
+   "tr:kenet-cati-makineleri-yuksek-verimli-ve-dayanikli-cati-cozumleri",
+   "en:standing-seam-roof-machines-high-efficiency-and-durable-roofing-solutions",
+   "de:stehfalz-dachmaschinen-hocheffiziente-und-langlebige-dachlosungen",
+   "fr:machines-joint-debout-solutions-de-couverture-efficaces-et-durables"
+  ],
+  [
+   "tr:kenet-cati-makineleri-ve-dayaniklilik-uzun-omurlu-catilar-icin-ideal-cozumler",
+   "en:standing-seam-roof-machines-and-durability-the-ideal-solution-for-long-lasting-roofs",
+   "de:stehfalz-dachmaschinen-und-langlebigkeit-die-ideale-losung-fur-dauerhaft-haltbare-dcher",
+   "fr:machines-joint-debout-et-durabilit-la-solution-idale-pour-des-toitures-longue-dure"
+  ],
+  [
+   "tr:kenet-cati-makineleri-ile-endustriyel-ve-ticari-catilar-icin-guvenli-cozumler",
+   "en:safe-roofing-solutions-for-industrial-and-commercial-buildings-with-standing-seam-roof-machines",
+   "de:sichere-dachlosungen-fur-industrie-und-gewerbebauten-mit-stehfalz-dachmaschinen",
+   "fr:solutions-de-couverture-sres-pour-btiments-industriels-et-commerciaux-avec-les-machines-joint-debout"
+  ],
+  [
+   "tr:reis-kenet-rulo-acicilari-ile-zaman-kazanma-ve-verimlilik",
+   "en:saving-time-in-roofing-projects-with-reis-roof-decoilers",
+   "de:zeitersparnis-bei-dachprojekten-mit-den-abwickelhaspeln-von-reis",
+   "fr:gain-de-temps-dans-les-projets-de-couverture-grce-aux-drouleurs-de-toiture-reis"
+  ],
+  [
+   "tr:kenet-cati-sistemleri-hakkinda-merak-edilen-tum-sorular",
+   "en:all-you-need-to-know-about-standing-seam-roof-systems",
+   "de:alles-was-sie-uber-stehfalz-dachsysteme-wissen-mussen",
+   "fr:tout-ce-quil-faut-savoir-sur-les-toitures-joint-debout"
+  ],
+  [
+   "tr:kenet-makinesi-ile-uretim-verimliligi-nasil-artar",
+   "en:how-do-standing-seam-machines-improve-production-efficiency",
+   "de:wie-verbessern-stehfalzmaschinen-die-produktionseffizienz",
+   "fr:comment-les-profileuses-joint-debout-amliorent-elles-lefficacit-de-la-production"
+  ],
+  [
+   "tr:kenet-makinesi-ile-cati-kaplama-islemlerinde-verimlilik-artisi",
+   "en:increasing-efficiency-in-roofing-projects-with-standing-seam-machines",
+   "de:effizienzsteigerung-bei-dachprojekten-mit-stehfalzmaschinen",
+   "fr:accrotre-lefficacit-des-projets-de-toiture-grce-aux-machines-joint-debout"
+  ],
+  [
+   "tr:kenet-cati-el-aletleri-secerken-dikkat-edilmesi-gereken-ozellikler",
+   "en:key-features-to-consider-when-choosing-standing-seam-hand-tools",
+   "de:wichtige-merkmale-bei-der-auswahl-von-stehfalz-handwerkzeugen",
+   "fr:caractristiques-cls-considrer-lors-du-choix-doutils-manuels-pour-toitures-joint-debout"
+  ],
+  [
+   "tr:kenet-cati-el-aletleri-ile-profesyonel-cati-kaplama-islemleri",
+   "en:professional-roofing-with-standing-seam-hand-tools",
+   "de:professionelles-dachdecken-mit-stehfalz-handwerkzeugen",
+   "fr:couverture-professionnelle-avec-des-outils-manuels-pour-toitures-joint-debout"
+  ],
+  [
+   "tr:kenet-makinesi-ile-cati-kenetleme-hangi-alanlarda-kullanilir",
+   "en:roof-seaming-with-a-standing-seam-machine-in-which-areas-is-it-used",
+   "de:stehfalzmaschinen-im-dachbau-wo-werden-sie-eingesetzt",
+   "fr:les-machines-joint-debout-en-couverture-o-sont-elles-utilises"
+  ],
+  [
+   "tr:neden-cati-kenet-makinesi-almaliyim",
+   "en:why-should-i-have-a-standing-seam-profiling-machine"
+  ],
+  [
+   "en:lets-get-to-know-reis-standing-seam-technologies",
+   "de:lernen-wir-die-reis-stehfalz-technologien-kennen",
+   "fr:dcouvrons-les-techniques-de-joint-debout-reis",
+   "ru:krovelnyy-faltseprokatnyy-stanok-r-pro-25",
+   "hr:upoznajmo-reis-tehnologije-avova"
+  ]
+ ]
+}

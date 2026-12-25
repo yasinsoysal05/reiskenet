@@ -170,8 +170,12 @@ class AdminPostController extends Controller
         $post->schema = $request->input('schema');
         $post->blocks = $blocks->sanitizeForModule($request->input('blocks_json', '[]'), 'posts');
         if ($request->filled('published_at')) {
-            // Kartlarda görünen tarih.
-            $post->created_at = Carbon::parse($request->input('published_at'));
+            $date = Carbon::parse($request->input('published_at'));
+            // Google'a bildirilen tarih: yeni yazıda ya da tarih elle değiştirilince (tasarımla gelen yazıların tarihi gerçek değildir).
+            if (! $post->created_at || ! $post->created_at->isSameMinute($date)) {
+                $post->published_at = $date;
+            }
+            $post->created_at = $date;
         }
     }
 

@@ -158,5 +158,17 @@
  {
   "from": "/ger/product/Abwickelhaspel-ger",
   "to": "/ger/product/abwickelhaspel-ger"
+ },
+ {
+  "from": "/urun/r-pro-run-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-run-cati-kenet-makinesi"
+ },
+ {
+  "from": "/r-pro-run-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-run-cati-kenet-makinesi"
+ },
+ {
+  "from": "/cati-kenet-makineleri/r-pro-run-cati-kenet-makinesi",
+  "to": "/urunler/cati-kenet-makineleri/r-pro-run-cati-kenet-makinesi"
  }
 ]

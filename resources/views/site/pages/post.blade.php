@@ -6,7 +6,7 @@
     use App\Support\Site;
     use App\Support\SiteNavigation;
 
-    [$body, $toc] = \App\Support\Blog::prepare($post->bodyHtml());
+    [$body, $toc] = \App\Support\Blog::prepare(\App\Support\ImageVariants::rewriteHtml($post->bodyHtml()));
     $bodyLang = trim((string) $post->body_lang);
     $wa = Site::whatsapp();
     $contactUrl = $contactUrl ?? '';
@@ -15,7 +15,7 @@
 
 @section('content')
 <section class="ph ph--sm ph--post" aria-labelledby="h-sayfa">
-  @if ($hero = $post->heroUrl())<div class="ph__bg" aria-hidden="true"><img src="{{ $hero }}" alt="" fetchpriority="high" decoding="async"></div>@endif
+  @if ($hero = $post->heroUrl())<div class="ph__bg" aria-hidden="true"><img src="{{ $hero }}"{!! \App\Support\ImageVariants::attributes($hero, '100vw') !!} alt="" fetchpriority="high" decoding="async"></div>@endif
   <div class="container ph__body">
     <nav class="breadcrumb" aria-label="breadcrumb"><ol><li><a href="{{ Locales::home() }}">{{ __('Ana Sayfa') }}</a></li>@if ($listUrl)<li><a href="{{ $listUrl }}">{{ __('Blog') }}</a></li>@endif<li><span aria-current="page">{{ $post->title }}</span></li></ol></nav>
     <p class="eyebrow">{{ __('Blog') }}{{ $bodyLang !== '' ? ' · '.strtoupper($bodyLang) : '' }}</p>
@@ -28,7 +28,7 @@
     <article class="prose prose--post" @if ($bodyLang !== '') lang="{{ $bodyLang }}" @endif>{!! $body !!}</article>
     <aside class="art__side">
       @if (count($toc) >= 2)<nav class="toc" aria-label="{{ __('İçindekiler') }}"><p class="toc__t">{{ __('İçindekiler') }}</p>@foreach ($toc as $row)<a href="#{{ $row[0] }}">{{ $row[1] }}</a>@endforeach</nav>@endif
-      <div class="sidecta"><img src="/site/img/r-pro-25-plus-kenet-makinesi.webp" alt="" width="1208" height="765" loading="lazy" decoding="async"><h3>{{ __('Kenet çatı makinesi mi arıyorsunuz?') }}</h3><p>{{ __('R-Pro serisi için fiyat ve teslim süresini aynı gün bildirelim.') }}</p>@if ($contactUrl)<a class="btn btn--sm" href="{{ $contactUrl }}">{{ __('Bilgi alın') }}<svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>@endif @if ($wa)<a class="btn btn--sm btn--wa" href="{{ $wa }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>@endif @if ($productsUrl)<a class="link" href="{{ $productsUrl }}" style="color:#fff">{{ __('Ürünleri inceleyin') }}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>@endif</div>
+      <div class="sidecta"><img src="/site/img/r-pro-25-plus-kenet-makinesi.webp"{!! \App\Support\ImageVariants::attributes('/site/img/r-pro-25-plus-kenet-makinesi.webp', '(min-width: 1000px) 288px, 100vw') !!} alt="" width="1208" height="765" loading="lazy" decoding="async"><h3>{{ __('Kenet çatı makinesi mi arıyorsunuz?') }}</h3><p>{{ __('R-Pro serisi için fiyat ve teslim süresini aynı gün bildirelim.') }}</p>@if ($contactUrl)<a class="btn btn--sm" href="{{ $contactUrl }}">{{ __('Bilgi alın') }}<svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>@endif @if ($wa)<a class="btn btn--sm btn--wa" href="{{ $wa }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>@endif @if ($productsUrl)<a class="link" href="{{ $productsUrl }}" style="color:#fff">{{ __('Ürünleri inceleyin') }}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>@endif</div>
     </aside>
   </div>
   @if ($prev || $next)

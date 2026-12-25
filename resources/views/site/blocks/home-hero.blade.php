@@ -6,7 +6,8 @@
 @endphp
 <section {!! Ui::section($d, $block, 'hero is-dark', false) !!}>
 <div aria-hidden="true" class="hero__media">
-{!! Ui::img($d['image'], '', ['high' => true]) !!}
+{{-- Videonun posteri aynı dosyadır: küçük sürüm verilirse görsel iki kez iner. --}}
+{!! Ui::img($d['image'], '', ['high' => true] + ($video ? [] : ['sizes' => '100vw'])) !!}
 @if ($video)<video data-src="{{ $video }}" id="heroVideo" loop muted playsinline poster="{{ $poster }}" preload="none"></video>@endif
 </div>
 <div class="container hero__body">

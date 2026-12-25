@@ -22,10 +22,10 @@ class ImageVariantController extends Controller
         if (is_file($target)) {
             return response()->file($target, ['Content-Type' => 'image/webp', 'Cache-Control' => 'public, max-age=31536000, immutable']);
         }
-        abort_unless(is_file(storage_path('app/public/'.$relative)), 404);
+        abort_unless(is_file(ImageVariants::source($relative)), 404);
 
         app()->terminating(fn () => ImageVariants::generateWithSlot($width, $relative));
 
-        return redirect('/storage/'.$relative)->withHeaders(['Cache-Control' => 'no-store']);
+        return redirect(ImageVariants::original($relative))->withHeaders(['Cache-Control' => 'no-store']);
     }
 }

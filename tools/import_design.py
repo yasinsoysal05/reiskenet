@@ -15,6 +15,7 @@ veritabanı esas kaynaktır; bu betik yalnızca ilk kurulum içindir.
 """
 
 import ast
+import hashlib
 import json
 import os
 import re
@@ -506,6 +507,16 @@ def main():
     # Sitenin dilinden farklı dilde yazılmış yazılar (etiketi dil adı olanlar) blog listesine girmez, adresiyle açılır.
     tag_langs = {'English': 'en', 'Deutsch': 'de', 'Français': 'fr', 'Русский': 'ru', 'Hrvatski': 'hr'}
     posts = []
+    old_images = ROOT / 'public' / 'site' / 'img' / 'canli'
+
+    def local_images(html):
+        # Eski sitedeki görsel: tasarımda dosya adının sonu, adresin md5'inin ilk 5 karakteridir. Biri tasarımda yoktur, yerine kullanılan görsel konur.
+        def swap(m):
+            found = sorted(old_images.glob('*-' + hashlib.md5(m[0].encode()).hexdigest()[:5] + '.webp'))
+            name = found[0].name if found else 'cati-kenet-makineleri-a3cdc.webp' if '/151515.png-' in m[0] else None
+            return '/site/img/canli/' + name if name else m[0]
+        return re.sub(r'https://(?:www\.)?reiskenet\.com\.tr/images/product/[^"\s]+', swap, html)
+
     for q in json.loads((seed / 'posts.json').read_text(encoding='utf-8')):
         tag = q.get('card_tag') or q.get('tag') or ''
         body_lang = q.get('body_lang') or tag_langs.get(tag, '')
@@ -516,7 +527,7 @@ def main():
             'summary': q.get('excerpt') or '', 'cover_image': site_paths('"' + (q.get('img') or ''))[1:],
             'hero_image': site_paths('"' + (q.get('hero_img') or ''))[1:],
             'body_lang': body_lang,
-            'html': clean_html(q.get('html') or ''),
+            'html': local_images(clean_html(q.get('html') or '')),
             'meta_title': q.get('meta_title') or q['title'], 'meta_description': q.get('description') or '',
             'order': int(q.get('sort') or 0), 'in_list': bool(q.get('in_list', True)) and not body_lang,
         })
@@ -557,6 +568,12 @@ def main():
         tr = strings['tr'][key]
         if isinstance(tr, str) and '<' not in tr:
             dictionary.setdefault(tr, {'en': strings['en'].get(key, ''), 'de': strings['de'].get(key, '')})
+
+    # Tasarımda yönlendirmesi olmayan eski adres (R-Pro Run)
+    run = 'r-pro-run-cati-kenet-makinesi'
+    for prefix in ('/urun/', '/', '/cati-kenet-makineleri/'):
+        if not any(r['from'] == prefix + run for r in redirects):
+            redirects.append({'from': prefix + run, 'to': '/urunler/cati-kenet-makineleri/' + run})
 
     def dump(name, data):
         (OUT / f'{name}.json').write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')

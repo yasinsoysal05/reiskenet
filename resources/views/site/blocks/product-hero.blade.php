@@ -49,7 +49,7 @@
         @if ($count > 1)
         <div class="gallery__thumbs" role="group" aria-label="{{ __('Küçük resimler') }}">
           @foreach ($gallery as $i => $g)
-          <button class="gallery__thumb" type="button" @if ($i === 0) aria-current="true" @endif @if ($g['size']) data-w="{{ $g['size'][0] }}" data-h="{{ $g['size'][1] }}" @endif @if (! empty($g['photo'])) data-photo @endif><img src="{{ $g['src'] }}" alt="{{ $g['alt'] }}" @if ($g['size']) width="{{ $g['size'][0] }}" height="{{ $g['size'][1] }}" @endif {!! $i > 0 ? 'loading="lazy" ' : '' !!}decoding="async"></button>
+          <button class="gallery__thumb" type="button" @if ($i === 0) aria-current="true" @endif @if ($g['size']) data-w="{{ $g['size'][0] }}" data-h="{{ $g['size'][1] }}" @endif @if (! empty($g['photo'])) data-photo @endif><img src="{{ $g['src'] }}"{!! \App\Support\ImageVariants::attributes($g['src'], '80px') !!} alt="{{ $g['alt'] }}" @if ($g['size']) width="{{ $g['size'][0] }}" height="{{ $g['size'][1] }}" @endif {!! $i > 0 ? 'loading="lazy" ' : '' !!}decoding="async"></button>
           @if ($i === 0 && $video !== '')
           <button class="gallery__thumb gallery__thumb--video" type="button" data-video="{{ $video }}" data-w="640" data-h="360" data-photo><img src="{{ $videoImage }}" alt="{{ $videoTitle }}" width="640" height="360" loading="lazy" decoding="async"><span class="gt-play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span></button>
           @endif

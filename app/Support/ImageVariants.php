@@ -11,6 +11,8 @@ use Intervention\Image\Laravel\Facades\Image;
  * sonraki isteklerde web sunucusu tarafından doğrudan (statik) sunulur. Böylece 1080×1080 / 2 MB'lık bir PNG kapak,
  * 289 px'lik kartta ≈ 40 KB'lık WebP olarak iner.
  *
+ * Kaynak: panelden yüklenenler (/storage/uploads/…) ve tasarımın görselleri (/site/img/…).
+ *
  * Adres: /storage/v/{genişlik}/uploads/…/dosya.png.webp  (rota: ImageVariantController; genişlik WIDTHS içinden olmalı)
  */
 final class ImageVariants
@@ -22,10 +24,18 @@ final class ImageVariants
 
     public const QUALITY = 80;
 
-    /** Küçültülebilir mi? Yerel /storage/uploads/ altındaki jpg / png / webp (gif animasyonlu olabilir, svg zaten vektör). */
+    /** Şablonlardaki `srcset` genişlikleri ve bu görsellerin en küçük dosya boyutu (daha hafif görsel olduğu gibi iner). */
+    public const RESPONSIVE = [160, 320, 480, 640, 800, 1000, 1600];
+
+    private const RESPONSIVE_MIN_BYTES = 12 * 1024;
+
+    /** Kapalıyken attributes() boş döner: tasarımın HTML'iyle karşılaştırma yapan HtmlBlockConverter kapatır. */
+    public static bool $responsive = true;
+
+    /** Küçültülebilir mi? /storage/uploads/ ve /site/img/ altındaki jpg / png / webp (gif animasyonlu olabilir, svg zaten vektör). */
     public static function eligible(string $src): bool
     {
-        return (bool) preg_match('#^/storage/uploads/[^?\#]+\.(?:jpe?g|png|webp)$#i', $src);
+        return (bool) preg_match('#^/(?:storage/uploads|site/img)/[^?\#]+\.(?:jpe?g|png|webp)$#i', $src);
     }
 
     /** İstenen genişliği (CSS pikseli × yoğunluk) izin verilen en yakın büyük genişliğe yuvarlar. */
@@ -44,7 +54,7 @@ final class ImageVariants
     public static function info(string $relative): array
     {
         return Cache::rememberForever('imgv:'.md5($relative), function () use ($relative) {
-            $path = storage_path('app/public/'.$relative);
+            $path = self::source($relative);
             $size = is_file($path) ? @getimagesize($path) : false;
 
             return $size ? [(int) $size[0], (int) @filesize($path)] : [0, 0];
@@ -60,7 +70,7 @@ final class ImageVariants
         if (! self::eligible($src)) {
             return $src;
         }
-        $relative = substr($src, strlen('/storage/'));
+        $relative = self::relative($src);
         $target = self::snap($width);
         [$original, $bytes] = self::info($relative);
         // okunamayan dosya ya da zaten hafif görsel (logo, simge, küçük resim): sürüm üretmeye değmez. Ağır dosya, genişliği hedeften
@@ -78,7 +88,7 @@ final class ImageVariants
         if (! self::eligible($src)) {
             return '';
         }
-        $relative = substr($src, strlen('/storage/'));
+        $relative = self::relative($src);
         [$original] = self::info($relative);
         $parts = [];
         foreach (array_unique(array_map([self::class, 'snap'], $widths)) as $w) {
@@ -90,15 +100,47 @@ final class ImageVariants
         return implode(', ', $parts);
     }
 
-    /** Genişlik izinli, yol `uploads/…` altında bir jpg / png / webp mi (".." yok)? */
+    /** Genişlik izinli, yol `uploads/…` ya da `site/img/…` altında bir jpg / png / webp mi (".." yok)? */
     public static function valid(int $width, string $relative): bool
     {
-        return in_array($width, self::WIDTHS, true) && ! str_contains($relative, '..') && (bool) preg_match('#^uploads/.+\.(?:jpe?g|png|webp)$#i', $relative);
+        return in_array($width, self::WIDTHS, true) && ! str_contains($relative, '..') && (bool) preg_match('#^(?:uploads|site/img)/.+\.(?:jpe?g|png|webp)$#i', $relative);
     }
 
     public static function path(int $width, string $relative): string
     {
         return storage_path('app/public/v/'.$width.'/'.$relative.'.webp');
+    }
+
+    /** Özgün dosya: `uploads/…` yükleme diskinde, `site/img/…` tasarım klasöründe. */
+    public static function source(string $relative): string
+    {
+        return str_starts_with($relative, 'site/') ? public_path($relative) : storage_path('app/public/'.$relative);
+    }
+
+    /** Özgün görselin adresi. */
+    public static function original(string $relative): string
+    {
+        return str_starts_with($relative, 'site/') ? '/'.$relative : '/storage/'.$relative;
+    }
+
+    private static function relative(string $src): string
+    {
+        return str_starts_with($src, '/storage/') ? substr($src, strlen('/storage/')) : ltrim($src, '/');
+    }
+
+    /**
+     * Şablondaki <img> için ` srcset="…" sizes="…"`; tarayıcı ekrana yeten en küçük sürümü indirir. `src` özgün görsel olarak kalır.
+     * $sizes: görselin ekrandaki genişliği ("(min-width: 1000px) 400px, 100vw"). Hafif ya da küçültülemeyen görselde boş döner.
+     */
+    public static function attributes(string $src, string $sizes): string
+    {
+        if (! self::$responsive || ! self::eligible($src)) {
+            return '';
+        }
+        [$original, $bytes] = self::info(self::relative($src));
+        $srcset = $bytes < self::RESPONSIVE_MIN_BYTES ? '' : self::srcset($src, array_filter(self::RESPONSIVE, fn ($w) => $w <= $original * .9));
+
+        return $srcset === '' ? '' : ' srcset="'.e($srcset.', '.$src.' '.$original.'w').'" sizes="'.e($sizes).'"';
     }
 
     /** Sürüm dosyasını (yoksa) üretir. @return string|null mutlak yol; kaynak yoksa / üretilemezse null */
@@ -107,7 +149,7 @@ final class ImageVariants
         if (! self::valid($width, $relative)) {
             return null;
         }
-        $source = storage_path('app/public/'.$relative);
+        $source = self::source($relative);
         $target = self::path($width, $relative);
         if (is_file($target)) {
             return $target;
@@ -170,13 +212,13 @@ final class ImageVariants
      */
     public static function rewriteHtml(string $html): string
     {
-        if (stripos($html, '/storage/uploads/') === false) {
+        if (stripos($html, '/storage/uploads/') === false && stripos($html, '/site/img/') === false) {
             return $html;
         }
 
         return preg_replace_callback('#<img\b[^>]*>#i', function (array $m) {
             $tag = $m[0];
-            if (! preg_match('#\bsrc="(/storage/uploads/[^"]+)"#i', $tag, $src) || ! self::eligible($src[1]) || stripos($tag, 'srcset=') !== false) {
+            if (! preg_match('#\bsrc="(/(?:storage/uploads|site/img)/[^"]+)"#i', $tag, $src) || ! self::eligible($src[1]) || stripos($tag, 'srcset=') !== false) {
                 return $tag;
             }
             $shown = preg_match('#\bwidth="(\d{2,4})"#i', $tag, $w) ? (int) $w[1] : 0;

@@ -94,7 +94,7 @@ class Ui
         return 'href="'.e($url).'"'.($blank ? ' rel="noopener" target="_blank"' : '');
     }
 
-    /** Görsel etiketi; genişlik / yükseklik dosyadan okunur (yüklenirken sayfa kaymaz). Seçenekler: class, style, high (ilk ekran), eager. */
+    /** Görsel etiketi; genişlik / yükseklik dosyadan okunur (yüklenirken sayfa kaymaz). Seçenekler: class, style, high (ilk ekran), eager, sizes (ekrandaki genişlik). */
     public static function img(mixed $value, ?string $alt = '', array $o = []): string
     {
         $src = Site::media($value);
@@ -109,6 +109,7 @@ class Ui
             .(! empty($o['high']) ? ' fetchpriority="high"' : (empty($o['eager']) ? ' loading="lazy"' : ''))
             .($size ? ' width="'.$size[0].'" height="'.$size[1].'"' : '')
             .(! empty($o['style']) ? ' style="'.e($o['style']).'"' : '')
+            .\App\Support\ImageVariants::attributes($src, $o['sizes'] ?? '(min-width: 1000px) 640px, 100vw')
             .' src="'.e($src).'">';
     }
 

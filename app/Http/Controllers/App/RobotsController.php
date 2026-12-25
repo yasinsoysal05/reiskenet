@@ -74,7 +74,7 @@ class RobotsController extends Controller
 
         if (SeoHelper::isSitemapEnabled()) {
             $lines[] = 'Sitemap: '.url('/sitemap.xml');
-            foreach (\App\Support\Locales::published() as $locale) {
+            foreach (\App\Support\Locales::withContent() as $locale) {
                 $lines[] = 'Sitemap: '.url('/sitemap-'.$locale.'.xml');
             }
             $lines[] = '';
