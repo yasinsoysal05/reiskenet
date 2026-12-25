@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\Redirect;
 use App\Services\BlockService;
 use App\Support\PageCache;
 use App\Traits\SavesContent;
@@ -123,16 +124,23 @@ class AdminProductController extends Controller
             'schema' => 'nullable|string',
             'status' => 'required|in:active,draft',
             'order' => 'nullable|integer|min:0',
-        ], [], [
+        ], ['slug.unique' => 'Bu adres başka bir üründe kullanılıyor (çöp kutusundaki ürünler dahil).'], [
             'title' => 'Ürün adı', 'slug' => 'Adres (slug)', 'product_category_id' => 'Kategori', 'cover_image_id' => 'Kart / menü görseli',
         ]);
 
+        $isNew = ! $product->exists;
+        $before = ! $isNew && $product->status === 'active' ? $product->url() : null;
         $product->fill(collect($data)->except('order')->all());
         $product->order = (int) ($data['order'] ?? $product->order ?? 0);
         $product->show_in_menu = $request->boolean('show_in_menu');
         $product->card_photo = $request->boolean('card_photo');
         $product->blocks = $blocks->sanitizeForModule($request->input('blocks_json', '[]'), 'products');
         $product->save();
+        if ($before !== null) {
+            Redirect::moved($before, $product->unsetRelation('category')->url());
+        } elseif ($isNew) {
+            Redirect::release($product->url());
+        }
         PageCache::flush();
     }
 

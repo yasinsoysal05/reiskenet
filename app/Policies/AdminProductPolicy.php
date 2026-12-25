@@ -40,6 +40,16 @@ class AdminProductPolicy
         return $user->id === $item->user_id;
     }
 
+    public function restore(User $user, Model $item)
+    {
+        return $user->id === $item->user_id;
+    }
+
+    public function forceDelete(User $user, Model $item)
+    {
+        return $user->id === $item->user_id;
+    }
+
     public function delete(User $user, Model $item)
     {
         return $user->id === $item->user_id;

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProductCategory;
+use App\Models\Redirect;
 use App\Services\BlockService;
 use App\Support\PageCache;
 use App\Traits\SavesContent;
@@ -91,12 +92,19 @@ class AdminProductCategoryController extends Controller
             'schema' => 'nullable|string',
             'status' => 'required|in:active,draft',
             'order' => 'nullable|integer|min:0',
-        ], [], ['title' => 'Kategori adı', 'slug' => 'Adres (slug)', 'cover_image_id' => 'Kapak görseli']);
+        ], ['slug.unique' => 'Bu adres başka bir kategoride kullanılıyor (çöp kutusundaki kategoriler dahil).'], ['title' => 'Kategori adı', 'slug' => 'Adres (slug)', 'cover_image_id' => 'Kapak görseli']);
 
+        $isNew = ! $category->exists;
+        $before = ! $isNew && $category->status === 'active' ? $category->url() : null;
         $category->fill(collect($data)->except('order')->all());
         $category->order = (int) ($data['order'] ?? $category->order ?? 0);
         $category->blocks = $blocks->sanitizeForModule($request->input('blocks_json', '[]'), 'product_categories');
         $category->save();
+        if ($before !== null) {
+            Redirect::moved($before, $category->url(), true);
+        } elseif ($isNew) {
+            Redirect::release($category->url());
+        }
         PageCache::flush();
     }
 }

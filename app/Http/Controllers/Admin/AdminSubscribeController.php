@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Contact;
 use App\Models\Subscribe;
 use Illuminate\Http\Request;
 
@@ -11,6 +12,8 @@ class AdminSubscribeController extends Controller
 {
     public function index(Request $request)
     {
+        $this->authorize('view', Contact::class);
+
         $subscribers = Subscribe::query()
             ->when($request->input('search'), fn ($q, $term) => $q->where('email', 'like', '%'.$term.'%'))
             ->latest()
@@ -30,6 +33,8 @@ class AdminSubscribeController extends Controller
 
     public function exportCsv()
     {
+        $this->authorize('view', Contact::class);
+
         $rows = Subscribe::query()->latest()->get(['email', 'created_at']);
 
         return response()->streamDownload(function () use ($rows) {

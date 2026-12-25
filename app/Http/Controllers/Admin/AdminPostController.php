@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Post;
+use App\Models\Redirect;
 use App\Services\BlockService;
 use App\Support\PostKind;
 use App\Traits\SavesContent;
@@ -99,6 +100,7 @@ class AdminPostController extends Controller
         $post->postslug_id = $this->createSlugFor('Postslug', $post, $this->kind(), $request->input('permalink'));
         $post->saveQuietly();
         static::assignToSlug('Postslug', $post->postslug_id, $post->id);
+        Redirect::release($post->url());
 
         return redirect($this->home())->with('success', $this->message('created'));
     }
@@ -118,10 +120,14 @@ class AdminPostController extends Controller
         $this->ensureKind($post);
         $this->validatePost($request);
 
+        $before = $post->status === 'active' && $post->postslug ? $post->url() : null;
         $this->fill($post, $request, $blocks);
         $post->meta_id = $this->saveMetaFor($post, $request);
         $this->changeSlugFor('Postslug', $post, $this->kind(), $post->postslug_id, $request->input('permalink'));
         $post->save();
+        if ($before !== null) {
+            Redirect::moved($before, $post->unsetRelation('postslug')->url());
+        }
 
         return redirect($this->home())->with('success', $this->message('updated'));
     }
@@ -172,6 +178,8 @@ class AdminPostController extends Controller
     // Versiyon Yönetimi Metodları
     public function createVersion(Request $request, Post $post): \Illuminate\Http\JsonResponse
     {
+        $this->authorize('update', $post);
+
         try {
             $description = $request->input('description', 'Otomatik yedek');
             
@@ -210,6 +218,8 @@ class AdminPostController extends Controller
 
     public function getVersions(Post $post): \Illuminate\Http\JsonResponse
     {
+        $this->authorize('update', $post);
+
         try {
             $versions = $post->versions()->orderBy('created_at', 'desc')->get();
 
@@ -227,6 +237,8 @@ class AdminPostController extends Controller
 
     public function restoreVersion(Request $request, Post $post): \Illuminate\Http\JsonResponse
     {
+        $this->authorize('update', $post);
+
         try {
             $versionId = $request->input('version_id');
 
@@ -251,6 +263,8 @@ class AdminPostController extends Controller
 
     public function deleteVersion(Request $request, Post $post): \Illuminate\Http\JsonResponse
     {
+        $this->authorize('update', $post);
+
         try {
             $versionId = $request->input('version_id');
             $version = $post->versions()->find($versionId);
@@ -285,6 +299,8 @@ class AdminPostController extends Controller
 
     public function compareVersions(Request $request, Post $post): \Illuminate\Http\JsonResponse
     {
+        $this->authorize('update', $post);
+
         try {
             $version1Id = $request->input('version1_id');
             $version2Id = $request->input('version2_id');

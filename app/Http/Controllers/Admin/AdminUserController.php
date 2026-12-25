@@ -62,8 +62,13 @@ class AdminUserController extends Controller
 
         $user->save();
 
-        Mail::to($user->email)
-            ->queue(new UserCreatedSendInfo($user, $request->input('password')));
+        try {
+            Mail::to($user->email)->queue(new UserCreatedSendInfo($user, $request->input('password')));
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect($this->redirectTo)->with('success', __('admin.UserCreated').' Bilgilendirme e-postası gönderilemedi; giriş bilgilerini kendiniz iletin.');
+        }
 
         return redirect($this->redirectTo)->with('success', __('admin.UserCreated'));
     }
@@ -82,7 +87,8 @@ class AdminUserController extends Controller
 
         $user->user_name = $request->input('user_name');
         $user->email = $request->input('email');
-        if( $request->input('role')) {
+        // Rolü yalnızca kullanıcı yönetebilenler değiştirir; kimse kendi rolünü, hiç kimse site sahibinin rolünü değiştiremez.
+        if ($request->input('role') && auth()->user()->can('changeRole', $user)) {
             $user->role = $request->input('role');
         }
 

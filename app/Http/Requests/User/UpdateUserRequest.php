@@ -26,8 +26,8 @@ class UpdateUserRequest extends FormRequest
     {
         return [
             'user_name' => 'required|string|max:60',
-            'email' => 'required|email|max:100',
-            'role' => 'required_if:role,==,admin|in:' . implode(',', User::roles()),
+            'email' => ['required', 'email', 'max:100', \Illuminate\Validation\Rule::unique('users', 'email')->ignore($this->route('user'))],
+            'role' => 'nullable|in:' . implode(',', User::roles()),
         ];
     }
 }

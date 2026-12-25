@@ -51,7 +51,7 @@ class Page extends Model
   /** Başlık bölümü dışında gösterilecek içerik yok mu? (içeriği henüz girilmemiş iskelet sayfalar) */
   public function hasNoContent(): bool
   {
-    if ($this->type === 'home') {
+    if (in_array($this->type, ['home', 'not_found'], true)) { // 404 sayfası yalnızca başlık bölümünden oluşur
       return false;
     }
     foreach ((array) $this->blocks as $block) {

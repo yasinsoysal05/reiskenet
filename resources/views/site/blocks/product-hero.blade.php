@@ -73,7 +73,7 @@
         </ul>
         @endif
         <div class="pdp__cta">
-          <a class="btn" href="#iletisim">{{ __('Bilgi Alın') }}<svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn" href="{{ isset($ctx['product']) ? \App\Support\Site::contactHref($ctx['product']->blocks) : '#iletisim' }}">{{ __('Bilgi Alın') }}<svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           @if ($wa = $product->whatsapp())<a class="btn btn--wa" href="{{ $wa }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>{{ __("WhatsApp'tan Sor") }}</a>@endif
           @if ($d['brochure'])<a class="btn btn--ghost" href="{{ Site::media($d['brochure']) }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>{{ $d['brochure_label'] ?: __('Katalog İndir') }}</a>@endif
           @if ($video !== '')<a class="btn btn--ghost" href="#video"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>{{ __('Videoyu İzle') }}</a>@endif

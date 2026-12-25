@@ -33,6 +33,12 @@ class Localization
             $locale = (string) $request->input('locale');
         }
 
+        // Ön yüz formları (/form/...) adresinde dil taşımaz: gönderildikleri sayfanın adresinden bulunur ("sayfa" alanı).
+        if ($request->is('form/*') && ! $request->filled('locale')) {
+            $page = is_string($request->input('sayfa')) ? $request->input('sayfa') : (string) $request->headers->get('referer');
+            $locale = Locales::fromSegment(explode('/', trim((string) parse_url($page, PHP_URL_PATH), '/'))[0]);
+        }
+
         App::setLocale($locale);
         Carbon::setLocale($locale);
         // Oturumdaki appLocale, dil bağımlı yardımcılar için tutulur.

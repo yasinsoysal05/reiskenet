@@ -257,6 +257,55 @@ class Site
         return 'https://wa.me/'.$number.($text !== '' ? '?text='.rawurlencode($text) : '');
     }
 
+    /** Google etiketi (Ayarlar › Entegrasyonlar): yalnızca kimlik girildiyse (G-…, AW-…, GTM-…) kodu üretilir, hazır kod girildiyse aynen basılır. */
+    public static function googleTag(): string
+    {
+        $value = trim((string) self::setting('site_gtag', ''));
+        if (preg_match('/^GTM-[A-Z0-9]+$/i', $value)) {
+            return "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{$value}');</script>";
+        }
+        if (preg_match('/^[A-Z]{1,3}-[A-Z0-9-]+$/i', $value)) {
+            return "<script async src=\"https://www.googletagmanager.com/gtag/js?id={$value}\"></script>\n"
+                ."<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{$value}');</script>";
+        }
+
+        return str_contains($value, '<') ? $value : '';
+    }
+
+    /** Özel CSS / JavaScript alanı: etiketsiz yazılan kod kendi etiketine alınır (yoksa sayfada düz yazı olarak görünür). */
+    public static function customCode(string $name, string $tag): string
+    {
+        $value = trim((string) self::setting($name, ''));
+
+        return $value === '' || preg_match('/<(script|style|link|meta|noscript|!--)/i', $value) ? $value : "<{$tag}>\n{$value}\n</{$tag}>";
+    }
+
+    /** Dilin yayındaki iletişim sayfası; yoksa boş. */
+    public static function contactUrl(?string $lang = null): string
+    {
+        static $urls = [];
+        $lang ??= Locales::current();
+
+        return $urls[$lang] ??= (function () use ($lang) {
+            $page = \App\Models\Page::query()->where('language_code', $lang)->where('status', 'active')
+                ->whereHas('pageslug', fn ($q) => $q->whereIn('url', ['iletisim', 'contact', 'kontakt']))->first();
+
+            return $page ? Locales::url($page) : '';
+        })();
+    }
+
+    /** "Bilgi alın" bağlantısı: sayfada bilgi formu varsa ona iner, yoksa iletişim sayfasına gider. */
+    public static function contactHref($blocks): string
+    {
+        foreach (app(\App\Services\BlockService::class)->visible($blocks ?? []) as $block) {
+            if ($block['type'] === 'contact-form' && in_array((string) ($block['data']['anchor'] ?? ''), ['', 'iletisim'], true)) {
+                return '#iletisim';
+            }
+        }
+
+        return self::contactUrl() ?: '#iletisim';
+    }
+
     public static function privacyUrl(): string
     {
         return self::localized('privacy_url') ?: Locales::home();

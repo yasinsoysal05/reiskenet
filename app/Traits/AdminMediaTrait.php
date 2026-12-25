@@ -10,6 +10,8 @@ trait AdminMediaTrait
     private function mediaToSlug($name)
     {
         $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        // Dosya, adındaki uzantıyla herkese açık klasöre yazılır: yalnızca medya uzantıları kabul edilir (.php, .html… olmaz).
+        abort_unless(in_array($extension, \App\Support\MediaProcessor::UPLOAD_TYPES, true), 422, 'Bu dosya türü yüklenemez.');
         $base = \Illuminate\Support\Str::slug(pathinfo($name, PATHINFO_FILENAME)) ?: 'gorsel';
         $dir = 'public/uploads/'.date('Y').'/'.date('m').'/';
 

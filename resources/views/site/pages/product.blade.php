@@ -7,7 +7,7 @@
 
 @section('after_main')
 <div class="mbar" role="region" aria-label="{{ __('Hızlı iletişim') }}">
-  <a class="btn btn--sm" href="#iletisim">{{ __('Bilgi Alın') }}</a>
+  <a class="btn btn--sm" href="{{ \App\Support\Site::contactHref($blocks) }}">{{ __('Bilgi Alın') }}</a>
   @if ($wa = $product->whatsapp())<a class="btn btn--sm btn--wa" href="{{ $wa }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>@endif
 </div>
 @endsection

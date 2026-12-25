@@ -58,7 +58,7 @@ class AdminHomeController extends Controller
         'week' => \App\Models\Contact::query()->where('created_at', '>=', now()->subDays(7))->count(),
         'total' => \App\Models\Contact::count(),
       ],
-      'mediaCount' => $this->countAllFiles(),
+      'mediaCount' => \App\Models\Media::query()->count(), // küçük resim dosyaları sayılmaz
       'mediaTotalSize' => $this->getSizeAllFiles(),
       'latestContacts' => \App\Models\Contact::query()->latest()->limit(6)->get(),
       'recentPages' => (clone $pages)->with('pageslug', 'parent.pageslug')->latest('updated_at')->limit(6)->get(),

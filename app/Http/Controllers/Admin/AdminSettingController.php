@@ -12,13 +12,13 @@ use App\Support\FooterLayout;
 use App\Support\Locales;
 use App\Support\Site;
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\CheckRedirectUrl;
 use App\Http\Requests\Setting\StoreSettingRedirectRequest;
 use App\Http\Requests\Setting\UpdateSettingGeneralRequest;
 use App\Http\Requests\Setting\UpdateSettingPermalinksRequest;
 use App\Http\Requests\Setting\UpdateSettingResourcesRequest;
 use App\Http\Requests\Setting\UpdateSettingSocialMediasRequest;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
 
 class AdminSettingController extends Controller
 {
@@ -284,6 +284,8 @@ class AdminSettingController extends Controller
 
     public function updateSocialMedias(UpdateSettingSocialMediasRequest $request)
     {
+        $this->authorize('update', Setting::class);
+
         $socialMedias = SocialMedia::all();
 
         foreach ($socialMedias as $socialMedia) {
@@ -348,48 +350,49 @@ class AdminSettingController extends Controller
 
     public function updateResources(UpdateSettingResourcesRequest $request)
     {
-        $siteGtag = Setting::where('option_name', 'site_gtag')->first();
-        $siteGtag->option_value = $request->input('gtag');
-        $siteGtag->save();
+        $this->authorize('update', Setting::class);
 
-        $importJs = Setting::where('option_name', 'import_javascript')->first();
-        $importJs->option_value = $request->input('import_js');
-        $importJs->save();
-
-        $importCss = Setting::where('option_name', 'import_css')->first();
-        $importCss->option_value = $request->input('import_css');
-        $importCss->save();
+        foreach (['site_gtag' => 'gtag', 'import_javascript' => 'import_js', 'import_css' => 'import_css'] as $name => $field) {
+            Setting::query()->updateOrCreate(['option_name' => $name], ['option_value' => $request->input($field)]);
+        }
 
         return redirect()->route('settings.resources.edit')->with('success', __('admin.ResourcesUpdated'));
     }
 
     public function createRedirect(StoreSettingRedirectRequest $request)
     {
-        $parts[] = '';
-        $parts = array_merge($parts, explode("/", $request->input('url')));
-        if (in_array('admin', $parts)) {
-            Session::flash('error', __('admin.AdminRedirectWarning'));
-        } else {
-            $redirect = new Redirect;
-            $redirect->url = str_replace(url(''), '', $request->input('url'));
-            $redirect->redirect_url = str_replace(url(''), '', $request->input('redirect_url'));
+        $this->authorize('update', Setting::class);
 
-            $redirect->save();
-
-            if ($redirect) {
-                Session::flash('success', __('admin.RedirectCreated'));
-            }
+        $clean = fn (string $url) => trim(str_starts_with(trim($url), url('').'/') ? substr(trim($url), strlen(url(''))) : trim($url));
+        $path = CheckRedirectUrl::normalize($request->input('url'));
+        if (str_ends_with($request->input('url'), '/*') && ! str_ends_with($path, '/*')) {
+            $path .= '/*';
+        }
+        $target = $clean($request->input('redirect_url'));
+        if (! preg_match('#^(https?://|/)#i', $target)) {
+            $target = '/'.$target;
         }
 
-        return redirect()->route('redirects');
+        if ($path === '/admin' || str_starts_with($path, '/admin/')) {
+            return redirect()->route('redirects')->with('error', __('admin.AdminRedirectWarning'));
+        }
+        $sameSite = ! preg_match('#^https?://#i', $target);
+        if ($path === '/' || ($sameSite && CheckRedirectUrl::normalize($target) === $path)) {
+            return back()->withInput()->with('error', $path === '/' ? 'Ana sayfa yönlendirilemez.' : 'Bir adres kendisine yönlendirilemez.');
+        }
+
+        // Aynı eski adres ikinci kez girilirse kayıt güncellenir (iki kayıttan hangisinin geçerli olduğu belirsiz kalırdı).
+        Redirect::query()->updateOrCreate(['url' => $path], ['redirect_url' => $target]);
+
+        return redirect()->route('redirects')->with('success', __('admin.RedirectCreated'));
     }
 
     public function destroyRedirect($id)
     {
-        $redirect = Redirect::find($id);
-        $redirect->delete();
+        $this->authorize('update', Setting::class);
 
-        Session::flash('success', __('admin.RedirectDeleted'));
+        Redirect::query()->findOrFail($id)->delete();
+
         return redirect(route('redirects'))->with('success', __('admin.RedirectDeleted'));
     }
 

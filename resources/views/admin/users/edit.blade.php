@@ -44,7 +44,7 @@
                                     @endif
                                 </div>
                             </div>
-                            @if ($user->isAdmin())
+                            @can('changeRole', $user)
                                 <div class=" row">
                                     <label for="role"
                                         class="col-md-4 col-form-label text-md-right">{{ __('admin.Role') }}</label>
@@ -68,11 +68,11 @@
                                         @endif
                                     </div>
                                 </div>
-                            @endif
+                            @endcan
                             <div class=" row mb-0">
                                 <div class="col-md-6 offset-md-4">
                                     <button type="submit" name="editInfo" class="btn btn-primary">
-                                        {{ __('Save') }}
+                                        {{ __('admin.SaveChanges') }}
                                     </button>
                                 </div>
                             </div>
@@ -80,7 +80,7 @@
                     </div>
                 </div>
 
-                @can('updatePwd', Auth::user())
+                @can('updatePwd', $user)
                     <div class="card">
                         <div class="card-header">
                             {{ __('admin.ChangePassword') }}
@@ -130,7 +130,7 @@
                                 <div class=" row mb-0">
                                     <div class="col-md-6 offset-md-4">
                                         <button type="submit" name="editPwd" class="btn btn-primary">
-                                            {{ __('Save') }}
+                                            {{ __('admin.SaveChanges') }}
                                         </button>
                                     </div>
                                 </div>

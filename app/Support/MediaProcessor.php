@@ -17,6 +17,8 @@ use Intervention\Image\Laravel\Facades\Image;
 class MediaProcessor
 {
     /** Yüklenen görselin en uzun kenarı bundan büyükse küçültülür. */
+    /** Kütüphaneye yüklenebilen dosya türleri. */
+    public const UPLOAD_TYPES = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'mp4', 'webm', 'pdf', 'mp3', 'm4a', 'ogg', 'wav'];
     public const MAX_EDGE = 2560;
 
     /** Editör küçük resminin genişliği (px). */

@@ -43,6 +43,8 @@ class AdminMediaController extends Controller
 
     public function storeAjax(Request $request)
     {
+        $request->validate(['file' => 'required|file|max:51200|mimes:'.implode(',', \App\Support\MediaProcessor::UPLOAD_TYPES)], [], ['file' => 'Dosya']);
+
         $media = $this->storeMedia($request->file('file'));
 
         $media->image = str_replace('public/', '/storage/', $media->image);
@@ -62,6 +64,7 @@ class AdminMediaController extends Controller
 
     public function update(UpdateMediaRequest $request, Media $media)
     {
+        $this->authorize('update', $media);
         $media->title = $request->input('title');
         $media->description = $request->input('content');
         $media->caption = $request->input('caption');
@@ -73,7 +76,8 @@ class AdminMediaController extends Controller
 
     public function updateAjax(UpdateMediaRequest $request, $id)
     {
-        $media = Media::find($id);
+        $media = Media::findOrFail($id);
+        $this->authorize('update', $media);
 
         $media->title = $request->input('title');
         $media->description = $request->input('content');
@@ -86,7 +90,8 @@ class AdminMediaController extends Controller
 
     public function deleteAjax(Request $request)
     {
-        $media = Media::find($request->data_id);
+        $media = Media::findOrFail($request->data_id);
+        $this->authorize('delete', $media);
         $media->delete();
 
         if ($media) {
@@ -98,6 +103,7 @@ class AdminMediaController extends Controller
 
     public function destroy(Media $media)
     {
+        $this->authorize('delete', $media);
         $media->delete();
         return redirect($this->redirectTo)->with('success', __('admin.MediaDeleted'));
     }
@@ -298,7 +304,7 @@ class AdminMediaController extends Controller
             $deletedCount = 0;
             foreach ($ids as $id) {
                 $media = Media::find($id);
-                if ($media) {
+                if ($media && $request->user()->can('delete', $media)) {
                     // Delete file from storage
                     if (Storage::exists($media->image)) {
                         Storage::delete($media->image);
@@ -327,9 +333,10 @@ class AdminMediaController extends Controller
      */
     public function deleteAjaxById($id)
     {
+        $media = Media::findOrFail($id);
+        $this->authorize('delete', $media);
+
         try {
-            $media = Media::findOrFail($id);
-            
             // Delete file from storage
             if (Storage::exists($media->image)) {
                 Storage::delete($media->image);

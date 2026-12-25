@@ -10,7 +10,6 @@ use App\Models\Module;
 use App\Models\Meta; 
 use App\Models\Route; 
 use App\Models\Language;
-use App\Models\Tab;
 use App\Models\Trash; 
 
 use App\Traits\AdminSlugTrait;
@@ -70,22 +69,9 @@ class AdminTrashRecoveryController extends Controller
         
         $this->authorize('forceDelete', $data);
         
-        if ($data->trashed()) {
-     
-            if($data->singleVariable == 'page' || $data->singleVariable == 'category' || $data->singleVariable == 'product') {
-                $tabs = Tab::where('type', $data->singleVariable)->where('item_id', $data->id)->get()->pluck('id');
-                $data->tabs()->find($tabs)->each(function ($tab, $key) {
-                    $tab->delete();
-                });
-            }
- 
-            if($data->singleVariable && $data->singleVariable == 'product') {
-                if($data->pictures) {
-                    $data->pictures()->find($data->pictures->pluck('id'))->each(function ($tab, $key) {
-                        $tab->delete();
-                    });
-                }
-            }
+        // Sekmeler yalnızca bazı modüllerde vardır (sayfa, yazı, blog kategorisi).
+        if (method_exists($data, 'tabs')) {
+            $data->tabs()->get()->each->delete();
         }
         $data->forceDelete();
 
