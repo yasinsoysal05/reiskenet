@@ -578,6 +578,16 @@ def main():
     def dump(name, data):
         (OUT / f'{name}.json').write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
+    # Tasarımın EN / DE sayfaları Türkçe R-Pro broşürüne bağlıdır; yerine eski sitedeki İngilizce / Almanca katalog konur.
+    def own_catalogue(rows):
+        for row in rows:
+            new = {'en': ('r-pro-catalogue-2026-en.pdf', 'PDF · 2.7 MB'), 'de': ('r-pro-katalog-2026-de.pdf', 'PDF · 2,1 MB')}.get(row['lang'])
+            if new:
+                raw = json.dumps(row, ensure_ascii=False).replace('/site/dokuman/r-pro-brosur.pdf', '/site/dokuman/' + new[0])
+                row.update(json.loads(re.sub(r'PDF · 4[.,]7 MB', new[1], raw)))
+
+    own_catalogue(out_pages)
+    own_catalogue(products)
     dump('pages', out_pages)
     dump('product_categories', categories)
     dump('products', products)
