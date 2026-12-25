@@ -356,7 +356,8 @@ class ReisSeeder extends Seeder
 
     protected function redirects(): void
     {
-        foreach ($this->json('redirects') as $row) {
+        $files = $this->json('old-files');
+        foreach ([...$this->json('redirects'), ...array_map(fn ($from, $to) => ['from' => $from, 'to' => $to], array_keys($files), $files)] as $row) {
             if (Redirect::query()->where('url', $row['from'])->exists()) {
                 continue;
             }
