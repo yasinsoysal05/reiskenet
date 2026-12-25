@@ -16,8 +16,8 @@
             <div class="card">
                 <div class="card-body">
                     <div class="alert alert-warning small mb-4">
-                        Ön eki değiştirmek o modüldeki tüm adresleri değiştirir. Yayındaki sitede değiştirirseniz eski adresler için
-                        <a href="{{ route('redirects') }}">Yönlendirmeler</a>'den 301 yönlendirmesi ekleyin; menü ve sayfa içi bağlantıları da güncelleyin.
+                        Ön eki değiştirmek o modüldeki tüm adresleri değiştirir. Blogda eski adresler yenilerine kendiliğinden yönlenir, menü, footer ve sayfa içi
+                        bağlantılar güncellenir. Ürün ve kategori adreslerinde bunları sizin yapmanız gerekir: <a href="{{ route('redirects') }}">Yönlendirmeler</a>'den 301 ekleyin, bağlantıları güncelleyin.
                     </div>
                     <form method="POST" action="{{ route('settings.permalinks.update') }}">
                         @csrf
