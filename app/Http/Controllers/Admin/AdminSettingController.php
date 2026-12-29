@@ -39,7 +39,7 @@ class AdminSettingController extends Controller
         $this->authorize('view', Setting::class);
 
         $names = array_merge(
-            ['site_name', 'site_phone', 'site_email', 'whatsapp', 'site_logo', 'site_logo_light', 'site_indexing', 'sitemap'],
+            ['site_name', 'site_phone', 'site_email', 'whatsapp', 'telegram', 'site_logo', 'site_logo_light', 'site_indexing', 'sitemap'],
             array_keys(\App\Support\Site::LOCALIZED),
             array_keys($this->localizedRules())
         );
@@ -243,9 +243,10 @@ class AdminSettingController extends Controller
             'site_phone' => 'nullable|string|max:40',
             'site_email' => 'nullable|email|max:120',
             'whatsapp' => 'nullable|regex:/^[0-9]{8,15}$/',
+            'telegram' => ['nullable', 'regex:/^(\+?[0-9][0-9 ()-]{7,24}|@?[A-Za-z][A-Za-z0-9_]{4,31})$/'],
             'site_logo' => 'nullable|integer',
             'site_logo_light' => 'nullable|integer',
-        ] + $base + $this->localizedRules(), ['whatsapp.regex' => 'WhatsApp numarası ülke koduyla, yalnızca rakam olmalı (902123202069).'], [
+        ] + $base + $this->localizedRules(), ['whatsapp.regex' => 'WhatsApp numarası ülke koduyla, yalnızca rakam olmalı (902123202069).', 'telegram.regex' => 'Telegram için ülke kodlu telefon numarası (+905313745065) ya da kullanıcı adı yazın.'], [
             'site_name' => 'Site adı', 'site_phone' => 'Telefon', 'site_email' => 'E-posta',
         ]);
         // Kutucuk "indekslemeyi devre dışı bırak" anlamında

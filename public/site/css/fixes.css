@@ -5,3 +5,11 @@
 @media(max-width:400px){.bignums>div{padding-inline:16px}}
 /* Google Çeviri eklentisinin kopyalanan metinle bıraktığı görünmez kutu */
 #gtx-trans{display:none}
+/* Ana sayfadaki kategori kartları: kartın üstündeki görünmez katman "incele" bağlantısına tıklatmıyordu (kartın tamamı: js/fixes.js) */
+.cat::after{pointer-events:none}
+.cat:has(.go){cursor:pointer}
+/* Uygulama panelleri bağlantı değildir: el imleci ve yazılı yeşil daire çıkmaz */
+.pn{cursor:default}
+.cur.is-big:empty{width:12px;height:12px;margin:-6px 0 0 -6px}
+/* WhatsApp ve Telegram ile altı ikon: dar tablette header'da yalnızca bu ikisi kalır, hepsi menünün altındadır */
+@media(max-width:960px){.social--h li:not(.is-chat){display:none}.social--m{display:flex;flex-wrap:wrap;gap:10px}}

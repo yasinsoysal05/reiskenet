@@ -10,7 +10,7 @@
 .footer__main>div>.social:not(:first-child){margin-top:16px}
 .footer__main>div>h2+.social:not(:first-child){margin-top:0}
 .footer__main p+p{margin-top:.8em}
-.footer .footer__main .social li+li{margin-top:0}
+.footer .social li+li{margin-top:0}
 .footer__main .social{flex-wrap:wrap}
 /* Hizalama */
 .footer__col--center{text-align:center}.footer__col--right{text-align:right}

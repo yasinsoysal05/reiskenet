@@ -313,7 +313,7 @@ class FooterLayout
 
                 return $links ? ['links' => $links] + $widget : null;
             default:
-                return Site::socials() ? $widget : null;
+                return Site::socials() || Site::chats() ? $widget : null;
         }
     }
 

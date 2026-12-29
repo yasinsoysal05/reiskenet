@@ -5,12 +5,18 @@
 .mnav__panel{flex-shrink:0}
 /* Ürün görseli kendi kutusunda kalır: ürün adları aynı hizada durur, görsel yazıya taşmaz */
 .mp__img{grid-template:minmax(0,1fr)/minmax(0,1fr);min-height:0;overflow:hidden}
-@media(min-width:1021px) and (max-height:840px){
+/* Panelden eklenen alt öğeler (Galeri › Resim / Video Galerisi): tasarımın ürün kategorileri (.mnav__sub) gibi görünür.
+   Ayrı sınıftır: site.js .mnav__sub bağlantılarını ürün sekmelerine bağlar, telefonda gizler. */
+.mnav__links{display:flex;flex-direction:column;gap:2px;padding:2px 0 12px 44px}
+.mnav__main .mnav__links a{align-items:center;gap:10px;padding:6px 0;font:600 .98rem var(--f-sans);text-transform:none;color:var(--mut);transition:color .25s,padding-left .3s var(--ease)}
+.mnav__main .mnav__links a::before{content:"";width:14px;height:2px;background:currentColor;opacity:.5}
+.mnav__main .mnav__links a:hover,.mnav__main .mnav__links a[aria-current]{color:var(--acc);padding-left:6px}
+@media(min-width:1021px) and (max-height:960px){
   .mnav__veil{min-height:0}
   .mnav__in{padding-block:clamp(14px,4vh,34px) clamp(10px,2.4vh,20px)}
-  .mnav__main a{padding-block:clamp(3px,1vh,8px);font-size:clamp(1.05rem,3.8vh,1.9rem)}
-  .mnav__main .mnav__sub{padding-bottom:clamp(4px,1vh,10px)}
-  .mnav__main .mnav__sub a{padding-block:clamp(2px,.7vh,6px);font-size:clamp(.86rem,2.4vh,.98rem)}
+  .mnav__main a{padding-block:clamp(2px,.8vh,8px);font-size:clamp(1rem,3.2vh,1.9rem)}
+  .mnav__main .mnav__sub,.mnav__main .mnav__links{gap:0;padding-bottom:clamp(3px,.8vh,10px)}
+  .mnav__main .mnav__sub a,.mnav__main .mnav__links a{padding-block:clamp(1px,.4vh,6px);font-size:clamp(.84rem,2.1vh,.98rem)}
   .mnav__head{margin-bottom:clamp(6px,1.2vh,12px)}
   .mp__img{aspect-ratio:auto;height:clamp(76px,17.5vh,130px);padding:8px 12px}
   .mp__t{padding-bottom:clamp(8px,1.5vh,14px)}

@@ -98,6 +98,14 @@
                             @error('whatsapp')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
 
+                        <div class="mb-3">
+                            <label for="telegram" class="form-label">Telegram numarası ya da kullanıcı adı</label>
+                            <input id="telegram" type="text" class="form-control @error('telegram') is-invalid @enderror" name="telegram"
+                                value="{{ $v('telegram') }}" placeholder="+905313745065">
+                            <div class="form-text">Ülke koduyla. Üst menüdeki ve footer'daki Telegram ikonu buna gider; boşsa ikon görünmez.</div>
+                            @error('telegram')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+
                         @foreach (\App\Support\Site::LOCALIZED as $name => [$label, $isUrl, $fieldType])
                             @continue(in_array($name, ['site_name', 'site_tagline', 'site_desc'], true))
                             <div class="mb-3">
