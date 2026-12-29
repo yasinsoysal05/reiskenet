@@ -260,6 +260,31 @@ class Site
         return 'https://wa.me/'.$number.($text !== '' ? '?text='.rawurlencode($text) : '');
     }
 
+    /** Telegram bağlantısı (Ayarlar › Genel): telefon numarası ya da kullanıcı adı; boşsa bağlantı yoktur. */
+    public static function telegram(): string
+    {
+        $value = ltrim(trim((string) self::setting('telegram', '')), '@');
+        if (preg_match('/^[A-Za-z]\w+$/', $value)) {
+            return 'https://t.me/'.$value;
+        }
+        $number = preg_replace('/\D/', '', $value);
+
+        return $number === '' ? '' : 'https://t.me/+'.$number;
+    }
+
+    /**
+     * Sosyal medya ikonlarının yanındaki yazışma bağlantıları (hesap olmadıkları için yapılandırılmış veriye girmezler).
+     *
+     * @return list<array{name: string, label: string, href: string, chat: true}>
+     */
+    public static function chats(): array
+    {
+        return array_values(array_filter([
+            ['name' => 'whatsapp', 'label' => 'WhatsApp', 'href' => self::whatsapp(), 'chat' => true],
+            ['name' => 'telegram', 'label' => 'Telegram', 'href' => self::telegram(), 'chat' => true],
+        ], fn (array $chat) => $chat['href'] !== ''));
+    }
+
     /** Google etiketi (Ayarlar › Entegrasyonlar): yalnızca kimlik girildiyse (G-…, AW-…, GTM-…) kodu üretilir, hazır kod girildiyse aynen basılır. */
     public static function googleTag(): string
     {

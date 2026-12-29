@@ -20,6 +20,7 @@ use App\Support\ForeignPosts;
 use App\Support\MediaLibrary;
 use App\Support\OldSitePosts;
 use App\Support\PageCache;
+use App\Support\PrimaryMenu;
 use App\Support\StructuredData;
 use App\Support\TranslationKeys;
 use Illuminate\Database\Seeder;
@@ -75,6 +76,7 @@ class ReisSeeder extends Seeder
         $this->blockImages();
         (new ForeignPosts)->run(); // yabancı dildeki yazılar kendi dillerinin bloguna
         OldSitePosts::run(); // eski sitede sonradan yayımlanan yazılar
+        PrimaryMenu::run(); // Ana Sayfa ve galeri alt öğeleri
         PageCache::flush();
     }
 
@@ -94,6 +96,7 @@ class ReisSeeder extends Seeder
             'site_phone' => '+90 (212) 320 20 69',
             'site_email' => 'info@reiskenet.com.tr',
             'whatsapp' => '902123202069',
+            'telegram' => '+905313745065',
             'site_indexing' => 'true',
             'sitemap' => 'true',
             'domain' => 'reiskenet.com.tr',

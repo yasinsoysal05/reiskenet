@@ -14,7 +14,7 @@ class Menu extends Model
 
     /** Menü konumları: anahtar => panel etiketi. */
     public const LOCATIONS = [
-        'primary' => 'Ana menü (hamburger menü; ürünler sayfasına giden öğenin altına mega menüdeki kategoriler eklenir)',
+        'primary' => 'Ana menü (hamburger menü; ürünler sayfasına giden öğenin altında mega menüdeki kategoriler çıkar, diğerlerine alt öğe eklenebilir)',
         'mega' => 'Mega menü (görselli ürün paneli)',
     ];
 
@@ -22,7 +22,7 @@ class Menu extends Model
     public const FOOTER_LOCATIONS = ['footer', 'legal'];
 
     /** Konumlarda izin verilen en büyük seviye (1 = yalnızca ana öğeler, 2 = açılır alt öğeler). */
-    public const DEPTH = ['primary' => 1, 'mega' => 2];
+    public const DEPTH = ['primary' => 2, 'mega' => 2];
 
     /** Bir kayda bağlı öğe tipleri: ad, adres ve görsel `item_id` kaydından gelir (diğer öğeler `link`). */
     public const ITEM_TYPES = ['product' => Product::class, 'product_category' => ProductCategory::class];

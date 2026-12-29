@@ -91,8 +91,9 @@
       <ul class="mnav__main">
         @foreach ($primary as $i => $item)
           @php $isProducts = $productsUrl !== '' && SiteNavigation::samePath($item['url'], $productsUrl) && $mega !== []; @endphp
-          <li style="--i:{{ $i }}" @if ($isProducts) class="has-sub" @endif><a href="{{ $item['url'] }}" @if ($item['current']) aria-current="page" @endif><span>{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>{{ $item['label'] }}</a>
-          @if ($isProducts)<ul class="mnav__sub">@foreach ($mega as ['category' => $cat, 'label' => $label])<li><a href="{{ $cat->url() }}" data-cat="{{ $cat->slug }}">{{ $label }}</a></li>@endforeach</ul>@endif
+          <li style="--i:{{ $i }}" @if ($isProducts || $item['children']) class="has-sub" @endif><a href="{{ $item['url'] }}" @if ($item['current']) aria-current="page" @endif><span>{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>{{ $item['label'] }}</a>
+          @if ($isProducts)<ul class="mnav__sub">@foreach ($mega as ['category' => $cat, 'label' => $label])<li><a href="{{ $cat->url() }}" data-cat="{{ $cat->slug }}">{{ $label }}</a></li>@endforeach</ul>
+          @elseif ($item['children'])<ul class="mnav__links">@foreach ($item['children'] as $child)<li><a href="{{ $child['url'] }}" @if ($child['current']) aria-current="page" @endif>{{ $child['label'] }}</a></li>@endforeach</ul>@endif
           </li>
         @endforeach
       </ul>
@@ -137,12 +138,13 @@
 @php
     $i18n = [
     'msgs' => ['ad' => __('Lütfen adınızı yazın.'), 'telefon' => __('Lütfen telefon numaranızı yazın.'), 'eposta' => __('Geçerli bir e-posta adresi yazın.'), 'mesaj' => __('Lütfen mesajınızı yazın.'), 'kvkk' => __('Devam etmek için onay vermelisiniz.')],
-    'cur' => ['vid' => __('İZLE'), 'pn' => __('KEŞFET'), 'cat' => __('İNCELE')],
+    'cur' => ['vid' => __('İZLE'), 'pn' => '', 'cat' => __('İNCELE')],
     'video' => __('Video: '), 'image' => __('Görsel '), 'page' => __('Sayfa '),
 ];
 @endphp
 <script>window.I18N={!! json_encode($i18n, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 <script src="/site/js/site.js?v={{ @filemtime(public_path('site/js/site.js')) }}"></script>
+<script src="/site/js/fixes.js?v={{ @filemtime(public_path('site/js/fixes.js')) }}"></script>
 @unless ($home)<script src="/site/js/inner.js?v={{ @filemtime(public_path('site/js/inner.js')) }}"></script>@endunless
 @foreach (array_unique($scripts ?? []) as $js)<script src="/site/js/{{ $js }}.js?v={{ @filemtime(public_path('site/js/'.$js.'.js')) }}"></script>@endforeach
 @stack('scripts')
