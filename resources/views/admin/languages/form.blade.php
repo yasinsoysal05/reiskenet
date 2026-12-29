@@ -26,7 +26,7 @@
             <div class="col-md-4">
                 <label class="form-label" for="prefix">Adres öneki</label>
                 <div class="input-group"><span class="input-group-text">/</span><input id="prefix" name="prefix" class="form-control" value="{{ $field('prefix') }}" maxlength="10" placeholder="fr" required></div>
-                @if ($editing && ! $language->base)<small class="text-warning">Öneki değiştirmek bu dildeki tüm adresleri değiştirir; eski adresler için Yönlendirmeler'e kayıt ekleyin.</small>@endif
+                @if ($editing && ! $language->base)<small class="text-warning">Öneki değiştirmek bu dildeki tüm adresleri değiştirir; eski adresler yenilerine kendiliğinden 301 ile yönlenir.</small>@endif
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="locale">Yerel ad <small class="text-muted">(paylaşım etiketleri: fr_FR)</small></label>

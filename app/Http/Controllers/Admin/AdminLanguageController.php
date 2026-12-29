@@ -9,7 +9,9 @@ use App\Models\Path;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\Redirect;
 use App\Models\Setting;
+use App\Support\LanguagePrefix;
 use App\Support\Locales;
 use App\Support\PageCache;
 use Illuminate\Http\Request;
@@ -17,7 +19,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 /**
- * Site dilleri (Ayarlar › Diller). Temel dil adreslerde öneksizdir; diğer diller kendi önekleriyle yayınlanır (/en, /ger).
+ * Site dilleri (Ayarlar › Diller). Temel dil adreslerde öneksizdir; diğer diller kendi önekleriyle yayınlanır (/en, /de).
  * Yeni dil eklendiğinde adres önekleri (paths: blog, ürün, kategori) temel olmayan ilk dilden kopyalanır; içerikler her
  * sayfanın / ürünün düzenleme ekranındaki "… sürümünü oluştur" ile, arayüz metinleri Dil Metinleri ekranından çevrilir.
  */
@@ -48,6 +50,7 @@ class AdminLanguageController extends Controller
         DB::transaction(function () use ($data) {
             $language = new Language;
             $language->forceFill($data + ['base' => false])->save();
+            Redirect::release('/'.$language->prefix); // önek daha önce başka dilin eski öneki olabilir
 
             // Adres önekleri: temel olmayan ilk dilin (yoksa temel dilin) önekleri kopyalanır; panelden değiştirilebilir.
             $source = Language::query()->where('base', false)->where('id', '!=', $language->id)->orderBy('order')->value('language_code')
@@ -80,6 +83,7 @@ class AdminLanguageController extends Controller
         if ($language->base && empty($data['is_active'])) {
             return back()->withInput()->with('error', 'Temel dil kapatılamaz.');
         }
+        $oldPrefix = (string) $language->prefix;
         $language->forceFill($data)->save();
 
         if ($request->boolean('make_base') && ! $language->base) {
@@ -87,6 +91,9 @@ class AdminLanguageController extends Controller
                 Language::query()->where('base', true)->update(['base' => false]);
                 $language->forceFill(['base' => true, 'is_active' => true])->save();
             });
+        }
+        if (! $language->base) {
+            LanguagePrefix::change($oldPrefix, (string) $language->prefix);
         }
         $this->flush();
 

@@ -28,7 +28,7 @@ Görünümler: `site/layout`, `site/pages/{page,product,post}`, `site/partials/*
 
 **Adresler** (önekler **Ayarlar › Kalıcı Bağlantılar**, dil başına `paths` tablosu):
 - TR (önek yok): `/urunler` (tip `product_list`), kategori `/urunler/{kategori}`, ürün `/urunler/{kategori}/{ürün}` (ürün öneki `urunler/{category}` yer tutuculu), blog `/blog/{yazı}`.
-- EN `/en/...`, DE `/ger/...` (dil öneki `languages.prefix`): kategori `/en/{kategori}` (boş önek), ürün `/en/product/{ürün}`.
+- EN `/en/...`, DE `/de/...` (dil öneki `languages.prefix`; tasarım verisi `/ger` kullanır, seed sonunda `LanguagePrefix::german()` çevirir): kategori `/en/{kategori}` (boş önek), ürün `/en/product/{ürün}`.
 - Eski adresler `redirects` tablosundan 301 (`CheckRedirectUrl`).
 
 **Diller (panelden):** `languages` (`language_code`, `prefix`, `locale`, `flag`, `is_active`, `order`, `base`) — **Ayarlar › Diller** (`AdminLanguageController`): yeni dil eklenince adres önekleri kopyalanır (panel bayrağı `public/images/langs/{kod}.svg`, yoksa kod yazılır); temel dil değiştirilebilir. `App\Support\Locales` tek kaynak (önek, `alternates()` = dil seçici + hreflang, `fromPrefix()`, `resolve()`).
@@ -64,7 +64,7 @@ Arayüz metinleri Türkçe yazılır `__('...')`; çevirileri **Ayarlar › Dil 
 
 **Tek alan adı:** `RedirectToCanonicalHost` www'li / www'suz adresi `APP_URL`'dekine 301 yönlendirir.
 
-**Adres değişimi:** sayfa, ürün, kategori ya da yazının adresi panelden değişince eski adres `Redirect::moved()` ile 301 olur; yeni içerik açılırken o adresteki eski yönlendirme `Redirect::release()` ile kalkar. **404 / 403 / 419 / 429:** dilin kendi 404 sayfası yoksa Türkçe sayfa o dilin metinleriyle (`lang/{dil}.json`) çizilir; diğerleri `site/pages/error`.
+**Adres değişimi:** sayfa, ürün, kategori ya da yazının adresi panelden değişince eski adres `Redirect::moved()` ile 301 olur; yeni içerik açılırken o adresteki eski yönlendirme `Redirect::release()` ile kalkar. Dil öneki panelden değişince `LanguagePrefix::change()` eski öneki (`/ger/*` → `/de/*`) 301 ile yönlendirir, içerikteki bağlantıları çevirir. `CheckRedirectUrl` art arda gelen kayıtları tek 301'de birleştirir. **404 / 403 / 419 / 429:** dilin kendi 404 sayfası yoksa Türkçe sayfa o dilin metinleriyle (`lang/{dil}.json`) çizilir; diğerleri `site/pages/error`.
 
 **Yetkiler** (`app/Policies`): editör yalnızca kendi kayıtlarını düzenler / siler; ayarları yönetici (admin) ve site sahibi kaydeder; yönetici site sahibinin hesabına dokunamaz, kimse kendi rolünü değiştiremez. Panele yeni uç eklerken `$this->authorize(...)` çağırın.
 

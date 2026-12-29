@@ -16,10 +16,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 
 /**
- * Ön yüz: tüm içerik adresleri. Dil adresin ilk segmentinden gelir (öneksiz → temel dil, "en" → İngilizce, "ger" → Almanca;
+ * Ön yüz: tüm içerik adresleri. Dil adresin ilk segmentinden gelir (öneksiz → temel dil, "en" → İngilizce, "de" → Almanca;
  * önekler panelde Diller ekranından değiştirilir). Adresin gösterdiği içerik Locales::resolve() ile bulunur:
  *
- *   /                               ana sayfa (home tipindeki sayfa); /en, /ger → o dilin ana sayfası
+ *   /                               ana sayfa (home tipindeki sayfa); /en, /de → o dilin ana sayfası
  *   /{sayfa}                        blok tabanlı sayfa (kurumsal sayfa, Ürünler, Blog listesi…)
  *   /urunler/{kategori}             ürün kategorisi (en/de: /en/{kategori})
  *   /urunler/{kategori}/{ürün}      ürün (en/de: /en/product/{ürün})

@@ -20,7 +20,7 @@ php artisan serve                                   # http://127.0.0.1:8000 · p
 
 `ADMIN_PASSWORD` boş bırakılırsa seeder rastgele bir şifre üretip konsola yazar.
 
-Adresler: Türkçe önek yok (`/urunler/...`), İngilizce `/en/...`, Almanca `/ger/...` (önekler panelden değişir).
+Adresler: Türkçe önek yok (`/urunler/...`), İngilizce `/en/...`, Almanca `/de/...` (önekler panelden değişir).
 
 ## Tasarımdan içerik üretme
 
