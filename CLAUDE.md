@@ -28,7 +28,7 @@ Görünümler: `site/layout`, `site/pages/{page,product,post}`, `site/partials/*
 
 **Adresler** (önekler **Ayarlar › Kalıcı Bağlantılar**, dil başına `paths` tablosu):
 - TR (önek yok): `/urunler` (tip `product_list`), kategori `/urunler/{kategori}`, ürün `/urunler/{kategori}/{ürün}` (ürün öneki `urunler/{category}` yer tutuculu), blog `/blog/{yazı}`.
-- EN `/en/...`, DE `/de/...` (dil öneki `languages.prefix`; tasarım verisi `/ger` kullanır, seed sonunda `LanguagePrefix::german()` çevirir): kategori `/en/{kategori}` (boş önek), ürün `/en/product/{ürün}`.
+- EN `/en/...`, DE `/de/...` (dil öneki `languages.prefix`; tasarım verisi `/ger` kullanır, seed sonunda `LanguagePrefix::german()` çevirir ve ürün adreslerinin sonundaki `-ger` ekini kaldırır): kategori `/en/{kategori}` (boş önek), ürün `/en/product/{ürün}`.
 - Eski adresler `redirects` tablosundan 301 (`CheckRedirectUrl`).
 
 **Diller (panelden):** `languages` (`language_code`, `prefix`, `locale`, `flag`, `is_active`, `order`, `base`) — **Ayarlar › Diller** (`AdminLanguageController`): yeni dil eklenince adres önekleri kopyalanır (panel bayrağı `public/images/langs/{kod}.svg`, yoksa kod yazılır); temel dil değiştirilebilir. `App\Support\Locales` tek kaynak (önek, `alternates()` = dil seçici + hreflang, `fromPrefix()`, `resolve()`).

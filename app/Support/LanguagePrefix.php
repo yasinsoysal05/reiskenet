@@ -36,6 +36,28 @@ final class LanguagePrefix
             $language->forceFill(['prefix' => 'de'])->save();
         }
         self::change('ger', (string) $language->prefix);
+        self::withoutGermanSuffix();
+    }
+
+    /** Eski sitede Almanca ürün adresleri "-ger" ile bitiyordu; dili zaten önek belirtir (/de/product/abwickelhaspel-ger → /de/product/abwickelhaspel). */
+    private static function withoutGermanSuffix(): void
+    {
+        DB::transaction(function () {
+            $products = Product::withTrashed()->where('language_code', 'de');
+            foreach ((clone $products)->where('slug', 'like', '%-ger')->get() as $product) {
+                $slug = substr($product->slug, 0, -4);
+                if ((clone $products)->where('slug', $slug)->exists()) {
+                    continue; // o adreste panelden açılmış başka ürün var
+                }
+                $old = $product->url();
+                $product->forceFill(['slug' => $slug])->saveQuietly();
+                Redirect::moved($old, $product->url());
+                self::links($old, $product->url());
+            }
+        });
+
+        SiteNavigation::flush();
+        Locales::flush();
     }
 
     public static function change(string $old, string $new): void
@@ -81,7 +103,7 @@ final class LanguagePrefix
         }
         // Çöp kutusundakiler de çevrilir: geri alınınca bağlantıları doğru olsun.
         foreach ([Page::class, Post::class, Product::class, ProductCategory::class, Footer::class] as $model) {
-            $items = $model::query()->withoutGlobalScope(SoftDeletingScope::class)->where('blocks', 'like', '%'.trim($old, '/').'%')->get();
+            $items = $model::query()->withoutGlobalScope(SoftDeletingScope::class)->where('blocks', 'like', '%'.basename($old).'%')->get();
             foreach ($items as $item) {
                 $blocks = PermalinkPrefix::replaceUrl((array) $item->blocks, $old, $new);
                 if ($blocks !== (array) $item->blocks) {
