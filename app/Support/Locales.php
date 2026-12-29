@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
 
 /**
  * Site dilleri panelden yönetilir (Ayarlar › Diller, `languages` tablosu): temel dil adreslerde öneksizdir,
- * diğerleri kendi önekleriyle yayınlanır (İngilizce /en, Almanca canlı sitedeki gibi /ger).
+ * diğerleri kendi önekleriyle yayınlanır (İngilizce /en, Almanca /de).
  *
  * - Ön yüzde dil, adresin ilk segmentinden (dilin öneki) belirlenir.
  * - Bir içeriğin diğer dildeki karşılığı language_connection_id ile bağlanır (temel dildeki kaydın id'si grup numarasıdır).
@@ -95,7 +95,7 @@ class Locales
         return ($code ?? self::current()) === self::base();
     }
 
-    /** Adres öneki: temel dilde boş, diğerlerinde dilin öneki ("en", "ger"). */
+    /** Adres öneki: temel dilde boş, diğerlerinde dilin öneki ("en", "de"). */
     public static function prefix(?string $code = null): string
     {
         $code ??= self::current();
@@ -103,7 +103,7 @@ class Locales
         return self::isBase($code) ? '' : (self::rows()[$code]['prefix'] ?? $code);
     }
 
-    /** Önekten dil kodu ("ger" → "de"); bilinmeyen önekte null. */
+    /** Önekten dil kodu ("en" → "en", "de" → "de"; kod ile önek farklı olabilir); bilinmeyen önekte null. */
     public static function fromPrefix(?string $segment): ?string
     {
         if ($segment === null || $segment === '') {
@@ -152,7 +152,7 @@ class Locales
         return self::rows()[$code]['flag'] ?? $code;
     }
 
-    /** Adresin ilk segmentinden dil: /en/... → en, /ger/... → de, diğerleri → temel dil. */
+    /** Adresin ilk segmentinden dil: /en/... → en, /de/... → de, diğerleri → temel dil. */
     public static function fromSegment(?string $segment): string
     {
         return self::fromPrefix($segment) ?? self::base();

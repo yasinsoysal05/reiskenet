@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 class LanguagesTableSeeder extends Seeder
 {
     /**
-     * Başlangıç dilleri: Türkçe (temel dil, adreslerde önek yok), İngilizce (/en) ve Almanca (/ger: canlı sitedeki önek).
+     * Başlangıç dilleri: Türkçe (temel dil, adreslerde önek yok), İngilizce (/en) ve Almanca (/ger: tasarım verisindeki önek; ReisSeeder sonunda /de olur).
      * Yeni dil panelden (Ayarlar › Diller) eklenir; bu seeder yalnızca eksik olanları kurar, panelde yapılan değişikliği ezmez.
      */
     public function run(): void

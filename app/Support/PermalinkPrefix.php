@@ -57,7 +57,7 @@ final class PermalinkPrefix
             }
         }
 
-        $prefix = rtrim(Locales::home($lang), '/'); // "", "/en", "/ger"
+        $prefix = rtrim(Locales::home($lang), '/'); // "", "/en", "/de"
         $oldPath = $prefix.'/'.$old;
         $newPath = $prefix.'/'.$new;
 
@@ -99,7 +99,7 @@ final class PermalinkPrefix
      * Eski önekin altındaki bağlantıları yeni öneke çevirir: değerin kendisi adresse ("/blog/yazi", "/blog#son") ya da
      * metnin içindeki href'lerde. "/blogger" gibi yalnızca öyle başlayan adreslere dokunmaz. Dizilerde bütün değerlere uygulanır.
      */
-    private static function replaceUrl(mixed $value, string $old, string $new): mixed
+    public static function replaceUrl(mixed $value, string $old, string $new): mixed
     {
         if (is_array($value)) {
             return array_map(fn ($item) => self::replaceUrl($item, $old, $new), $value);

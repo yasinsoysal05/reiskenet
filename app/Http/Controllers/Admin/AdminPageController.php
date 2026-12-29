@@ -52,7 +52,7 @@ class AdminPageController extends Controller
 
     $known = $all->pluck('id')->flip();
     $byParent = $all->groupBy(fn (Page $p) => $p->parent_id && isset($known[$p->parent_id]) ? $p->parent_id : 0);
-    $prefix = rtrim(Locales::home($lang), '/'); // "", "/en", "/ger"
+    $prefix = rtrim(Locales::home($lang), '/'); // "", "/en", "/de"
     $otherLangs = array_values(array_filter(Locales::all(), fn ($code) => $code !== $lang));
 
     $build = function ($parentId, string $parentPath, int $depth) use (&$build, $byParent, $versions, $prefix, $otherLangs): array {

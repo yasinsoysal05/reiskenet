@@ -15,6 +15,7 @@ use App\Models\Setting;
 use App\Models\Translation;
 use App\Models\User;
 use App\Support\Blocks\ProductHero;
+use App\Support\LanguagePrefix;
 use App\Support\Locales;
 use App\Support\ForeignPosts;
 use App\Support\MediaLibrary;
@@ -77,6 +78,7 @@ class ReisSeeder extends Seeder
         (new ForeignPosts)->run(); // yabancı dildeki yazılar kendi dillerinin bloguna
         OldSitePosts::run(); // eski sitede sonradan yayımlanan yazılar
         PrimaryMenu::run(); // Ana Sayfa ve galeri alt öğeleri
+        LanguagePrefix::german(); // tasarım verisi /ger kullanır; site /de
         PageCache::flush();
     }
 
